@@ -1,15 +1,22 @@
 import { server } from "../dist/server.js";
 import { once } from "node:events";
-import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 import assert from "node:assert/strict";
-process.env.PLAYWRIGHT_BROWSERS_PATH ??= "0";
+
+if (
+  (await import("node:fs")).existsSync(
+    "node_modules/playwright-core/.local-browsers",
+  )
+)
+  process.env.PLAYWRIGHT_BROWSERS_PATH ??= "0";
 const { chromium, firefox, webkit } = await import("playwright");
 const phase = process.argv[2] || "2";
 const dir = "docs/qa/phase-" + phase + "/";
 mkdirSync(dir + "captures", { recursive: true });
-const routes = JSON.parse(readFileSync("content/routes.json"));
+
+const routes = JSON.parse(readFileSync("content/routes.json", "utf8"));
 const report = {
   sha: createHash("sha256")
     .update(readFileSync("dist/site/style.css"))
@@ -23,9 +30,11 @@ const report = {
   runs: [],
   errors: [],
 };
+
 server.listen(0, "127.0.0.1");
 await once(server, "listening");
 const base = "http://127.0.0.1:" + server.address().port;
+
 const widths = {
   320: 700,
   360: 800,
@@ -37,6 +46,9 @@ const widths = {
   1440: 900,
   1920: 1080,
 };
+
+const axeSrc = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
+
 async function check(browser, engine, route, w) {
   const h = widths[w];
   const page = await browser.newPage({
@@ -81,7 +93,7 @@ async function check(browser, engine, route, w) {
       await Promise.all(
         [...document.images].map((i) => {
           i.loading = "eager";
-          return i.decode();
+          return i.decode().catch(() => {});
         }),
       );
     });
@@ -94,16 +106,16 @@ async function check(browser, engine, route, w) {
     );
     const logo = await page.locator(".logo img").boundingBox();
     assert(
-      logo.y >= logo.height / 2 - 0.5 && logo.x >= logo.height / 2 - 0.5,
+      logo &&
+        logo.y >= logo.height / 2 - 0.5 &&
+        logo.x >= logo.height / 2 - 0.5,
       "logo space",
     );
     if (engine === "chromium") {
       await save("full", true);
       if (primary) await save("fold");
       if (primary || w === 320) {
-        await page.evaluate(
-          readFileSync("node_modules/axe-core/axe.min.js", "utf8"),
-        );
+        await page.evaluate(axeSrc);
         run.axe = await page.evaluate(async () =>
           (
             await window.axe.run(document, {
@@ -126,41 +138,112 @@ async function check(browser, engine, route, w) {
         if (run.axe.length) report.errors.push([name, run.axe]);
       }
     }
+
     if (route.path === "/") {
-      const cta = await page.locator(".actions .cta").boundingBox();
-      assert(cta.y + cta.height <= h, "CTA below fold");
+      // CTA above the fold at 390x844 and 1440x900
+      if (primary) {
+        const cta = await page
+          .locator(".hero .cta, .actions .cta")
+          .first()
+          .boundingBox();
+        assert(cta && cta.y + cta.height <= h, "CTA below fold");
+      }
+
+      // Skip link focus
       await page.keyboard.press("Tab");
       if (engine === "chromium")
         assert(await page.locator(".skip:focus").count());
-      if (w < 1100) {
+
+      // Mobile drawer + #tools-btn / #tools-panel disclosure (Enter + Escape focus return)
+      if (w < 1160) {
         await page.locator("#menu").focus();
         await page.keyboard.press("Enter");
-        assert(await page.locator("nav").isVisible());
+        assert.equal(
+          await page.locator("#menu").getAttribute("aria-expanded"),
+          "true",
+        );
+        assert(await page.locator("nav#navigation").isVisible());
         if (engine === "chromium" && primary) await save("menu");
       }
-      await page.locator("nav summary").focus();
+      await page.locator("#tools-btn").focus();
       await page.keyboard.press("Enter");
-      assert(await page.locator("#tools[open]").count());
-      if (engine === "chromium" && primary) await save("tools");
-      await page.keyboard.press("Escape");
-      assert(await page.locator("#tools summary:focus").count());
-      if (w < 1100) {
-        await page.keyboard.press("Escape");
-        assert(await page.locator("#menu:focus").count());
-      }
-      const switcher = page.locator('[data-scene="2"]');
-      if (w < 800) await switcher.tap();
-      else await switcher.click();
-      assert.equal(await switcher.getAttribute("aria-pressed"), "true");
-      assert.match(
-        await page.locator(".actions .cta").getAttribute("href"),
-        /type=community/,
+      assert.equal(
+        await page.locator("#tools-btn").getAttribute("aria-expanded"),
+        "true",
       );
-      if (engine === "chromium" && primary) await save("hoa");
-      await page.locator(".cost").click();
+      assert(await page.locator("#tools-panel").isVisible());
+      if (engine === "chromium" && primary) await save("tools");
+
+      await page.keyboard.press("Escape");
+      assert.equal(
+        await page.locator("#tools-btn").getAttribute("aria-expanded"),
+        "false",
+      );
+      assert(await page.locator("#tools-panel").isHidden());
+      assert(
+        await page.locator("#tools-btn:focus").count(),
+        "Escape must return focus to #tools-btn",
+      );
+
+      if (w < 1160) {
+        await page.keyboard.press("Escape");
+        assert.equal(
+          await page.locator("#menu").getAttribute("aria-expanded"),
+          "false",
+        );
+        assert(
+          await page.locator("#menu:focus").count(),
+          "Escape must return focus to #menu",
+        );
+      }
+
+      // Band 5 daylight swatch swap
+      const claySwatch = page.locator('[data-daylight-swatch="clay"]');
+      await claySwatch.scrollIntoViewIfNeeded();
+      if (w < 800) await claySwatch.tap();
+      else await claySwatch.click();
+      assert.equal(await claySwatch.getAttribute("aria-pressed"), "true");
+      assert.match(
+        (await page.locator("[data-daylight-link]").getAttribute("href")) || "",
+        /color=Clay/,
+      );
+      await page.locator("[data-daylight-picture] img").evaluate(async (el) => {
+        el.loading = "eager";
+        await el.decode().catch(() => {});
+      });
+      await page.locator(".daylight-frame").scrollIntoViewIfNeeded();
+      if (engine === "chromium" && primary) await save("daylight");
+
+      // Band 8 inline ZIP checker on /
+      const zipForm = page.locator("form[data-zip-checker]").first();
+      await zipForm.scrollIntoViewIfNeeded();
+      await zipForm.locator('input[name="zip"]').fill("92083");
+      const zipBtn = zipForm.locator('button[type="submit"]');
+      if (w < 800) await zipBtn.tap();
+      else await zipBtn.click();
+      await zipForm.locator("[data-zip-status]").getByText(/Vista/i).waitFor();
+      assert.match(
+        (await zipForm.locator("[data-zip-link]").getAttribute("href")) || "",
+        /\/free-estimate\/\?from=planner/,
+      );
+
+      // #budget deep link reveals cost FAQ
+      const budgetLink = page.locator('a[href="#budget"]').first();
+      if ((await budgetLink.count()) && (await budgetLink.isVisible())) {
+        await budgetLink.click();
+      } else {
+        await page.evaluate(() => {
+          location.hash = "#budget";
+        });
+      }
       await page.locator("#budget[open]").waitFor();
+
       if (w === 390) {
-        await page.locator(".dock").waitFor();
+        await page.evaluate(() => {
+          if (document.activeElement instanceof HTMLElement)
+            document.activeElement.blur();
+        });
+        await page.locator(".dock:not([hidden])").waitFor();
         if (engine === "chromium") await save("scrolled");
       }
     }
@@ -171,6 +254,7 @@ async function check(browser, engine, route, w) {
     await page.close();
   }
 }
+
 try {
   for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     const b = await engine.launch();
@@ -187,6 +271,7 @@ try {
               : [
                     "/free-estimate/",
                     "/contact/",
+                    "/services/cabinet-refinishing/",
                     "/services/interior-painting/",
                     "/service-areas/vista/",
                     "/projects/interior-home-repaint/",
@@ -207,6 +292,7 @@ try {
 } finally {
   server.close();
 }
+
 writeFileSync(dir + "results.json", JSON.stringify(report, null, 2));
 const files = report.runs.flatMap((r) => r.screens);
 writeFileSync(
@@ -230,6 +316,7 @@ writeFileSync(
       .join("") +
     "</html>",
 );
+
 const sheets = files.filter((f) => f.endsWith("full.png"));
 for (let i = 0; i < sheets.length; i += 20) {
   const cells = await Promise.all(

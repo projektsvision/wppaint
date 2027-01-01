@@ -9,6 +9,8 @@ branding/*.pdf
 .vercel/
 *.sqlite*
 docs/qa/
+docs/redesign/before/
+docs/redesign/after/
 output/
 *.log
 content/pricing.json

@@ -3,7 +3,7 @@
     "path": "/",
     "group": "core",
     "status": "draft",
-    "h1": "Painting in Vista & North County San Diego",
+    "h1": "Painters in Vista & North County San Diego",
     "primary": "North County San Diego painters",
     "secondary": "residential, commercial and HOA painting"
   },
@@ -35,9 +35,9 @@
     "path": "/projects/",
     "group": "core",
     "status": "draft",
-    "h1": "Painting projects in San Diego County",
+    "h1": "Painting ideas & finish guides",
     "primary": "San Diego painting projects",
-    "secondary": "before and after photos"
+    "secondary": "painting finish guides"
   },
   {
     "path": "/reviews/",
@@ -395,31 +395,31 @@
     "path": "/projects/exterior-home-transformation/",
     "group": "projects",
     "status": "draft",
-    "h1": "A home exterior before and after painting",
-    "primary": "exterior repaint before and after",
-    "secondary": "exterior paint transformation"
+    "h1": "Exterior stucco & trim finish ideas",
+    "primary": "exterior stucco trim finish ideas",
+    "secondary": "exterior stucco trim planning"
   },
   {
     "path": "/projects/interior-home-repaint/",
     "group": "projects",
     "status": "draft",
-    "h1": "An interior repaint in matched views",
-    "primary": "interior repaint before and after",
-    "secondary": "room painting project"
+    "h1": "Interior wall & trim finish ideas",
+    "primary": "interior wall trim finish ideas",
+    "secondary": "interior room finish planning"
   },
   {
     "path": "/projects/kitchen-cabinet-refinishing/",
     "group": "projects",
     "status": "draft",
-    "h1": "Kitchen cabinet refinishing in detail",
-    "primary": "kitchen cabinet refinishing before and after",
-    "secondary": "painted cabinet project"
+    "h1": "Kitchen cabinet finish & spray ideas",
+    "primary": "kitchen cabinet finish spray ideas",
+    "secondary": "painted cabinet finish guide"
   },
   {
     "path": "/projects/hoa-community-repaint/",
     "group": "projects",
     "status": "draft",
-    "h1": "A community repaint for an HOA",
+    "h1": "HOA community painting planning ideas",
     "primary": "HOA repaint project",
     "secondary": "phased painting project"
   },
@@ -427,17 +427,17 @@
     "path": "/projects/commercial-property-painting/",
     "group": "projects",
     "status": "draft",
-    "h1": "Painting a commercial property",
-    "primary": "commercial painting case study",
+    "h1": "Commercial space painting ideas",
+    "primary": "commercial space painting ideas",
     "secondary": "commercial repaint project"
   },
   {
     "path": "/projects/wood-restoration-staining/",
     "group": "projects",
     "status": "draft",
-    "h1": "Restoring and staining exterior wood",
-    "primary": "wood restoration before and after",
-    "secondary": "staining project"
+    "h1": "Exterior wood & deck stain ideas",
+    "primary": "exterior wood deck stain ideas",
+    "secondary": "exterior wood stain guide"
   },
   {
     "path": "/resources/house-painting-cost-san-diego/",

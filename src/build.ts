@@ -1,4 +1,4 @@
-import { book, coverageData, feature, tldrBox } from "./editorial.js";
+import { book, coverageData } from "./editorial.js";
 import {
   readFileSync,
   writeFileSync,
@@ -8,10 +8,11 @@ import {
   renameSync,
   existsSync,
 } from "node:fs";
-import { routes, meta, content, planningLinks } from "./pages.js";
+import { routes, meta, content, contentDate } from "./pages.js";
 import assert from "node:assert/strict";
-import { layout, homepage, iconSprite, isPublic } from "./layout.js";
+import { layout, homepage, iconSprite, isPublic, phone } from "./layout.js";
 import { estimate } from "./forms.js";
+import { zipCheckerWidget } from "./tool-page.js";
 
 import sharp from "sharp";
 
@@ -46,34 +47,12 @@ function minifyCss(raw: string) {
     .trim();
 }
 
-const referencedFieldPhotos = new Set<string>([
-  "lounge",
-  "studio",
-  "commons",
-  "plaster",
-  "blue",
-  "adobe",
-  "patio",
-  "eaves",
-  "plans",
-  "veranda",
-  "entry",
-]);
-for (const ed of Object.values(book)) {
-  for (const id of ed.photos) referencedFieldPhotos.add(id);
-}
-
+// Keep brand assets + home-760.webp (needed by studio.ts Exterior canvas mask & gallery noscript)
 const coreProtoFiles = new Set([
   "brand.svg",
   "symbol.svg",
   "manrope.woff2",
   "home-760.webp",
-  "home-1920.webp",
-  "office-760.webp",
-  "office-1920.webp",
-  "community-760.webp",
-  "community-1920.webp",
-  "coast-760.webp",
 ]);
 
 const root = "dist/site";
@@ -81,7 +60,7 @@ const stage = `dist/.site-stage-${process.pid}`;
 const backup = `dist/.site-prev-${process.pid}`;
 rmSync(stage, { recursive: true, force: true });
 rmSync(backup, { recursive: true, force: true });
-mkdirSync(stage + "/assets/field", { recursive: true });
+mkdirSync(stage + "/assets/derived", { recursive: true });
 
 cpSync("prototype/assets", stage + "/assets", {
   recursive: true,
@@ -90,25 +69,14 @@ cpSync("prototype/assets", stage + "/assets", {
     return src.endsWith("assets") || coreProtoFiles.has(base);
   },
 });
-cpSync("assets", stage + "/assets", {
-  recursive: true,
-  filter: (src) => {
-    const norm = src.replace(/\\/g, "/");
-    if (
-      norm.endsWith("/assets") ||
-      norm.endsWith("/field") ||
-      norm === "assets"
-    )
-      return true;
-    const base = norm.split("/").pop() || "";
-    if (base === "room.webp" || base === "kitchen.webp") return true;
-    if (norm.includes("/field/")) {
-      const m = base.match(/^([a-z]+)-(560|1280)\.webp$/);
-      return !!m && referencedFieldPhotos.has(m[1]);
-    }
-    return false;
-  },
-});
+
+cpSync("assets/derived", stage + "/assets/derived", { recursive: true });
+
+// Keep room.webp & kitchen.webp for studio.ts Interior/Cabinets canvas masks
+for (const canvasAsset of ["room.webp", "kitchen.webp"]) {
+  cpSync("assets/" + canvasAsset, stage + "/assets/" + canvasAsset);
+}
+
 writeFileSync(stage + "/assets/icons.svg", iconSprite);
 await sharp(readFileSync("prototype/assets/brand.svg"))
   .resize(480, 107)
@@ -125,16 +93,17 @@ writeFileSync(stage + "/style.css", css);
 for (const f of ["math", "studio", "tools", "events", "form", "ui"])
   cpSync("dist/" + f + ".js", stage + "/" + f + ".js");
 
+const estimateLinks = `<nav class="wrap estimate-links" aria-label="Helpful planning references"><a href="/our-process/">How our painting process works</a><a href="/tools/service-area-checker/">Check North County ZIP coverage</a><a href="/tools/painting-cost-calculator/">Painting scope calculator</a><a href="/contact/">Direct contact &amp; callback</a><a href="/privacy-policy/">Privacy policy</a></nav>`;
+
 for (const route of routes) {
   const { path, h1 } = route;
   const form = path === "/free-estimate/";
   const noindexLegal =
     isPublic && route.group === "legal" ? "noindex,follow" : undefined;
   const body = form
-    ? estimate +
-      `<div class="wrap"><nav class="toc" aria-label="On this page"><span>On this page:</span><a href="#inquiry">Estimate form</a><a href="#details">Walkthrough scope</a><a href="#reference-chart">Scope guide</a><a href="#faq">FAQs</a></nav>${tldrBox(path)}${feature(path, route.group)}<section class="related"><h2>Helpful planning references</h2><div class="linklist"><a href="/our-process/">How our painting process works</a><a href="/tools/service-area-checker/">Check North County ZIP coverage</a><a href="/tools/painting-cost-calculator/">Painting scope calculator</a><a href="/privacy-policy/">Privacy policy</a></div></section></div>`
+    ? `<div class="page-utility page-estimate">${estimate}${estimateLinks}</div>`
     : path === "/"
-      ? homepage(h1) + planningLinks()
+      ? homepage(h1, zipCheckerWidget("Check your North County ZIP"))
       : content(route);
   const { title, head } = meta(route);
   mkdirSync(stage + path, { recursive: true });
@@ -148,7 +117,7 @@ writeFileSync(
   stage + "/404.html",
   layout(
     "Page not found",
-    '<div class="wrap prose"><h1>Page not found</h1><p>Check the address or return to the West Pacific Painting home page.</p><a class="cta" href="/">Return home</a></div>',
+    `<div class="wrap prose page-utility"><h1>Page not found</h1><p>Check the web address or choose a section below to continue.</p><div class="actions"><a class="cta" href="/">Return home</a>${phone}</div><div class="section-foot"><a class="overview" href="/services/">Painting services</a><a class="overview" href="/tools/">Planning tools</a><a class="overview" href="/contact/">Contact us</a><a class="overview" href="/sitemap/">Site directory</a></div></div>`,
     false,
     "",
     "",
@@ -157,13 +126,12 @@ writeFileSync(
 );
 
 if (isPublic) {
-  const today = new Date().toISOString().slice(0, 10);
   const indexable = routes.filter((r) => r.group !== "legal");
   const makeUrlset = (list: typeof routes) =>
     `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${list
       .map(
         (r) =>
-          `<url><loc>https://wppaint.com${r.path}</loc><lastmod>${today}</lastmod></url>`,
+          `<url><loc>https://wppaint.com${r.path}</loc><lastmod>${contentDate}</lastmod></url>`,
       )
       .join("")}</urlset>`;
 
@@ -178,14 +146,26 @@ if (isPublic) {
     ["sitemap-faq.xml", (r) => r.group === "faq"],
   ];
   const indexEntries: string[] = [];
+  const bucketPaths: string[] = [];
   for (const [name, pred] of buckets) {
     const subset = indexable.filter(pred);
     if (!subset.length) continue;
+    bucketPaths.push(...subset.map((r) => r.path));
     writeFileSync(stage + "/" + name, makeUrlset(subset));
     indexEntries.push(
-      `<sitemap><loc>https://wppaint.com/${name}</loc><lastmod>${today}</lastmod></sitemap>`,
+      `<sitemap><loc>https://wppaint.com/${name}</loc><lastmod>${contentDate}</lastmod></sitemap>`,
     );
   }
+  assert.equal(
+    bucketPaths.length,
+    indexable.length,
+    "Bucket sitemap count mismatch",
+  );
+  assert.equal(
+    new Set(bucketPaths).size,
+    indexable.length,
+    "Duplicate URL across bucket sitemaps",
+  );
   writeFileSync(
     stage + "/sitemap-index.xml",
     `<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${indexEntries.join("")}</sitemapindex>`,
@@ -233,10 +213,10 @@ if (isPublic) {
     "- [Home](https://wppaint.com/)",
     "- [Painting Services](https://wppaint.com/services/)",
     "- [North County Service Areas](https://wppaint.com/service-areas/)",
-    "- [Project Scope Studies](https://wppaint.com/projects/)",
+    "- [Painting Ideas & Finish Guides](https://wppaint.com/projects/)",
     "- [Painting Guides & Checklists](https://wppaint.com/resources/)",
     "- [Interactive Painting Tools](https://wppaint.com/tools/)",
-    "- [FAQs & Diagnostic Q&As](https://wppaint.com/faq/)",
+    "- [Painting FAQs](https://wppaint.com/faq/)",
     "- [About West Pacific Painting](https://wppaint.com/about/)",
     "- [Our Process](https://wppaint.com/our-process/)",
     "- [Contact](https://wppaint.com/contact/)",
@@ -253,7 +233,7 @@ if (isPublic) {
     "",
     "## Full Catalog",
     "- [Full LLM Knowledge Index](https://wppaint.com/llms-full.txt)",
-    "- [HTML Sitemap](https://wppaint.com/sitemap/)",
+    "- [Site Directory](https://wppaint.com/sitemap/)",
     "",
   ];
   writeFileSync(stage + "/llms.txt", llmsLines.join("\n"));
@@ -261,7 +241,7 @@ if (isPublic) {
   const fullLines = [
     "# West Pacific Painting Inc. — Complete Knowledge Index",
     "",
-    `Total canonical routes: ${indexable.length} · CSLB #1134028 · Vista, CA · (760) 421-3216 · info@wppaint.com`,
+    `Total canonical routes: ${indexable.length} · Last updated: ${contentDate} · CSLB #1134028 · Vista, CA · (760) 421-3216 · info@wppaint.com`,
     "",
     "## Service Area Cities & ZIP Codes",
     ...Object.entries(coverageData.cities).map(
@@ -293,7 +273,7 @@ if (isPublic) {
   writeFileSync(stage + "/llms-full.txt", fullLines.join("\n"));
 
   console.log(
-    `${routes.length} public pages built with sitemap-index.xml, sitemap.xml, llms.txt, and llms-full.txt.`,
+    `${routes.length} public pages built with sitemap-index.xml, sitemap.xml (${indexable.length} URLs), llms.txt, and llms-full.txt.`,
   );
 } else {
   writeFileSync(stage + "/robots.txt", "User-agent: *\nDisallow: /\n");

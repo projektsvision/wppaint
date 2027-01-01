@@ -24,6 +24,13 @@ const files: Record<string, string> = {
   Cabinets: "kitchen",
 };
 
+const CANVAS_W = 600;
+const sceneHeights: Record<string, number> = {
+  Interior: 900,
+  Exterior: 400,
+  Cabinets: 450,
+};
+
 const luts = new Map<number, Float32Array>();
 function gammaLut(base: number) {
   let lut = luts.get(base);
@@ -35,6 +42,12 @@ function gammaLut(base: number) {
   return lut;
 }
 
+function matchKey(map: Record<string, unknown>, raw: string | null) {
+  if (!raw) return "";
+  const needle = raw.trim().toLowerCase();
+  return Object.keys(map).find((k) => k.toLowerCase() === needle) || "";
+}
+
 export function studio(
   gallery: boolean,
   transfer: (kind: string, v: Inputs) => void,
@@ -43,6 +56,8 @@ export function studio(
     ctx = canvas.getContext("2d")!;
   const state = get("sceneState"),
     slider = get<HTMLInputElement>("split");
+  const splitButtons =
+    document.querySelectorAll<HTMLButtonElement>("[data-split]");
   const selector = document.querySelector<HTMLSelectElement>("[name=scene]");
   const surface = get<HTMLSelectElement>("surface");
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-color]");
@@ -52,20 +67,43 @@ export function studio(
   const origCanvas = document.createElement("canvas");
   const tintedCanvas = document.createElement("canvas");
   const maskCanvas = document.createElement("canvas");
+  const oCtx = origCanvas.getContext("2d", { willReadFrequently: true })!;
+  const tCtx = tintedCanvas.getContext("2d", { willReadFrequently: true })!;
+  const mCtx = maskCanvas.getContext("2d", { willReadFrequently: true })!;
+  const rootStyle = getComputedStyle(document.documentElement);
   const dividerColor =
-    getComputedStyle(document.documentElement)
-      .getPropertyValue("--surface")
-      .trim() || "Canvas";
+    rootStyle.getPropertyValue("--white").trim() ||
+    rootStyle.getPropertyValue("--surface").trim() ||
+    "Canvas";
+
+  let pendingColor = "";
+  if (!gallery && selector) {
+    const params = new URLSearchParams(location.search);
+    const initialScene = matchKey(scenes, params.get("scene"));
+    if (initialScene) selector.value = initialScene;
+    pendingColor = matchKey(colors, params.get("color"));
+  }
 
   let scene = "",
     chosen: Inputs = {},
     history: Inputs[] = [],
+    loaded = false,
     original: ImageData | undefined,
-    regions: Uint8Array,
+    tintedData: ImageData | undefined,
+    regionPixels: Int32Array[] = [],
     loadId = 0;
 
+  function syncSplit() {
+    const val = String(Math.round(Number(slider.value)));
+    splitButtons.forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.split === val)),
+    );
+    slider.setAttribute("aria-valuetext", val + "% color preview");
+  }
+
   function composite() {
-    if (!original) return;
+    syncSplit();
+    if (!loaded) return;
     const w = canvas.width,
       h = canvas.height;
     const edge = Math.round(w * (1 - Number(slider.value) / 100));
@@ -77,7 +115,6 @@ export function studio(
       ctx.fillStyle = dividerColor;
       ctx.fillRect(edge - 1, 0, 3, h);
     }
-    slider.setAttribute("aria-valuetext", slider.value + "% color study");
   }
 
   function syncButtons() {
@@ -91,45 +128,88 @@ export function studio(
     );
   }
 
-  function render() {
-    if (!original) return;
-    const w = canvas.width,
-      h = canvas.height,
-      data = original.data;
-    const tCtx = tintedCanvas.getContext("2d")!;
-    const result = tCtx.createImageData(w, h);
-    result.data.set(data);
-    const rgb = scenes[scene].map((n) =>
-      colors[chosen[n]]
-        ?.slice(1)
-        .match(/../g)
-        ?.map((v) => parseInt(v, 16)),
-    );
-    const lutDefault = gammaLut(scene === "Cabinets" ? 208 : 221);
-    const lutTrim = gammaLut(122);
-    const baseDefault = scene === "Cabinets" ? 208 : 221;
-    for (let p = 0; p < regions.length; p++) {
-      const reg = regions[p];
-      if (!reg) continue;
-      const target = rgb[reg - 1];
-      if (!target) continue;
-      const i = p * 4;
-      const bInt = (data[i] + (data[i + 1] << 1) + data[i + 2]) >> 2;
-      const isTrim = scene === "Exterior" && reg === 2;
-      const factor = isTrim ? lutTrim[bInt] : lutDefault[bInt];
-      const highlight = Math.max(0, bInt - (isTrim ? 122 : baseDefault)) * 0.27;
-      result.data[i] = target[0] * factor + highlight;
-      result.data[i + 1] = target[1] * factor + highlight;
-      result.data[i + 2] = target[2] * factor + highlight;
+  function ensureRegions() {
+    if (original && regionPixels.length) return;
+    const w = origCanvas.width,
+      h = origCanvas.height;
+    original = oCtx.getImageData(0, 0, w, h);
+    if (!tintedData || tintedData.width !== w || tintedData.height !== h) {
+      tintedData = tCtx.createImageData(w, h);
     }
-    tCtx.putImageData(result, 0, 0);
+    const totalPixels = w * h;
+    const pixels = original.data;
+    regionPixels = masks[scene].map((path, i) => {
+      mCtx.clearRect(0, 0, w, h);
+      mCtx.fill(new Path2D(path), "evenodd");
+      const mask = mCtx.getImageData(0, 0, w, h).data;
+      const trim = scene === "Exterior" && i === 1;
+      const satMax = scene === "Cabinets" ? 55 : 29;
+      const gMin = scene === "Cabinets" ? 70 : scene === "Exterior" ? 89 : 112;
+      const buf = new Int32Array(totalPixels);
+      let count = 0;
+      for (let p = 0; p < totalPixels; p++) {
+        const idx = p * 4;
+        if (mask[idx + 3] < 128) continue;
+        const r = pixels[idx],
+          g = pixels[idx + 1],
+          b = pixels[idx + 2];
+        const max = r > g ? (r > b ? r : b) : g > b ? g : b;
+        const min = r < g ? (r < b ? r : b) : g < b ? g : b;
+        if (trim ? g - r > 16 && b - r > 7 : max - min < satMax && g > gMin)
+          buf[count++] = idx;
+      }
+      return buf.subarray(0, count);
+    });
+  }
+
+  function render() {
+    if (!loaded) return;
+    const hasTint = scenes[scene].some((n) => Boolean(colors[chosen[n]]));
+    if (!hasTint) {
+      tCtx.drawImage(origCanvas, 0, 0);
+    } else {
+      ensureRegions();
+      const data = original!.data;
+      const out = tintedData!.data;
+      out.set(data);
+      const rgb = scenes[scene].map((n) =>
+        colors[chosen[n]]
+          ?.slice(1)
+          .match(/../g)
+          ?.map((v) => parseInt(v, 16)),
+      );
+      const lutDefault = gammaLut(scene === "Cabinets" ? 208 : 221);
+      const lutTrim = gammaLut(122);
+      const baseDefault = scene === "Cabinets" ? 208 : 221;
+      for (let r = 0; r < regionPixels.length; r++) {
+        const target = rgb[r];
+        if (!target) continue;
+        const list = regionPixels[r];
+        const isTrim = scene === "Exterior" && r === 1;
+        const lut = isTrim ? lutTrim : lutDefault;
+        const base = isTrim ? 122 : baseDefault;
+        const tr = target[0],
+          tg = target[1],
+          tb = target[2];
+        for (let k = 0; k < list.length; k++) {
+          const i = list[k];
+          const bInt = (data[i] + (data[i + 1] << 1) + data[i + 2]) >> 2;
+          const factor = lut[bInt];
+          const highlight = bInt > base ? (bInt - base) * 0.27 : 0;
+          out[i] = tr * factor + highlight;
+          out[i + 1] = tg * factor + highlight;
+          out[i + 2] = tb * factor + highlight;
+        }
+      }
+      tCtx.putImageData(tintedData!, 0, 0);
+    }
     composite();
     state.textContent = scenes[scene]
       .map((k) => k + " · " + chosen[k])
       .join(" / ");
     canvas.setAttribute(
       "aria-label",
-      scene + " illustration. " + state.textContent,
+      scene + " color preview. " + state.textContent,
     );
     if (gallery) return;
     syncButtons();
@@ -140,7 +220,14 @@ export function studio(
     scene = selector?.value || "Exterior";
     const id = ++loadId;
     const img = new Image();
+    loaded = false;
     original = undefined;
+    regionPixels = [];
+    const expectedH = sceneHeights[scene] || 400;
+    if (canvas.width !== CANVAS_W || canvas.height !== expectedH) {
+      canvas.width = CANVAS_W;
+      canvas.height = expectedH;
+    }
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     state.textContent = "Loading photograph…";
     if (!gallery) {
@@ -159,52 +246,25 @@ export function studio(
       return;
     }
     if (id !== loadId) return;
-    canvas.width =
-      origCanvas.width =
-      tintedCanvas.width =
-      maskCanvas.width =
-        900;
-    const h = Math.round((900 * img.height) / img.width);
+    const w = CANVAS_W;
+    const h = Math.round((CANVAS_W * img.height) / img.width);
+    canvas.width = origCanvas.width = tintedCanvas.width = maskCanvas.width = w;
     canvas.height =
       origCanvas.height =
       tintedCanvas.height =
       maskCanvas.height =
         h;
-    const w = 900;
-    const oCtx = origCanvas.getContext("2d")!;
-    const mCtx = maskCanvas.getContext("2d")!;
     oCtx.drawImage(img, 0, 0, w, h);
-    original = oCtx.getImageData(0, 0, w, h);
-    regions = new Uint8Array(w * h);
-    const pixels = original.data;
-    masks[scene].forEach((path, i) => {
-      mCtx.clearRect(0, 0, w, h);
-      mCtx.save();
-      mCtx.scale(1.5, 1.5);
-      mCtx.fill(new Path2D(path), "evenodd");
-      mCtx.restore();
-      const mask = mCtx.getImageData(0, 0, w, h).data;
-      for (let p = 0; p < regions.length; p++) {
-        if (mask[p * 4 + 3] < 128) continue;
-        const [r, g, b] = [pixels[p * 4], pixels[p * 4 + 1], pixels[p * 4 + 2]];
-        const trim = scene === "Exterior" && i === 1;
-        const neutral =
-          Math.max(r, g, b) - Math.min(r, g, b) <
-          (scene === "Cabinets" ? 55 : 29);
-        if (
-          trim
-            ? g - r > 16 && b - r > 7
-            : neutral &&
-              g > (scene === "Cabinets" ? 70 : scene === "Exterior" ? 89 : 112)
-        )
-          regions[p] = i + 1;
-      }
-    });
+    loaded = true;
     chosen = Object.fromEntries(scenes[scene].map((n) => [n, "Original"]));
     history = [];
     slider.value = gallery ? "50" : "100";
     if (gallery) chosen["Window trim"] = "Clay";
     else {
+      if (pendingColor) {
+        chosen[scenes[scene][0]] = pendingColor;
+        pendingColor = "";
+      }
       surface.replaceChildren(...scenes[scene].map((n) => new Option(n, n)));
       buttons.forEach((b) => (b.disabled = false));
       get("transfer").hidden = false;
@@ -215,8 +275,17 @@ export function studio(
   }
 
   slider.oninput = composite;
+  splitButtons.forEach((b) => {
+    b.onclick = () => {
+      slider.value = b.dataset.split || "100";
+      slider.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+  });
   if (!gallery) {
-    selector!.onchange = load;
+    selector!.onchange = () => {
+      pendingColor = "";
+      void load();
+    };
     surface.onchange = syncButtons;
     buttons.forEach((b) => {
       b.querySelector("i")!.style.backgroundColor = b.dataset.hex!;
@@ -258,5 +327,6 @@ export function studio(
       }, "image/png");
     };
   }
+  syncSplit();
   void load();
 }

@@ -23,11 +23,14 @@ const types: Record<string, string> = {
   ".png": "image/png",
   ".woff2": "font/woff2",
   ".webp": "image/webp",
+  ".avif": "image/avif",
 };
 
 const redirects: Record<string, string> = {
   "/gallery/": "/projects/",
   "/about-us/": "/about/",
+  "/faq/how-to-paint-exterior-walls-in-95-degree-inland-heat/":
+    "/faq/can-you-paint-exterior-walls-in-95-degree-inland-heat/",
 };
 
 export const server = createServer(async (req, res) => {

@@ -243,18 +243,27 @@ export const models: Record<string, Field[]> = {
     ]),
   ),
 };
+const MAX_INPUT_KEYS = 12;
 export function calculate(kind: string, v: Inputs, book?: Book) {
-  if (!Object.hasOwn(models, kind)) throw Error("Choose a project type.");
+  if (typeof kind !== "string" || !Object.hasOwn(models, kind))
+    throw Error("Choose a project type.");
+  if (!v || typeof v !== "object" || Array.isArray(v))
+    throw Error("Check the selected options.");
   const model = models[kind];
-  if (Object.keys(v).length !== model.length)
+  const keys = Object.keys(v);
+  if (keys.length > MAX_INPUT_KEYS || keys.length !== model.length)
     throw Error("Check the selected options.");
   for (const f of model) {
+    if (!Object.hasOwn(v, f[0]))
+      throw Error("Check " + f[0].toLowerCase() + ".");
     const val = v[f[0]];
     if (
       typeof val !== "string" ||
+      val.length > 120 ||
       (f.length === 2
         ? !f[1].includes(val)
         : !/^\d+(\.\d+)?$/.test(val) ||
+          !Number.isFinite(+val) ||
           +val < f[1] ||
           +val > f[2] ||
           Math.abs(+val / f[4] - Math.round(+val / f[4])) > 1e-7)
@@ -567,17 +576,33 @@ export function calculate(kind: string, v: Inputs, book?: Book) {
   if (kind === "Interior" && wall <= 0) throw Error("Include some wall area.");
   if (kind === "Cabinets" && !(+v.Doors + +v.Drawers))
     throw Error("Include at least one door or drawer.");
-  if (!book)
-    return {
-      summary,
-      result: "Request a written quote",
-      note: "Rates are unavailable. Send these measurements with your request.",
-    };
-  const m = book.multipliers,
-    r = book.rates;
   const ceiling = v.Surfaces?.includes("ceiling") ? l * w : 0;
   const trim = v.Surfaces?.includes("baseboards") ? perimeter : 0;
   const area = +v["Paintable area (sq ft)"];
+  const basis =
+    kind === "Interior"
+      ? wallText(wall, ceiling) +
+        (trim ? " + " + trim.toFixed(1) + " ft baseboards" : "")
+      : kind === "Exterior"
+        ? area.toLocaleString("en-US") + " sq ft exterior"
+        : +v.Doors + +v.Drawers + " cabinet fronts";
+  if (!book) {
+    const assumptions =
+      kind === "Interior"
+        ? `${coats} coat${coats === 1 ? "" : "s"} · ${v.Preparation} prep · ${v.Access} access`
+        : kind === "Exterior"
+          ? `${v.Surface} · ${v["Stories / access"]} · ${coats} coat${coats === 1 ? "" : "s"} · ${v.Preparation} prep`
+          : `${v.Doors} doors, ${v.Drawers} drawers · ${v.Finish} finish · ${v.Profile} profile · ${v.Preparation} prep`;
+    return {
+      summary,
+      result: basis,
+      note: `${assumptions}. Online rates are unavailable — request a written quote with these measurements after a walkthrough.`,
+    };
+  }
+  if (typeof book !== "object" || !book.rates || !book.multipliers)
+    throw Error("Rates unavailable.");
+  const m = book.multipliers,
+    r = book.rates;
   function total(i: number) {
     let cost = 0;
     if (kind === "Interior")
@@ -613,13 +638,6 @@ export function calculate(kind: string, v: Inputs, book?: Book) {
   )
     throw Error("Rates unavailable.");
   const dollars = (n: number) => "$" + n.toLocaleString("en-US");
-  const basis =
-    kind === "Interior"
-      ? wallText(wall, ceiling) +
-        (trim ? " + " + trim.toFixed(1) + " ft baseboards" : "")
-      : kind === "Exterior"
-        ? area + " sq ft exterior"
-        : +v.Doors + +v.Drawers + " cabinet fronts";
   return {
     summary,
     version: book.version,

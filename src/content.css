@@ -5,14 +5,16 @@ figcaption,
   color: var(--text);
   font-size: 0.9rem;
 }
+
 .crumb {
-  margin-top: 22px;
+  margin-top: 18px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 6px;
-  line-height: 1.5;
+  line-height: 1.45;
 }
+
 .crumb a {
   color: var(--blue);
   display: inline-flex;
@@ -20,129 +22,194 @@ figcaption,
   min-height: 44px;
   padding-inline: 4px;
 }
+
 .lead {
   display: grid;
   align-items: center;
-  gap: 36px;
-  padding: 36px 0;
+  gap: 32px;
+  padding: 28px 0 36px;
 }
+
+.lead > * {
+  min-width: 0;
+}
+
+.lead h1 {
+  font-size: clamp(2.15rem, 4vw, 3.6rem);
+  overflow-wrap: anywhere;
+}
+
+.lead p {
+  font-size: clamp(1.06rem, 1.4vw, 1.2rem);
+  max-width: 52ch;
+  margin: 18px 0 26px;
+  text-wrap: pretty;
+}
+
+.answer-lead {
+  font-size: clamp(1.12rem, 1.4vw, 1.26rem);
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: 65ch;
+  margin: 18px 0 32px;
+  text-wrap: pretty;
+}
+
+figure {
+  margin: 0;
+  position: relative;
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+figure figcaption {
+  margin-top: 8px;
+  font-size: 0.86rem;
+}
+
+/* Graceful fallback when an image fails to load */
+.img-failed:not(img) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--mist);
+  border-radius: var(--radius-md);
+}
+
+.hero-media .img-failed:not(img),
+.hero-media.img-failed,
+.hero-media:has(img.img-failed) {
+  height: 100%;
+  aspect-ratio: auto;
+  background: var(--mist);
+  border-radius: 0;
+}
+
+.daylight-frame .img-failed:not(img),
+.daylight-frame.img-failed,
+.daylight-frame:has(img.img-failed) {
+  height: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--mist);
+  border-radius: var(--radius-md);
+}
+
+picture:has(img.img-failed),
+figure:has(img.img-failed) {
+  background: var(--mist);
+  border-radius: var(--radius-md);
+}
+
+img.img-failed,
+.img-failed > img {
+  opacity: 0;
+}
+
+/* Quiet editorial jump bar without pill chrome */
+.toc {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 6px 16px;
+  align-items: center;
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.toc span {
+  font-size: 0.88rem;
+  font-weight: 750;
+  color: var(--text);
+  white-space: nowrap;
+  margin-right: 4px;
+}
+
+.toc a {
+  white-space: nowrap;
+  font-size: 0.92rem;
+  padding: 6px 8px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  color: var(--blue);
+}
+
+.toc a:hover {
+  background: var(--surface-subtle);
+  text-decoration: underline;
+}
+
 .reading {
   display: grid;
   gap: 36px;
   border-top: 1px solid var(--line);
   align-items: start;
-  padding: 40px 0;
+  padding: 36px 0;
 }
-.lead h1 {
-  font-size: clamp(2.1rem, 4.1vw, 3.6rem);
-  overflow-wrap: anywhere;
-}
-.lead p {
-  font-size: clamp(1.06rem, 1.45vw, 1.22rem);
-  max-width: 50ch;
-  margin: 20px 0 28px;
-}
-figure {
-  margin: 0;
-  position: relative;
-}
-figure img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.48;
-  object-fit: cover;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-}
-figure figcaption {
-  margin-top: 8px;
-  font-size: 0.82rem;
-}
-.toc {
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  gap: 8px;
-  align-items: center;
-  padding: 12px 16px;
-  background: var(--mist);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  margin-bottom: 12px;
-}
-.toc span {
-  font-size: 0.85rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text);
-  white-space: nowrap;
-  margin-right: 4px;
-}
-.toc a {
-  white-space: nowrap;
-  font-size: 0.9rem;
-  padding: 6px 14px;
-  min-height: 44px;
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  border: 1px solid var(--line-input);
-}
-@media (min-width: 680px) {
-  .toc {
-    flex-wrap: wrap;
-    overflow-x: visible;
-  }
-}
-.toc a:hover {
-  border-color: var(--blue);
-  text-decoration: none;
-}
+
 .reading h2,
 .related h2,
 .prose h2 {
-  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  font-size: clamp(1.6rem, 2.4vw, 2.35rem);
   margin-bottom: 16px;
 }
+
 .reading h2:not(:first-child),
 .prose h2 {
   margin-top: 32px;
 }
+
 .reading p {
   max-width: 66ch;
   font-size: 1.06rem;
-  line-height: 1.7;
+  line-height: 1.68;
 }
+
 .meta-stamp {
   margin-bottom: 16px;
   font-weight: 600;
 }
+
 .meta-stamp time {
   white-space: nowrap;
 }
+
 .reading .source {
   margin-top: 16px;
   font-size: 0.92rem;
 }
+
 .reading aside h2 {
-  font-size: 1.45rem;
+  font-size: 1.4rem;
 }
+
 .reading a:not(.cta) {
+  color: var(--blue);
   text-decoration: underline;
   justify-content: flex-start;
 }
+
 .reading aside .phone {
   margin-top: 16px;
 }
+
 .related {
-  padding: 48px 0;
+  padding: 44px 0;
   border-top: 1px solid var(--line);
 }
+
 .linklist {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 8px 28px;
+  gap: 6px 28px;
 }
+
 .linklist a,
 .links a {
   border-bottom: 1px solid var(--line);
@@ -150,30 +217,195 @@ figure figcaption {
   justify-content: space-between;
   padding: 12px 10px;
   line-height: 1.4;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
+  color: var(--blue);
+  transition: background-color 150ms ease;
 }
+
 .linklist a:hover,
 .links a:hover {
-  background: var(--mist);
+  background: var(--surface-subtle);
 }
+
 .cross-links {
   margin-top: 36px;
   padding-top: 28px;
   border-top: 1px solid var(--line);
 }
+
 .cross-links h3 {
   margin-bottom: 14px;
 }
+
+/* Collapsible technical specifications on service pages */
+.tech-details {
+  margin-top: 28px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 4px 20px;
+}
+
+.tech-details[open] {
+  border-color: var(--line-strong);
+}
+
+.tech-details > summary {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  padding-block: 14px;
+  font-size: 1.06rem;
+  font-weight: 750;
+  color: var(--blue);
+}
+
+.tech-details-body,
+.tech-details > div {
+  padding: 12px 0 20px;
+  border-top: 1px solid var(--line);
+}
+
+.tech-details p + p {
+  margin-top: 12px;
+}
+
+/* FAQ archetype: stepped-down heading hierarchy and live search */
+.page-faq h1 {
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.page-faq h2 {
+  font-size: clamp(1.5rem, 2.2vw, 2.15rem);
+}
+
+.page-faq h3 {
+  font-size: clamp(1.22rem, 1.45vw, 1.45rem);
+}
+
+.faq-search {
+  display: grid;
+  gap: 8px;
+  max-width: 540px;
+  margin: 20px 0 18px;
+}
+
+.faq-search label {
+  font-weight: 750;
+  font-size: 1rem;
+  color: var(--blue);
+}
+
+.faq-search input,
+input.faq-search,
+#faq-search {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  font:
+    500 1rem / 1.5 Manrope,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-sm);
+}
+
+.faq-search input::placeholder,
+input.faq-search::placeholder,
+#faq-search::placeholder {
+  color: var(--text);
+  opacity: 1;
+}
+
+/* Utility archetype: privacy, terms, contact, sitemap, 404 */
+.page-utility .lead {
+  display: block;
+  padding: 24px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-utility .lead p {
+  max-width: 68ch;
+  margin: 14px 0 0;
+}
+
+.page-utility .utility-head {
+  padding: 24px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-utility .utility-head p {
+  max-width: 68ch;
+  margin-top: 12px;
+}
+
+.page-utility .utility-prose,
+.page-utility .policy {
+  max-width: 72ch;
+  margin-inline: 0;
+  padding-block: 28px 48px;
+}
+
+.page-utility .reading {
+  border-top: 0;
+  padding-top: 28px;
+}
+
+.page-utility .sitemap-hub {
+  max-width: 1280px;
+  border-top: 0;
+  padding-top: 20px;
+}
+
+.contact-grid {
+  display: grid;
+  gap: 36px;
+  padding-block: 28px 56px;
+  align-items: start;
+}
+
+.contact-grid > * {
+  min-width: 0;
+}
+
+.contact-details {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 680px) {
+  .toc {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
 @media (min-width: 850px) {
   .lead,
   .reading {
     grid-template-columns: 1fr 1fr;
-    gap: 6.5%;
+    gap: 6%;
   }
+
   .reading {
-    grid-template-columns: 1.8fr 1fr;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
   }
+
   .lead {
     padding-top: 24px;
+  }
+
+  .page-utility .lead {
+    display: block;
+  }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(32px, 5vw, 64px);
   }
 }

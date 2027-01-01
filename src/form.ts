@@ -1,568 +1,812 @@
 import { calculate, type Inputs } from "./math.js";
 import { track } from "./events.js";
-const form = document.querySelector<HTMLFormElement>("#inquiry")!;
-let plan: { kind: string; inputs: Inputs; version?: string } | undefined;
-let summary = "";
-const quick = !!form.dataset.quick;
-const emailOnly = form.dataset.mode === "email";
-const steps = [...form.querySelectorAll("section")];
-const get = (id: string) => document.getElementById(id)!;
-const control = (name: string) =>
-  form.elements.namedItem(name) as HTMLInputElement;
-const field = (name: string) =>
-  form.querySelector<HTMLInputElement>('[name="' + name + '"]')!;
-const value = (name: string) =>
-  String(new FormData(form).get(name) || "").trim();
-const choices = () => new FormData(form).getAll("work").map(String);
-const next = get("next") as HTMLButtonElement;
-const back = get("back") as HTMLButtonElement;
-const params = new URLSearchParams(location.search);
-const previous = document.referrer ? new URL(document.referrer) : null;
-const source =
-  previous?.origin === location.origin &&
-  !quick &&
-  previous.pathname !== location.pathname
-    ? previous.pathname
-    : location.pathname;
-const service = params.get("service") || "";
-const cache = "wp-selection";
-const uploads = new Map<HTMLElement, string>();
-const newUuid = () =>
-  typeof crypto.randomUUID === "function"
-    ? crypto.randomUUID()
-    : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) =>
-        (
-          Number(c) ^
-          (crypto.getRandomValues(new Uint8Array(1))[0] &
-            (15 >> (Number(c) / 4)))
-        ).toString(16),
-      );
-let step = 0,
-  sending = false,
-  key = newUuid();
-const hints: Record<string, string> = {
-  home: "Which rooms or exterior surfaces need work?",
-  condo: "Which surfaces belong to your unit?",
-  office: "Which areas must stay open during painting?",
-  community: "How many buildings and shared spaces are involved?",
-};
-function message(text = "") {
-  const box = get("problem");
-  box.textContent = text;
-  if (text) box.focus();
-}
-function warn(name: string, text: string) {
-  track("estimate_validation_error", step + 1);
-  const input = field(name);
-  const box = document.createElement("p");
-  box.className = "invalid";
-  box.role = "alert";
-  box.id = name + "-warning";
-  box.textContent = text;
-  const fieldset = input.closest("fieldset");
-  const holder = fieldset || input.closest("label")!;
-  holder.before(box);
-  if (fieldset) {
-    fieldset.setAttribute("aria-invalid", "true");
-    fieldset.setAttribute("aria-describedby", box.id);
-  }
-  input.setAttribute("aria-invalid", "true");
-  input.setAttribute("aria-describedby", box.id);
-  input.focus({ preventScroll: true });
-  box.scrollIntoView({ block: "center" });
-  return false;
-}
-function clearErrors() {
-  form.querySelectorAll(".invalid").forEach((p) => p.remove());
-  form.querySelectorAll("[aria-invalid]").forEach((el) => {
-    el.removeAttribute("aria-invalid");
-    el.removeAttribute("aria-describedby");
-  });
-  message();
-}
-function validate() {
-  clearErrors();
-  if (!quick && step === 0 && !value("type"))
-    return warn("type", "Choose a property type.");
-  if (step === 0 && !choices().length)
-    return warn("work", "Choose a surface or “Other or unsure”.");
-  if (!quick && step === 1) {
-    if (!value("scope"))
-      return warn(
-        "scope",
-        "Describe the work, even if the size is approximate.",
-      );
-    if ([...uploads.values()].some((v) => !v)) {
-      message("Wait for photos to finish or remove failed uploads.");
-      return false;
-    }
-  }
-  if (step === 2) {
-    if (!value("city")) return warn("city", "Enter the city.");
-    if (!/^\d{5}$/.test(value("zip")))
-      return warn("zip", "Enter a five-digit ZIP code.");
-  }
-  if (quick || step === 3) {
-    if (value("request") === "visit" && !value("street"))
-      return warn("street", "Enter a street address or choose a callback.");
-    if (!value("name")) return warn("name", "Enter your name.");
-    const phone = value("phone");
-    if (
-      (phone || value("preference") === "phone") &&
-      (!/^1?\d{10}$/.test(phone.replace(/\D/g, "")) ||
-        !/^[\d ()+.-]+$/.test(phone))
-    )
-      return warn("phone", "Enter a ten-digit US phone number.");
-    if (
-      (value("email") || value("preference") === "email") &&
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value("email"))
-    )
-      return warn("email", "Enter a valid email address.");
-    if (!field("consent").checked)
-      return warn(
-        "consent",
-        "Confirm that we can contact you about this request.",
-      );
-  }
-  return true;
-}
-function payload() {
-  return {
-    plan,
-    idempotencyKey: key,
-    name: value("name"),
-    phone: value("phone"),
-    email: value("email"),
-    property: value("type") || "unsure",
-    preference: value("preference"),
-    services: choices(),
-    scope: value("scope"),
-    notes: value("notes"),
-    city: value("city"),
-    zip: value("zip"),
-    street: value("street"),
-    timeline: value("timeline"),
-    preferredTime: value("preferredTime"),
-    request: value("request") || "callback",
-    photos: [...uploads.values()],
-    source,
-    website: value("website"),
-    service,
-    consent: field("consent").checked,
-    quick,
+
+const form = document.querySelector<HTMLFormElement>("#inquiry");
+
+if (form) {
+  const quick = form.dataset.quick === "yes";
+  const isOnline = form.dataset.mode === "online";
+  const cache = "wp-selection";
+  const params = new URLSearchParams(location.search);
+
+  const validServices = new Set([
+    "residential-painting",
+    "interior-painting",
+    "exterior-painting",
+    "cabinet-refinishing",
+    "commercial-painting",
+    "commercial-hoa-painting",
+    "office-painting",
+    "retail-painting",
+    "warehouse-painting",
+    "hoa-painting",
+    "condominium-painting",
+    "multifamily-painting",
+    "drywall-repair",
+    "popcorn-ceiling-removal",
+    "stucco-painting",
+    "wood-staining",
+    "deck-fence-staining",
+    "trim-door-painting",
+  ]);
+
+  const propertyLabels: Record<string, string> = {
+    office: "Commercial property",
+    community: "HOA / multifamily community",
+    condo: "Condominium",
   };
-}
-function update() {
-  const phone = value("preference") === "phone";
-  for (const name of ["phone", "email"]) {
-    const required = (name === "phone") === phone;
-    field(name).required = required;
-    field(name).closest("label")!.firstChild!.textContent =
-      (name === "phone" ? "Phone number" : "Email address") +
-      (required ? " (required)" : " (optional)");
-  }
-  if (quick) return;
-  const hint = hints[value("type")] || "";
-  get("advice").textContent = hint;
-  get("scopePrompt").textContent =
-    (hint || "Rooms, size and surface condition") + " (required)";
-  const visit = value("request") === "visit";
-  field("street").closest("label")!.hidden = !visit;
-  if (!visit) field("street").value = "";
-}
-function show(focus = true) {
-  clearErrors();
-  steps.forEach((s, i) => (s.hidden = i !== step));
-  back.hidden = !step;
-  next.textContent =
-    emailOnly && (quick || step === 4)
-      ? "Open email app"
-      : quick
-        ? "Request a callback"
-        : step === 4
-          ? "Send request"
-          : "Continue";
-  if (quick) return;
-  get("current").textContent = "Step " + (step + 1) + " of 5";
-  form.querySelector("progress")!.value = step + 1;
-  if (step === 4) {
-    const data = payload();
-    const lines = [
-      [
-        "Property",
-        field("type").closest("fieldset")!.querySelector("input:checked")!
-          .parentNode!.textContent,
-      ],
-      ["Work", data.services.join(", ")],
-      ["Scope", data.scope],
-      ["Timing", data.timeline],
-      ["Notes", data.notes],
-      ["Photos", String(data.photos.length)],
-      [
-        "Location",
-        [data.street, data.city, data.zip].filter(Boolean).join(", "),
-      ],
-      [
-        "Request",
-        data.request === "coverage"
-          ? "Check coverage"
-          : data.request === "visit"
-            ? "Visit request"
-            : "Callback",
-      ],
-      ["Preferred time", data.preferredTime],
-      ["Contact", data.name + " · " + data.preference],
-      ["Phone", data.phone],
-      ["Email", data.email],
-    ];
-    get("review").replaceChildren();
-    if (plan) lines.splice(3, 0, ["Planner", summary]);
-    for (const [label, text] of lines)
-      if (text) {
-        const p = document.createElement("p");
-        const strong = document.createElement("strong");
-        strong.textContent = label + " · ";
-        p.append(strong, text);
-        get("review").append(p);
-      }
-  }
-  if (focus) {
-    steps[step].tabIndex = -1;
-    steps[step].focus({ preventScroll: true });
-    form.scrollIntoView();
-  }
-}
-function upload(file: File) {
-  if (uploads.size >= 8) {
-    message("Remove a photo before adding another.");
-    return;
-  }
-  const row = document.createElement("div"),
-    status = document.createElement("span"),
-    remove = document.createElement("button"),
-    retry = document.createElement("button");
-  const progress = document.createElement("progress");
-  progress.setAttribute("aria-label", "Uploading photo");
-  status.role = "status";
-  uploads.set(row, "");
-  remove.type = retry.type = "button";
-  remove.textContent = "Cancel";
-  retry.textContent = "Retry";
-  retry.hidden = true;
-  row.append(status, progress, remove, retry);
-  get("uploads").append(row);
-  const xhr = new XMLHttpRequest();
-  const fail = (text: string) => {
-    status.textContent = file.name + " · " + text;
-    progress.hidden = true;
-    remove.textContent = "Remove";
-    retry.hidden = false;
+
+  const areaSpecials: Record<string, string> = {
+    "cardiff-by-the-sea": "Cardiff-by-the-Sea",
+    "rancho-penasquitos": "Rancho Peñasquitos",
+    "rancho-santa-fe": "Rancho Santa Fe",
+    "rancho-bernardo": "Rancho Bernardo",
+    "lake-san-marcos": "Lake San Marcos",
+    "san-marcos": "San Marcos",
+    "solana-beach": "Solana Beach",
+    "del-mar": "Del Mar",
+    "carmel-valley": "Carmel Valley",
+    "valley-center": "Valley Center",
   };
-  remove.onclick = () => {
-    xhr.abort();
-    const photoId = uploads.get(row);
-    if (photoId)
-      void fetch("/api/photos", {
-        method: "DELETE",
-        keepalive: true,
-        headers: { "Content-Type": "application/json", "X-WP-Form": "1" },
-        body: JSON.stringify({ photoId }),
-      }).catch(() => {});
-    uploads.delete(row);
-    row.remove();
-    get("photos")?.focus();
-    message();
-  };
-  retry.onclick = () => {
-    remove.click();
-    upload(file);
-  };
-  if (
-    !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
-    file.size > 4194304 ||
-    !file.size
-  ) {
-    fail("Use a JPEG, PNG or WebP up to 4 MB.");
-    retry.hidden = true;
-    return;
-  }
-  status.textContent = file.name;
-  xhr.open("POST", "/api/photos");
-  xhr.setRequestHeader("X-WP-Form", "1");
-  xhr.responseType = "json";
-  xhr.timeout = 90000;
-  xhr.upload.onprogress = (e) => {
-    if (e.lengthComputable) {
-      progress.max = e.total;
-      progress.value = e.loaded;
-    }
-  };
-  xhr.onload = () => {
-    if (!xhr.response?.photoId)
-      return fail(xhr.response?.error || "Upload failed.");
-    uploads.set(row, xhr.response.photoId);
-    progress.hidden = true;
-    status.textContent = file.name + " · Attached";
-    remove.textContent = "Remove";
-  };
-  xhr.onerror = xhr.ontimeout = () => fail("Upload interrupted.");
-  xhr.send(file);
-}
-control("preference").value = "phone";
-if (!quick) {
-  control("request").value = "callback";
-  let saved: {
-    property?: string;
-    services?: string[];
-    until?: number;
-    plan?: typeof plan;
-    city?: string;
-    zip?: string;
-  } = {};
-  try {
-    saved = JSON.parse(sessionStorage.getItem(cache) || "{}");
-    if (!saved.until || saved.until < Date.now()) {
-      saved = {};
-      sessionStorage.removeItem(cache);
-    }
-  } catch {
-    saved = {};
-  }
-  const fresh =
-    params.has("type") || params.has("service") || params.has("area");
-  control("type").value =
-    params.get("type") || (fresh ? "" : saved.property || "");
-  const work = service.includes("cabinet")
-    ? "Cabinets"
-    : service.includes("interior")
-      ? "Interior"
-      : service.includes("exterior") || service.includes("stucco")
-        ? "Exterior"
-        : service.includes("staining")
-          ? "Staining"
-          : service.includes("drywall")
-            ? "Repairs"
-            : "";
-  for (const input of form.querySelectorAll<HTMLInputElement>("[name=work]"))
-    input.checked = fresh
-      ? input.value === work
-      : !!saved.services?.includes(input.value);
-  field("city").value = (params.get("area") || "")
-    .replaceAll("-", " ")
-    .replace(/\b\w/g, (c) => c.toUpperCase());
-  get("context").textContent = service
-    ? "Selected service · " + service.replaceAll("-", " ")
-    : "";
-  if (!fresh && params.get("from") === "planner") {
-    if (saved.plan)
-      try {
-        summary = calculate(saved.plan.kind, saved.plan.inputs).summary;
-        plan = saved.plan;
-        get("context").textContent = summary;
-        field("scope").value = plan.kind + " · see attached selections";
-      } catch {}
-    if (saved.zip) {
-      field("city").value = saved.city || "";
-      field("zip").value = saved.zip;
-      control("request").value = "coverage";
-    }
-  }
-  const photos = get("photos") as HTMLInputElement;
-  if (photos)
-    photos.onchange = () => {
-      for (const file of photos.files || []) upload(file);
-      photos.value = "";
-    };
-  field("zip").oninput = async () => {
-    const zip = value("zip");
-    get("coverage").textContent = "";
-    if (!/^\d{5}$/.test(zip)) return;
-    get("coverage").textContent = "Checking ZIP…";
-    try {
-      const data = await (
-        await fetch("/api/coverage?zip=" + zip, {
-          signal: AbortSignal.timeout(7000),
-        })
-      ).json();
-      if (value("zip") === zip)
-        get("coverage").textContent =
-          data.message || "We’ll check the address before confirming a visit.";
-    } catch {
-      if (value("zip") === zip)
-        get("coverage").textContent = "We can check coverage by phone.";
-    }
-  };
-  get("reset").onclick = () => {
-    if (sending) return;
-    for (const row of uploads.keys()) row.querySelector("button")?.click();
-    try {
-      sessionStorage.removeItem(cache);
-    } catch {}
-    location.replace("/free-estimate/");
-  };
-}
-form.onchange = (e) => {
-  if (
-    !quick &&
-    ["type", "work"].includes((e.target as HTMLInputElement).name)
-  ) {
-    if ((e.target as HTMLInputElement).name === "type") {
-      field("scope").value = "";
-      field("notes").value = "";
-    }
-    if (plan) {
-      plan = undefined;
-      get("context").textContent = "";
-      if (field("scope").value.endsWith("see attached selections"))
-        field("scope").value = "";
-    }
-  }
-  clearErrors();
-  update();
-  if (!quick)
-    try {
-      const prev = JSON.parse(sessionStorage.getItem(cache) || "{}");
-      sessionStorage.setItem(
-        cache,
-        JSON.stringify({
-          ...prev,
-          plan,
-          property: value("type"),
-          services: choices(),
-          until: Date.now() + 3600000,
-        }),
-      );
-    } catch {}
-};
-back.onclick = () => {
-  if (!sending && step > 0) {
-    step--;
-    show();
-  }
-};
-form.onsubmit = async (event) => {
-  event.preventDefault();
-  if (sending || !validate()) return;
-  if (step < 4 && !quick) {
-    step++;
-    track("estimate_step_completed", step);
-    show();
-    return;
-  }
-  const data = payload();
-  if (emailOnly) {
-    if (data.website) return;
-    const body = [
-      "I would like to request " +
-        (quick ? "a callback." : "a painting estimate."),
-      "Name: " + data.name,
-      "Contact by: " + data.preference,
-      data.phone,
-      data.email,
-      "Property: " + data.property,
-      "Painting: " + data.services.join(", "),
-      data.service,
-      data.scope,
-      summary,
-      data.notes,
-      [data.street, data.city, data.zip].filter(Boolean).join(", "),
-      data.timeline,
-      "Request: " + data.request,
-      data.preferredTime,
-      "You may contact me about this request.",
-    ]
-      .filter(Boolean)
-      .join("\r\n");
-    const note = get("notice");
-    const fallback = document.createElement("textarea");
-    fallback.readOnly = true;
-    fallback.rows = 6;
-    fallback.setAttribute("aria-label", "Copy your request");
-    fallback.value = body;
-    note.replaceChildren(
-      "Send the message in your email app. If it did not open, copy this request into an email to info@wppaint.com or call (760) 421-3216.",
-      fallback,
+
+  const byId = <T extends HTMLElement = HTMLElement>(id: string) =>
+    document.getElementById(id) as T | null;
+
+  const field = (name: string) =>
+    form.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+      `[name="${name}"]`,
     );
-    const suffix = "\r\n… (copy full details from the box on the page)";
-    let mailBody = body;
-    let encoded = "";
-    try {
-      encoded = encodeURIComponent(mailBody);
-      if (encoded.length > 1800) {
-        const chars = Array.from(body);
-        let hi = chars.length;
-        while (hi > 0) {
-          const cand = chars.slice(0, hi).join("") + suffix;
-          const enc = encodeURIComponent(cand);
-          if (enc.length <= 1800) {
-            encoded = enc;
-            break;
-          }
-          hi = Math.max(
-            0,
-            hi - Math.max(20, Math.floor((enc.length - 1800) / 3)),
-          );
-        }
-      }
-    } catch {
-      encoded = encodeURIComponent(
-        "Painting inquiry from " + data.name + suffix,
-      );
-    }
-    location.href =
-      "mailto:info@wppaint.com?subject=Painting%20" +
-      (quick ? "callback" : "estimate") +
-      "&body=" +
-      encoded;
-    return;
-  }
-  sending = true;
-  next.disabled = back.disabled = true;
-  form.setAttribute("aria-busy", "true");
-  next.textContent = "Sending…";
+
+  const value = (name: string) => {
+    const el = field(name);
+    return el ? el.value.trim() : "";
+  };
+
+  const choices = () =>
+    [
+      ...form.querySelectorAll<HTMLInputElement>('input[name="work"]:checked'),
+    ].map((i) => i.value);
+
+  const activeContactMethod = (): "phone" | "email" => {
+    if (quick) return "phone";
+    const checked = form.querySelector<HTMLInputElement>(
+      'input[name="contactMethod"]:checked',
+    );
+    return checked?.value === "email" ? "email" : "phone";
+  };
+
+  const newUuid = () =>
+    typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) =>
+          (
+            Number(c) ^
+            (crypto.getRandomValues(new Uint8Array(1))[0] &
+              (15 >> (Number(c) / 4)))
+          ).toString(16),
+        );
+
+  const formatArea = (slug: string) =>
+    areaSpecials[slug] ||
+    slug.replaceAll("-", " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+  const formatServiceName = (slug: string) =>
+    slug
+      .replaceAll("-", " ")
+      .replace(/\b\w/g, (c) => c.toUpperCase())
+      .replace(/\bHoa\b/g, "HOA");
+
+  let source = location.pathname;
   try {
-    const res = await fetch("/api/estimates", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-WP-Form": "1" },
-      body: JSON.stringify(data),
-      signal: AbortSignal.timeout(20000),
-    });
-    const result = await res.json();
-    if (!res.ok || !result.leadId) {
-      message(result.error || "Could not confirm the request. Try again.");
+    const prev = document.referrer ? new URL(document.referrer) : null;
+    if (
+      prev &&
+      prev.origin === location.origin &&
+      !quick &&
+      prev.pathname !== location.pathname &&
+      /^\/(?:[a-z0-9-]+\/)*$/.test(prev.pathname)
+    ) {
+      source = prev.pathname;
+    }
+  } catch {}
+
+  const rawService = (params.get("service") || "").trim();
+  let serviceSlug = validServices.has(rawService) ? rawService : "";
+  let property: "home" | "condo" | "office" | "community" | "unsure" = "unsure";
+  let plan: { kind: string; inputs: Inputs; version?: string } | undefined;
+  let planSummary = "";
+
+  const submitBtn = byId<HTMLButtonElement>("submit")!;
+  const submitLabel = submitBtn.querySelector<HTMLElement>(".cta-label");
+  const defaultBtnText = quick
+    ? "Request a callback"
+    : "Request my free estimate";
+  const problemBox = byId("problem")!;
+  const noticeBox = byId("notice")!;
+  const contextBar = byId("context-bar");
+  const contextText = byId("context");
+  const clearContextBtn = byId<HTMLButtonElement>("clear-context");
+  const coverageBox = byId("coverage");
+  const notesCount = byId("notes-count");
+
+  const contactMemory: Record<"phone" | "email", string> = {
+    phone: field("phone")?.value || "",
+    email: field("email")?.value || "",
+  };
+
+  const dirty = new Set<string>();
+  let sending = false;
+  let accepted = false;
+  let needsFreshKeyOnEdit = false;
+  let key = newUuid();
+  let coverageSeq = 0;
+  let coverageTimer: ReturnType<typeof setTimeout> | undefined;
+
+  function renderContext() {
+    if (quick || !contextBar || !contextText) return;
+    const parts: string[] = [];
+    if (propertyLabels[property]) parts.push(propertyLabels[property]);
+    if (planSummary) parts.push(planSummary);
+    else if (serviceSlug && !propertyLabels[property]) {
+      // Only show service context chip if it adds context beyond a prechecked box
+      const mapped = mapServiceCheckbox(serviceSlug);
+      if (!mapped) parts.push(formatServiceName(serviceSlug));
+    } else if (serviceSlug && propertyLabels[property]) {
+      parts.push(formatServiceName(serviceSlug));
+    }
+    if (!parts.length) {
+      contextText.textContent = "";
+      contextBar.hidden = true;
       return;
     }
-    if (!quick)
-      try {
-        sessionStorage.removeItem(cache);
-      } catch {}
-    const done = document.createElement("section");
-    done.tabIndex = -1;
-    const title = document.createElement("h2"),
-      note = document.createElement("p");
-    title.textContent = "Request saved";
-    note.textContent =
-      (form.dataset.mode === "online"
-        ? "Your reference is "
-        : "Local preview reference ") +
-      result.leadId +
-      (form.dataset.mode === "online"
-        ? ". We will review your request. A visit requires separate confirmation."
-        : ". No appointment is booked. No messages were sent.");
-    done.append(title, note);
-    form.replaceWith(done);
-    done.focus();
-  } catch {
-    message(
-      "Unable to confirm receipt. Keep your answers here and retry or call (760) 421-3216.",
-    );
-  } finally {
-    sending = false;
-    form.removeAttribute("aria-busy");
-    next.disabled = back.disabled = false;
-    next.textContent = quick ? "Request a callback" : "Send request";
+    contextText.textContent = parts.join(" · ");
+    contextBar.hidden = false;
   }
-};
-form.hidden = false;
-update();
-show(false);
+
+  function mapServiceCheckbox(slug: string): string {
+    if (!slug) return "";
+    if (
+      /^(commercial|office|retail|warehouse|hoa|condominium|multifamily|residential)/.test(
+        slug,
+      )
+    )
+      return "";
+    if (slug.includes("cabinet")) return "Cabinets";
+    if (slug.includes("interior")) return "Interior";
+    if (slug.includes("exterior") || slug.includes("stucco")) return "Exterior";
+    if (slug.includes("staining")) return "Staining";
+    if (slug.includes("drywall") || slug.includes("popcorn")) return "Repairs";
+    return "";
+  }
+
+  function normalizeServiceLabel(label: string): string {
+    if (label === "Other or unsure") return "Other / not sure";
+    return label;
+  }
+
+  function showProblem(text = "", includeAlternatives = false) {
+    problemBox.replaceChildren();
+    if (!text) return;
+    problemBox.append(text);
+    if (includeAlternatives) {
+      const links = document.createElement("span");
+      links.className = "problem-links";
+      const tel = document.createElement("a");
+      tel.href = "tel:+17604213216";
+      tel.textContent = "Call (760) 421-3216";
+      const sep = document.createTextNode(" · ");
+      const mail = document.createElement("a");
+      mail.href = "mailto:info@wppaint.com";
+      mail.textContent = "Email info@wppaint.com";
+      links.append(" ", tel, sep, mail);
+      problemBox.append(links);
+    }
+    problemBox.focus();
+  }
+
+  function errorTarget(name: string): {
+    holder: HTMLElement | null;
+    controls: HTMLElement[];
+  } {
+    if (name === "work") {
+      const fs = form!.querySelector<HTMLElement>("fieldset.service-group");
+      const first = form!.querySelector<HTMLElement>('input[name="work"]');
+      return {
+        holder: fs,
+        controls: [fs, first].filter(Boolean) as HTMLElement[],
+      };
+    }
+    const el = field(name);
+    if (!el) return { holder: null, controls: [] };
+    const holder =
+      el.closest<HTMLElement>(".field-group, .consent-block") ||
+      el.closest<HTMLElement>("label");
+    return { holder, controls: [el] };
+  }
+
+  function clearFieldError(name: string) {
+    const id = `${name}-error`;
+    const existing = document.getElementById(id);
+    if (existing) existing.remove();
+    const { controls } = errorTarget(name);
+    for (const c of controls) {
+      c.removeAttribute("aria-invalid");
+      if (c.getAttribute("aria-describedby") === id) {
+        c.removeAttribute("aria-describedby");
+      }
+    }
+  }
+
+  function setFieldError(name: string, text: string) {
+    clearFieldError(name);
+    const { holder, controls } = errorTarget(name);
+    if (!holder || !controls.length) return;
+    const id = `${name}-error`;
+    const p = document.createElement("p");
+    p.className = "invalid";
+    p.role = "alert";
+    p.id = id;
+    p.textContent = text;
+    holder.append(p);
+    for (const c of controls) {
+      c.setAttribute("aria-invalid", "true");
+      c.setAttribute("aria-describedby", id);
+    }
+  }
+
+  function checkField(name: string): string {
+    if (name === "work") {
+      if (quick) return "";
+      return choices().length
+        ? ""
+        : "Choose a service or select Other / not sure.";
+    }
+    if (name === "name") {
+      return value("name") ? "" : "Enter your name.";
+    }
+    if (name === "phone") {
+      if (!quick && activeContactMethod() !== "phone") return "";
+      const raw = value("phone");
+      if (!raw) return "Enter your phone number.";
+      const digits = raw.replace(/\D/g, "");
+      if (!/^1?\d{10}$/.test(digits) || !/^[+\d() .-]+$/.test(raw)) {
+        return "Enter a 10-digit US phone number.";
+      }
+      return "";
+    }
+    if (name === "email") {
+      if (quick || activeContactMethod() !== "email") return "";
+      const raw = value("email");
+      if (!raw) return "Enter your email address.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) {
+        return "Enter a valid email address.";
+      }
+      return "";
+    }
+    if (name === "location") {
+      return value("location").length > 120
+        ? "Keep city or ZIP under 120 characters."
+        : "";
+    }
+    if (name === "notes") {
+      return value("notes").length > 2000
+        ? "Keep notes under 2,000 characters."
+        : "";
+    }
+    if (name === "consent") {
+      const box = field("consent") as HTMLInputElement | null;
+      return box?.checked
+        ? ""
+        : "Confirm that we may contact you about this request.";
+    }
+    return "";
+  }
+
+  function categoryForField(name: string) {
+    return name === "work" ? "services" : name;
+  }
+
+  function validateFieldOnBlur(name: string) {
+    const hasError = !!document.getElementById(`${name}-error`);
+    if (!dirty.has(name) && !hasError) return;
+    const err = checkField(name);
+    if (err) setFieldError(name, err);
+    else clearFieldError(name);
+  }
+
+  function validateAll(): boolean {
+    showProblem();
+    const order = quick
+      ? ["name", "phone", "notes", "consent"]
+      : ["work", "name", activeContactMethod(), "location", "notes", "consent"];
+
+    let firstBadName = "";
+    for (const name of order) {
+      const err = checkField(name);
+      if (err) {
+        setFieldError(name, err);
+        if (!firstBadName) firstBadName = name;
+      } else {
+        clearFieldError(name);
+      }
+    }
+
+    if (!firstBadName) return true;
+    track("estimate_validation_error", categoryForField(firstBadName));
+    const focusEl =
+      firstBadName === "work"
+        ? form!.querySelector<HTMLElement>('input[name="work"]')
+        : field(firstBadName);
+    if (focusEl) {
+      focusEl.focus({ preventScroll: true });
+      focusEl.scrollIntoView({ block: "center" });
+    }
+    return false;
+  }
+
+  function syncContact(restore = true) {
+    if (quick) return;
+    const method = activeContactMethod();
+    const hiddenMethod = method === "phone" ? "email" : "phone";
+    const visibleLabel = form!.querySelector<HTMLElement>(
+      `label[data-contact="${method}"]`,
+    );
+    const hiddenLabel = form!.querySelector<HTMLElement>(
+      `label[data-contact="${hiddenMethod}"]`,
+    );
+    const visibleInput = field(method) as HTMLInputElement | null;
+    const hiddenInput = field(hiddenMethod) as HTMLInputElement | null;
+
+    if (hiddenInput) {
+      if (hiddenInput.value) contactMemory[hiddenMethod] = hiddenInput.value;
+      hiddenInput.required = false;
+      clearFieldError(hiddenMethod);
+    }
+    if (hiddenLabel) hiddenLabel.hidden = true;
+    if (visibleLabel) visibleLabel.hidden = false;
+    if (visibleInput) {
+      visibleInput.required = true;
+      if (restore && !visibleInput.value && contactMemory[method]) {
+        visibleInput.value = contactMemory[method];
+      }
+    }
+  }
+
+  function updateNotesCounter() {
+    if (!notesCount) return;
+    const len = (field("notes")?.value || "").length;
+    if (len >= 1700) {
+      notesCount.textContent = `${len.toLocaleString("en-US")} / 2,000 characters`;
+      notesCount.hidden = false;
+    } else {
+      notesCount.textContent = "";
+      notesCount.hidden = true;
+    }
+  }
+
+  function extractZip(text: string): string {
+    const trimmed = text.trim();
+    const match = trimmed.match(/(?:^|[\s,])(\d{5})$/);
+    return match ? match[1] : "";
+  }
+
+  async function lookupCoverage(zip: string) {
+    if (!coverageBox) return;
+    const seq = ++coverageSeq;
+    coverageBox.textContent = "Checking ZIP…";
+    try {
+      const resp = await fetch("/api/coverage?zip=" + encodeURIComponent(zip), {
+        signal: AbortSignal.timeout(7000),
+      });
+      if (seq !== coverageSeq) return;
+      if (!resp.ok) {
+        coverageBox.textContent = "We’ll confirm coverage when we follow up.";
+        return;
+      }
+      const data = await resp.json();
+      if (seq !== coverageSeq) return;
+      coverageBox.textContent =
+        data.message || "We’ll confirm coverage when we follow up.";
+    } catch {
+      if (seq === coverageSeq) {
+        coverageBox.textContent = "We’ll confirm coverage when we follow up.";
+      }
+    }
+  }
+
+  function scheduleCoverageCheck(immediate = false) {
+    if (quick || !coverageBox) return;
+    clearTimeout(coverageTimer);
+    coverageSeq++;
+    const zip = extractZip(value("location"));
+    if (!zip) {
+      coverageBox.textContent = "";
+      return;
+    }
+    if (immediate) {
+      void lookupCoverage(zip);
+    } else {
+      coverageTimer = setTimeout(() => void lookupCoverage(zip), 250);
+    }
+  }
+
+  function initContext() {
+    if (quick) return;
+
+    const urlType = (params.get("type") || "").trim();
+    const hasExplicitUrl =
+      params.has("type") || params.has("service") || params.has("area");
+    const fromPlanner = params.get("from") === "planner";
+
+    if (
+      urlType === "home" ||
+      urlType === "condo" ||
+      urlType === "office" ||
+      urlType === "community"
+    ) {
+      property = urlType;
+    }
+
+    // Prefill editable service checkbox only if user hasn't already chosen on Back nav
+    if (serviceSlug && !choices().length) {
+      const mapped = mapServiceCheckbox(serviceSlug);
+      if (mapped) {
+        const cb = form!.querySelector<HTMLInputElement>(
+          `input[name="work"][value="${mapped}"]`,
+        );
+        if (cb) cb.checked = true;
+      }
+    }
+
+    // Prefill editable location from ?area= only if user hasn't already entered one
+    const areaSlug = (params.get("area") || "").trim().toLowerCase();
+    const locInput = field("location");
+    if (areaSlug && locInput && !locInput.value.trim()) {
+      locInput.value = formatArea(areaSlug);
+    }
+
+    // Load planner / visualizer / ZIP checker handoff safely
+    if (fromPlanner && !hasExplicitUrl) {
+      let saved: {
+        property?: string;
+        services?: unknown;
+        until?: number;
+        plan?: { kind?: unknown; inputs?: unknown; version?: unknown };
+        city?: string;
+        zip?: string;
+      } | null = null;
+      try {
+        const raw = sessionStorage.getItem(cache);
+        if (raw) saved = JSON.parse(raw);
+      } catch {
+        saved = null;
+        try {
+          sessionStorage.removeItem(cache);
+        } catch {}
+      }
+
+      if (
+        saved &&
+        typeof saved.until === "number" &&
+        saved.until >= Date.now()
+      ) {
+        if (
+          saved.property === "home" ||
+          saved.property === "condo" ||
+          saved.property === "office" ||
+          saved.property === "community"
+        ) {
+          property = saved.property;
+        }
+
+        if (
+          saved.plan &&
+          typeof saved.plan.kind === "string" &&
+          saved.plan.inputs &&
+          typeof saved.plan.inputs === "object" &&
+          !Array.isArray(saved.plan.inputs)
+        ) {
+          try {
+            const inputs = saved.plan.inputs as Inputs;
+            const calc = calculate(saved.plan.kind, inputs);
+            plan = {
+              kind: saved.plan.kind,
+              inputs,
+              ...(typeof saved.plan.version === "string" && saved.plan.version
+                ? { version: saved.plan.version }
+                : {}),
+            };
+            planSummary = calc.summary;
+          } catch {
+            plan = undefined;
+            planSummary = "";
+          }
+        }
+
+        // Preselect services from planner ONLY when not Commercial/HOA (never guess Interior/Exterior)
+        const isCommOrHoa = property === "office" || property === "community";
+        if (
+          !isCommOrHoa &&
+          Array.isArray(saved.services) &&
+          !choices().length
+        ) {
+          for (const rawItem of saved.services) {
+            if (typeof rawItem !== "string") continue;
+            const normalized = normalizeServiceLabel(rawItem);
+            const cb = form!.querySelector<HTMLInputElement>(
+              `input[name="work"][value="${normalized}"]`,
+            );
+            if (cb) cb.checked = true;
+          }
+        }
+
+        // Prefill location from ZIP checker handoff
+        if (
+          locInput &&
+          !locInput.value.trim() &&
+          typeof saved.zip === "string" &&
+          /^\d{5}$/.test(saved.zip)
+        ) {
+          const cityPart =
+            typeof saved.city === "string" ? saved.city.trim() : "";
+          locInput.value = [cityPart, saved.zip].filter(Boolean).join(" ");
+          scheduleCoverageCheck(true);
+        }
+      } else if (saved) {
+        try {
+          sessionStorage.removeItem(cache);
+        } catch {}
+      }
+    }
+
+    renderContext();
+  }
+
+  function buildPayload() {
+    const method = activeContactMethod();
+    const base: Record<string, unknown> = {
+      idempotencyKey: key,
+      kind: quick ? "callback" : "estimate",
+      name: value("name"),
+      contactMethod: method,
+      notes: value("notes"),
+      source,
+      website: value("website"),
+      consent: (field("consent") as HTMLInputElement).checked,
+    };
+
+    // Exclude inactive contact method completely from submission
+    if (method === "phone") {
+      base.phone = value("phone");
+    } else {
+      base.email = value("email");
+    }
+
+    if (!quick) {
+      base.services = choices();
+      base.property = property;
+      const loc = value("location");
+      if (loc) base.location = loc;
+      if (serviceSlug) base.service = serviceSlug;
+      if (plan) base.plan = plan;
+    }
+
+    return base;
+  }
+
+  function wipeSensitiveState() {
+    contactMemory.phone = "";
+    contactMemory.email = "";
+    plan = undefined;
+    planSummary = "";
+    property = "unsure";
+    serviceSlug = "";
+    for (const name of ["name", "phone", "email", "location", "notes"]) {
+      const el = field(name);
+      if (el) el.value = "";
+    }
+    form!.reset();
+    if (contextBar) contextBar.hidden = true;
+    try {
+      sessionStorage.removeItem(cache);
+    } catch {}
+  }
+
+  function showConfirmation(leadId: string) {
+    wipeSensitiveState();
+    const done = document.createElement("section");
+    done.className = "form-confirmed";
+    done.setAttribute("aria-labelledby", "confirmed-heading");
+
+    const heading = document.createElement("h2");
+    heading.id = "confirmed-heading";
+    heading.tabIndex = -1;
+    heading.textContent = "Thanks, we received your request.";
+
+    const copy = document.createElement("p");
+    copy.textContent = isOnline
+      ? quick
+        ? "We received your callback request and will follow up by phone to talk through your project."
+        : "We received your estimate request and will follow up using the contact method you selected to discuss your project and any walkthrough details."
+      : "Local preview only — saved to local test storage. No messages were sent and no visit is booked.";
+
+    const ref = document.createElement("p");
+    ref.className = "confirmed-ref";
+    const code = document.createElement("code");
+    code.textContent = leadId;
+    ref.append("Reference ID: ", code);
+
+    const alt = document.createElement("p");
+    alt.className = "confirmed-alt";
+    const tel = document.createElement("a");
+    tel.href = "tel:+17604213216";
+    tel.textContent = "(760) 421-3216";
+    alt.append("Need to add something right away? Call ", tel, ".");
+
+    done.append(heading, copy, ref, alt);
+    form!.replaceWith(done);
+    heading.focus();
+    done.scrollIntoView({ block: "nearest" });
+  }
+
+  clearContextBtn?.addEventListener("click", () => {
+    property = "unsure";
+    plan = undefined;
+    planSummary = "";
+    serviceSlug = "";
+    try {
+      sessionStorage.removeItem(cache);
+    } catch {}
+    renderContext();
+    noticeBox.textContent = "Included project context removed.";
+    const firstInput =
+      form.querySelector<HTMLElement>('input[name="work"]') || field("name");
+    firstInput?.focus();
+  });
+
+  form.addEventListener("input", (e) => {
+    const target = e.target as HTMLInputElement | HTMLTextAreaElement | null;
+    if (!target?.name) return;
+    if (needsFreshKeyOnEdit) {
+      key = newUuid();
+      needsFreshKeyOnEdit = false;
+    }
+    dirty.add(target.name);
+    if (target.name === "phone") contactMemory.phone = target.value;
+    if (target.name === "email") contactMemory.email = target.value;
+    if (target.name === "notes") updateNotesCounter();
+    if (target.name === "location") scheduleCoverageCheck(false);
+    if (
+      document.getElementById(`${target.name}-error`) &&
+      !checkField(target.name)
+    ) {
+      clearFieldError(target.name);
+    }
+  });
+
+  form.addEventListener("change", (e) => {
+    const target = e.target as HTMLInputElement | null;
+    if (!target?.name) return;
+    if (needsFreshKeyOnEdit) {
+      key = newUuid();
+      needsFreshKeyOnEdit = false;
+    }
+    if (target.name === "contactMethod") {
+      syncContact(true);
+      return;
+    }
+    dirty.add(target.name);
+    if (target.name === "work" && choices().length) {
+      clearFieldError("work");
+    }
+    if (target.name === "consent" && target.checked) {
+      clearFieldError("consent");
+    }
+  });
+
+  form.addEventListener(
+    "blur",
+    (e) => {
+      const target = e.target as HTMLInputElement | HTMLTextAreaElement | null;
+      if (!target?.name) return;
+      if (
+        ["name", "phone", "email", "location", "notes"].includes(target.name)
+      ) {
+        validateFieldOnBlur(target.name);
+      }
+    },
+    true,
+  );
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (sending || accepted) return;
+    if (!validateAll()) return;
+
+    const data = buildPayload();
+    if (data.website) return;
+
+    sending = true;
+    submitBtn.disabled = true;
+    form.setAttribute("aria-busy", "true");
+    if (submitLabel) submitLabel.textContent = "Sending…";
+    noticeBox.textContent = "Sending…";
+    showProblem();
+
+    let confirmed = false;
+    try {
+      const res = await fetch("/api/estimates", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-WP-Form": "1" },
+        body: JSON.stringify(data),
+        signal: AbortSignal.timeout(20000),
+      });
+      const result = await res.json().catch(() => ({}));
+
+      if (res.ok && typeof result?.leadId === "string" && result.leadId) {
+        confirmed = true;
+        if (!accepted) {
+          accepted = true;
+          track(quick ? "callback_accepted" : "estimate_accepted");
+        }
+        key = newUuid();
+        showConfirmation(result.leadId);
+        return;
+      }
+
+      if (res.status === 429) {
+        const retryAfter = Number(res.headers.get("Retry-After"));
+        const waitText =
+          Number.isFinite(retryAfter) && retryAfter > 0
+            ? `Wait ${Math.ceil(retryAfter)} seconds and try again, or call (760) 421-3216.`
+            : "Wait a moment and try again, or call (760) 421-3216.";
+        showProblem("Too many attempts. " + waitText, true);
+        return;
+      }
+
+      if (res.status === 409) {
+        needsFreshKeyOnEdit = true;
+        showProblem(
+          result?.error ||
+            "A different request with this reference was already saved. Edit your request to submit a new one, or call (760) 421-3216.",
+          true,
+        );
+        return;
+      }
+
+      if (res.status === 400 && typeof result?.error === "string") {
+        showProblem(result.error, false);
+        return;
+      }
+
+      showProblem(
+        "We couldn't confirm your request. Try again or call (760) 421-3216.",
+        true,
+      );
+    } catch {
+      showProblem(
+        "We couldn't confirm your request. Try again or call (760) 421-3216.",
+        true,
+      );
+    } finally {
+      sending = false;
+      if (!confirmed) {
+        form.removeAttribute("aria-busy");
+        submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = defaultBtnText;
+        noticeBox.textContent = "";
+      }
+    }
+  });
+
+  window.addEventListener("pageshow", () => {
+    // Resync contact toggle without clobbering user edits restored via BFcache
+    syncContact(false);
+    updateNotesCounter();
+  });
+
+  initContext();
+  syncContact(false);
+  updateNotesCounter();
+  form.dataset.ready = "1";
+}

@@ -2,7 +2,12 @@ import { randomUUID } from "node:crypto";
 import pg from "pg";
 import type { Storage } from "./api.js";
 
-function createStore(connectionString: string): Storage {
+export interface PostgresStore extends Storage {
+  markDelivered(leadId: string): Promise<void>;
+  markDeliveryFailed(leadId: string): Promise<void>;
+}
+
+function createStore(connectionString: string): PostgresStore {
   const pool = new pg.Pool({
     connectionString,
     max: 3,
@@ -77,8 +82,21 @@ function createStore(connectionString: string): Storage {
         client.release(releaseErr);
       }
     },
+    async markDelivered(leadId) {
+      await pool.query(
+        "UPDATE wp_outbox SET delivered=now() WHERE lead=$1 AND delivered IS NULL",
+        [leadId],
+      );
+    },
+    async markDeliveryFailed(leadId) {
+      await pool.query(
+        "UPDATE wp_outbox SET attempts=attempts+1, next_attempt=now()+interval '1 minute' WHERE lead=$1 AND delivered IS NULL",
+        [leadId],
+      );
+    },
   };
 }
-export const postgres = process.env.WP_DATABASE_URL
+
+export const postgres: PostgresStore | undefined = process.env.WP_DATABASE_URL
   ? createStore(process.env.WP_DATABASE_URL)
   : undefined;

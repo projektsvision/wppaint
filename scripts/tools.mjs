@@ -4,11 +4,19 @@ import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { calculate, models } from "../dist/math.js";
 import { readBook } from "../dist/pricing.js";
+
 process.env.WP_DATA = "tmp/tools-" + randomUUID();
-process.env.PLAYWRIGHT_BROWSERS_PATH ??= "0";
+if (
+  (await import("node:fs")).existsSync(
+    "node_modules/playwright-core/.local-browsers",
+  )
+)
+  process.env.PLAYWRIGHT_BROWSERS_PATH ??= "0";
+
 const { chromium, firefox, webkit } = await import("playwright");
 const { server } = await import("../dist/server.js");
 const { db } = await import("../dist/store.js");
+
 const dir = "docs/qa/phase-5/";
 mkdirSync(dir, { recursive: true });
 const log = [];
@@ -16,12 +24,14 @@ const defaults = (k) =>
   Object.fromEntries(
     models[k].map((f) => [f[0], String(f.length === 2 ? f[1][0] : f[3])]),
   );
+
 process.env.WP_PRICES = "preview";
 process.env.NODE_ENV = "production";
 assert.equal(readBook(), undefined);
 process.env.NODE_ENV = "development";
 const book = readBook();
 assert.equal(book.version, "preview-1");
+
 const run = (k, replace = {}) =>
   calculate(k, { ...defaults(k), ...replace }, book);
 for (const val of ["0", "", "-1", "999999999999", "2.52", "NaN"])
@@ -47,12 +57,17 @@ assert(
     run("Interior").low,
 );
 assert.equal(run("Commercial").low, undefined);
+const prodInterior = calculate("Interior", defaults("Interior"));
+assert(!prodInterior.result.includes("$") && !prodInterior.note.includes("$"));
 log.push(
   "Bounds, round-up, net area, modifiers, minimum, counts, manual review, preview version and production gate passed.",
 );
+
 server.listen(0, "127.0.0.1");
 await once(server, "listening");
 const base = "http://127.0.0.1:" + server.address().port;
+const axeSrc = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
+
 try {
   for (const [engine, launcher] of Object.entries({
     chromium,
@@ -73,13 +88,16 @@ try {
         p.on("pageerror", (e) => errors.push(e.message));
         const go = (slug) => p.goto(base + "/tools/" + slug + "/");
         const click = (s) =>
-          width === 390 ? p.locator(s).tap() : p.locator(s).click();
+          width === 390
+            ? p.locator(s).first().tap()
+            : p.locator(s).first().click();
+
         async function shot(name) {
           if (engine !== "chromium") return;
           await p.evaluate(() => document.fonts.ready);
           assert(
             await p.evaluate(
-              () => innerWidth === document.documentElement.scrollWidth,
+              () => document.documentElement.scrollWidth <= innerWidth,
             ),
             name + " width",
           );
@@ -87,9 +105,7 @@ try {
             path: dir + width + "-" + name + ".png",
             fullPage: true,
           });
-          await p.evaluate(
-            readFileSync("node_modules/axe-core/axe.min.js", "utf8"),
-          );
+          await p.evaluate(axeSrc);
           const issues = await p.evaluate(async () =>
             (
               await window.axe.run(document, {
@@ -108,6 +124,8 @@ try {
           );
           assert.deepEqual(issues, []);
         }
+
+        // 1. Main painting cost calculator (all 5 project branches + #resetTool)
         await go("painting-cost-calculator");
         for (const k of [
           "Exterior",
@@ -117,30 +135,40 @@ try {
           "Interior",
         ]) {
           await p.selectOption("[name=kind]", k);
-          await click("#planner button");
+          await click("#planner button.cta");
           await p.locator("#transfer").waitFor();
           assert.equal(await p.textContent("#answer"), run(k).result);
           await shot(k);
         }
+
+        // Verify #resetTool restores defaults on cost calculator
+        await p.fill('[name="Length (ft)"]', "25");
+        await click("#resetTool");
+        assert.equal(await p.inputValue('[name="Length (ft)"]'), "14");
+        assert.match(
+          (await p.textContent("#toolStatus")) || "",
+          /Inputs reset to defaults/i,
+        );
+
+        // Transfer into new 1-screen /free-estimate/?from=planner with #context-bar
         if (engine === "chromium") {
+          await click("#planner button.cta");
+          await p.locator("#transfer").waitFor();
           await click("#transfer");
+          await p.locator("#context-bar:not([hidden])").waitFor();
           await p
             .locator("#context")
             .getByText(/Length/)
             .waitFor();
-          await click("#next");
-          assert.match(await p.inputValue("[name=scope]"), /Interior/);
-          await click("#next");
-          await p.fill("[name=city]", "Vista");
-          await p.fill("[name=zip]", "92083");
-          await click("#next");
+          assert(
+            await p.locator('input[name="work"][value="Interior"]').isChecked(),
+          );
           await p.fill("[name=name]", "Fixture");
           await p.fill("[name=phone]", "7605550111");
-          await click("[name=consent]");
-          await click("#next");
-          assert.match(await p.textContent("#review"), /Length/);
-          await click("#next");
-          await p.getByText("Request saved").waitFor();
+          await p.fill("[name=location]", "Vista 92083");
+          await click("label.agree");
+          await click("#submit");
+          await p.getByText("Thanks, we received your request.").waitFor();
           const stored = JSON.parse(
             db.prepare("SELECT payload FROM leads ORDER BY rowid DESC").get()
               .payload,
@@ -157,43 +185,95 @@ try {
             },
             body: JSON.stringify({
               ...body,
+              website: "",
               idempotencyKey: randomUUID(),
               plan: { ...body.plan, low: 2 },
             }),
           });
           assert.equal(spoof.status, 400);
         }
+
+        // Production mode: scope summary without invented dollars
         process.env.NODE_ENV = "production";
         assert.deepEqual(await (await fetch(base + "/api/pricing")).json(), {
           status: "unavailable",
         });
         await go("painting-cost-calculator");
-        await click("#planner button");
-        await p.getByText("Request a written quote").waitFor();
+        await click("#planner button.cta");
+        await p.getByText(/request a written quote/i).waitFor();
+        assert.equal(await p.textContent("#resultHeading"), "Scope summary");
         assert(!(await p.textContent("body")).includes("$"));
         await shot("disabled");
         process.env.NODE_ENV = "development";
+
+        // 2. Paint quantity calculator + #resetTool
         await go("paint-quantity-calculator");
         await p.fill('[name="Wall openings (sq ft)"]', "18");
         await p.locator("[name=Coats]").press("Enter");
         await p.locator("#answer").getByText("3 gallons").waitFor();
         await shot("gallons");
+        await click("#resetTool");
+        assert.equal(await p.inputValue('[name="Wall openings (sq ft)"]'), "0");
+        assert.match(
+          (await p.textContent("#toolStatus")) || "",
+          /Inputs reset to defaults/i,
+        );
+
+        // 3. Service area checker + #resetTool + #transfer to [name=location]
         await go("service-area-checker");
+        await p.fill("[name=zip]", "92083");
+        await click("#resetTool");
+        assert.equal(await p.inputValue("[name=zip]"), "");
         for (const zip of ["92078", "10001", "92999", "92083"]) {
           await p.fill("[name=zip]", zip);
-          await click("#planner button");
+          await click("#planner button.cta");
           await p.locator("#transfer").waitFor();
           await shot("zip-" + zip);
         }
         await click("#transfer");
-        await p.locator("form").waitFor();
-        assert.equal(await p.inputValue("[name=city]"), "Vista");
-        assert.equal(await p.inputValue("[name=zip]"), "92083");
-        await go("color-visualizer");
+        await p.locator('#inquiry[data-ready="1"]').waitFor();
+        assert.equal(await p.inputValue("[name=location]"), "Vista 92083");
+
+        // 4. Color visualizer: URL pre-selection, non-drag Before/After buttons, 3 scenes, undo/reset/export/transfer
+        await p.goto(
+          base + "/tools/color-visualizer/?scene=Interior&color=Clay",
+        );
+        await p.locator("[data-color=Clay]:enabled").waitFor();
+        assert.equal(await p.inputValue("[name=scene]"), "Interior");
+        assert.equal(
+          await p.locator("[data-color=Clay]").getAttribute("aria-pressed"),
+          "true",
+        );
+        assert.match((await p.textContent("#sceneState")) || "", /Wall · Clay/);
+
         const pixels = () =>
           p
             .locator("canvas")
             .evaluate((c) => c.toDataURL().slice(-1000) + c.toDataURL().length);
+
+        // Non-drag comparison preset buttons (WCAG 2.2)
+        await click('[data-split="0"]');
+        assert.equal(await p.inputValue("#split"), "0");
+        assert.equal(
+          await p.locator('[data-split="0"]').getAttribute("aria-pressed"),
+          "true",
+        );
+        const origPreselectPixels = await pixels();
+        await click('[data-split="50"]');
+        assert.equal(await p.inputValue("#split"), "50");
+        assert.equal(
+          await p.locator('[data-split="50"]').getAttribute("aria-pressed"),
+          "true",
+        );
+        await click('[data-split="100"]');
+        assert.equal(await p.inputValue("#split"), "100");
+        assert.equal(
+          await p.locator('[data-split="100"]').getAttribute("aria-pressed"),
+          "true",
+        );
+        assert.notEqual(await pixels(), origPreselectPixels);
+
+        await go("color-visualizer");
         for (const scene of ["Interior", "Exterior", "Cabinets"]) {
           if (scene !== "Interior") await p.selectOption("[name=scene]", scene);
           await p.locator("[data-color=Clay]:enabled").waitFor();
@@ -205,6 +285,9 @@ try {
           await click("[data-color=Lagoon]");
           assert.notEqual(await pixels(), after);
           await shot("color-" + scene);
+          await click('[data-split="0"]');
+          assert.equal(await pixels(), before);
+          await click('[data-split="100"]');
           await p.locator("#split").press("Home");
           assert.equal(await pixels(), before);
           await p.locator("#split").press("End");
@@ -219,19 +302,55 @@ try {
         await click("#save");
         assert.match((await download).suggestedFilename(), /Clay/);
         await click("#transfer");
-        await p.getByText(/Tall cabinets · Clay/).waitFor();
+        await p.locator("#context-bar:not([hidden])").waitFor();
+        await p
+          .locator("#context")
+          .getByText(/Tall cabinets · Clay/)
+          .waitFor();
+
+        // 5. Projects gallery: category filter buttons + #resetFilter + comparison presets
         await p.goto(base + "/projects/");
         await p.getByText(/Window trim · Clay/).waitFor();
         await p.locator("#split").press("ArrowRight");
         assert.equal(await p.inputValue("#split"), "51");
-        await p.selectOption("[name=filter]", "Interior");
+        await click('[data-split="0"]');
+        assert.equal(await p.inputValue("#split"), "0");
+        await click('[data-split="50"]');
+        assert.equal(await p.inputValue("#split"), "50");
+
+        const allCount = await p
+          .locator("#gallery .visual-links a:visible")
+          .count();
+        assert(allCount >= 6, `Expected >=6 gallery cards, got ${allCount}`);
+        await click('[data-gallery-filter="interior"]');
+        assert.equal(
+          await p
+            .locator('[data-gallery-filter="interior"]')
+            .getAttribute("aria-pressed"),
+          "true",
+        );
         assert.equal(
           await p.locator("#gallery .visual-links a:visible").count(),
           1,
         );
         await shot("gallery");
-        await p.selectOption("[name=location]", { index: 1 });
-        assert(await p.locator("#empty").isVisible());
+
+        await click("#resetFilter");
+        assert.equal(
+          await p
+            .locator('[data-gallery-filter="all"]')
+            .getAttribute("aria-pressed"),
+          "true",
+        );
+        assert.equal(
+          await p.locator("#gallery .visual-links a:visible").count(),
+          allCount,
+        );
+        assert.match(
+          (await p.textContent("#galleryCount")) || "",
+          /Filter reset/i,
+        );
+
         assert.deepEqual(errors, []);
         log.push(engine + " " + width + " tools passed");
         console.log(log.at(-1));

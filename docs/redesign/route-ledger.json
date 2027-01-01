@@ -1,0 +1,4275 @@
+{
+  "generatedAt": "2027-01-01T20:10:16.444Z",
+  "baseCommit": "d901620",
+  "nodeVersion": "v22.18.0",
+  "specRouteCount": 205,
+  "repoRouteCount": 205,
+  "mismatches": [
+    {
+      "specPath": "/faq/how-to-paint-exterior-walls-in-95-degree-inland-heat/",
+      "liveAndRepoPath": "/faq/can-you-paint-exterior-walls-in-95-degree-inland-heat/",
+      "resolution": "Verified live wppaint.com serves /faq/can-you-paint-exterior-walls-in-95-degree-inland-heat/. Keep as canonical and add 1-hop 301 from /faq/how-to-paint-exterior-walls-in-95-degree-inland-heat/."
+    }
+  ],
+  "baselineMetrics": {
+    "/@390": {
+      "scrollHeight": 20671,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "Painting in Vista & North County San Diego",
+      "imgCount": 16,
+      "toolTop": null
+    },
+    "/services/cabinet-refinishing/@390": {
+      "scrollHeight": 19563,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "Kitchen cabinet refinishing in North County",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/tools/color-visualizer/@390": {
+      "scrollHeight": 17393,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "Paint color visualizer",
+      "imgCount": 6,
+      "toolTop": 995.015625
+    },
+    "/free-estimate/@390": {
+      "scrollHeight": 13720,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "Get a free painting estimate",
+      "imgCount": 3,
+      "toolTop": null
+    },
+    "/contact/@390": {
+      "scrollHeight": 18736,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "Contact West Pacific Painting",
+      "imgCount": 3,
+      "toolTop": null
+    },
+    "/services/@390": {
+      "scrollHeight": 18345,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "Painting services in North County San Diego",
+      "imgCount": 9,
+      "toolTop": null
+    },
+    "/service-areas/@390": {
+      "scrollHeight": 20526,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "Where we paint in North County",
+      "imgCount": 9,
+      "toolTop": null
+    },
+    "/service-areas/vista/@390": {
+      "scrollHeight": 19924,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "Painters in Vista, CA",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/projects/@390": {
+      "scrollHeight": 20173,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "Painting projects in San Diego County",
+      "imgCount": 12,
+      "toolTop": null
+    },
+    "/projects/exterior-home-transformation/@390": {
+      "scrollHeight": 18172,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "A home exterior before and after painting",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/resources/@390": {
+      "scrollHeight": 32990,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "San Diego painting guides & checklists",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/resources/house-painting-cost-san-diego/@390": {
+      "scrollHeight": 18518,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "What affects house painting cost in San Diego?",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/faq/@390": {
+      "scrollHeight": 43400,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "Questions to ask before painting",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/tools/@390": {
+      "scrollHeight": 21758,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "Interactive painting calculators & tools",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/tools/painting-cost-calculator/@390": {
+      "scrollHeight": 18001,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "Painting cost calculator",
+      "imgCount": 6,
+      "toolTop": 1002.828125
+    },
+    "/about/@390": {
+      "scrollHeight": 17550,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "About West Pacific Painting Inc.",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/our-process/@390": {
+      "scrollHeight": 16442,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "How a painting project works",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/reviews/@390": {
+      "scrollHeight": 17013,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "West Pacific Painting reviews",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/privacy-policy/@390": {
+      "scrollHeight": 13921,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "Privacy policy",
+      "imgCount": 4,
+      "toolTop": null
+    },
+    "/sitemap/@390": {
+      "scrollHeight": 31224,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "h1": "West Pacific Painting site directory",
+      "imgCount": 3,
+      "toolTop": null
+    },
+    "/@1440": {
+      "scrollHeight": 9941,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "Painting in Vista & North County San Diego",
+      "imgCount": 16,
+      "toolTop": null
+    },
+    "/services/cabinet-refinishing/@1440": {
+      "scrollHeight": 9851,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "Kitchen cabinet refinishing in North County",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/tools/color-visualizer/@1440": {
+      "scrollHeight": 8714,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "Paint color visualizer",
+      "imgCount": 6,
+      "toolTop": 651.984375
+    },
+    "/free-estimate/@1440": {
+      "scrollHeight": 7569,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "Get a free painting estimate",
+      "imgCount": 3,
+      "toolTop": null
+    },
+    "/contact/@1440": {
+      "scrollHeight": 10068,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "Contact West Pacific Painting",
+      "imgCount": 3,
+      "toolTop": null
+    },
+    "/services/@1440": {
+      "scrollHeight": 9461,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "Painting services in North County San Diego",
+      "imgCount": 9,
+      "toolTop": null
+    },
+    "/service-areas/@1440": {
+      "scrollHeight": 10294,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "Where we paint in North County",
+      "imgCount": 9,
+      "toolTop": null
+    },
+    "/service-areas/vista/@1440": {
+      "scrollHeight": 10084,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "Painters in Vista, CA",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/projects/@1440": {
+      "scrollHeight": 10707,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "Painting projects in San Diego County",
+      "imgCount": 12,
+      "toolTop": null
+    },
+    "/projects/exterior-home-transformation/@1440": {
+      "scrollHeight": 8610,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "A home exterior before and after painting",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/resources/@1440": {
+      "scrollHeight": 14431,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "San Diego painting guides & checklists",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/resources/house-painting-cost-san-diego/@1440": {
+      "scrollHeight": 9009,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "What affects house painting cost in San Diego?",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/faq/@1440": {
+      "scrollHeight": 17932,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "Questions to ask before painting",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/tools/@1440": {
+      "scrollHeight": 10787,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "Interactive painting calculators & tools",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/tools/painting-cost-calculator/@1440": {
+      "scrollHeight": 8899,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "Painting cost calculator",
+      "imgCount": 6,
+      "toolTop": 681
+    },
+    "/about/@1440": {
+      "scrollHeight": 9086,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "About West Pacific Painting Inc.",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/our-process/@1440": {
+      "scrollHeight": 8388,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "How a painting project works",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/reviews/@1440": {
+      "scrollHeight": 8715,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "West Pacific Painting reviews",
+      "imgCount": 6,
+      "toolTop": null
+    },
+    "/privacy-policy/@1440": {
+      "scrollHeight": 7458,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "Privacy policy",
+      "imgCount": 4,
+      "toolTop": null
+    },
+    "/sitemap/@1440": {
+      "scrollHeight": 13105,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "h1": "West Pacific Painting site directory",
+      "imgCount": 3,
+      "toolTop": null
+    }
+  },
+  "routes": [
+    {
+      "path": "/",
+      "group": "core",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painting in Vista & North County San Diego",
+      "beforeTitle": "Vista and North County San Diego Painters | West Pacific",
+      "beforeDescription": "Licensed North County San Diego painters in Vista (CSLB #1134028) for residential, commercial, and HOA painting with SDAPCD Rule 67.0.1 compliant systems.",
+      "canonical": "https://wppaint.com/",
+      "primaryIntent": "North County San Diego painters",
+      "secondaryIntent": "residential, commercial and HOA painting",
+      "beforePhotos": [
+        "eaves",
+        "plaster",
+        "commons"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/about/",
+      "group": "core",
+      "status": "draft",
+      "tier": "utility-conversion",
+      "indexableWhenPublic": true,
+      "beforeH1": "About West Pacific Painting Inc.",
+      "beforeTitle": "About West Pacific Painting Inc., Vista | West Pacific",
+      "beforeDescription": "West Pacific Painting Inc. is a Vista painting company (CSLB #1134028) serving North County homeowners, businesses, and HOA boards with documented prep.",
+      "canonical": "https://wppaint.com/about/",
+      "primaryIntent": "West Pacific Painting Inc",
+      "secondaryIntent": "Vista painting company",
+      "beforePhotos": [
+        "plans",
+        "lounge",
+        "brush"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/services/",
+      "group": "core",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painting services in North County San Diego",
+      "beforeTitle": "Painting Services North County San Diego | West Pacific",
+      "beforeDescription": "Interior and exterior painting services in North County San Diego for homes, businesses, and HOAs. Explore scope, prep, and coating specs. CSLB #1134028.",
+      "canonical": "https://wppaint.com/services/",
+      "primaryIntent": "painting services North County San Diego",
+      "secondaryIntent": "interior and exterior painters",
+      "beforePhotos": [
+        "whitework",
+        "plaster",
+        "trim"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/service-areas/",
+      "group": "core",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Where we paint in North County",
+      "beforeTitle": "North County Painting Service Areas | West Pacific",
+      "beforeDescription": "Explore North County painting service areas from Vista to Encinitas, including cities and ZIP codes, coastal prep specs, and HOA rules. CSLB #1134028.",
+      "canonical": "https://wppaint.com/service-areas/",
+      "primaryIntent": "North County painting service areas",
+      "secondaryIntent": "cities and ZIP codes",
+      "beforePhotos": [
+        "palms",
+        "adobe",
+        "eaves"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/projects/",
+      "group": "core",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painting projects in San Diego County",
+      "beforeTitle": "San Diego Painting Projects | West Pacific Painting",
+      "beforeDescription": "Explore San Diego painting projects by surface, coating system, and MPI sheen, plus how before and after photos document prep standards. CSLB #1134028.",
+      "canonical": "https://wppaint.com/projects/",
+      "primaryIntent": "San Diego painting projects",
+      "secondaryIntent": "before and after photos",
+      "beforePhotos": [
+        "trim",
+        "drywall",
+        "plaster"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/reviews/",
+      "group": "core",
+      "status": "draft",
+      "tier": "utility-conversion",
+      "indexableWhenPublic": true,
+      "beforeH1": "West Pacific Painting reviews",
+      "beforeTitle": "Customer Feedback and Reviews | West Pacific Painting",
+      "beforeDescription": "Evaluating West Pacific Painting reviews and customer feedback? Request matched North County San Diego references and verify CSLB #1134028 records.",
+      "canonical": "https://wppaint.com/reviews/",
+      "primaryIntent": "West Pacific Painting reviews",
+      "secondaryIntent": "customer feedback",
+      "beforePhotos": [
+        "lounge",
+        "entry",
+        "veranda"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/our-process/",
+      "group": "core",
+      "status": "draft",
+      "tier": "utility-conversion",
+      "indexableWhenPublic": true,
+      "beforeH1": "How a painting project works",
+      "beforeTitle": "Our Professional Painting Process | West Pacific",
+      "beforeDescription": "See how our professional painting process structures surface preparation and walkthrough checkpoints for Vista and North County San Diego projects.",
+      "canonical": "https://wppaint.com/our-process/",
+      "primaryIntent": "professional painting process",
+      "secondaryIntent": "surface preparation and walkthrough",
+      "beforePhotos": [
+        "plans",
+        "plaster",
+        "brush"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/faq/",
+      "group": "core",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Questions to ask before painting",
+      "beforeTitle": "Painting Contractor FAQs and Estimate Guide | West Pacific",
+      "beforeDescription": "Review painting contractor FAQs covering CSLB C-33 licensing, SDAPCD VOC limits, substrate prep, sheen specs, and painting estimate questions in Vista.",
+      "canonical": "https://wppaint.com/faq/",
+      "primaryIntent": "painting contractor FAQs",
+      "secondaryIntent": "painting estimate questions",
+      "beforePhotos": [
+        "plans",
+        "brush",
+        "drywall"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/contact/",
+      "group": "core",
+      "status": "draft",
+      "tier": "utility-conversion",
+      "indexableWhenPublic": true,
+      "beforeH1": "Contact West Pacific Painting",
+      "beforeTitle": "Vista Painter Contact and Phone Info | West Pacific Painting",
+      "beforeDescription": "Reach West Pacific Painting contact channels in Vista by call, text at (760) 421-3216, or email for residential, commercial, and HOA painting walks.",
+      "canonical": "https://wppaint.com/contact/",
+      "primaryIntent": "West Pacific Painting contact",
+      "secondaryIntent": "Vista painter phone number",
+      "beforePhotos": [
+        "lounge",
+        "teal",
+        "entry"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/free-estimate/",
+      "group": "core",
+      "status": "draft",
+      "tier": "utility-conversion",
+      "indexableWhenPublic": true,
+      "beforeH1": "Get a free painting estimate",
+      "beforeTitle": "Free Painting Estimate North County | West Pacific",
+      "beforeDescription": "Request a free painting estimate in North County San Diego from West Pacific Painting, CSLB #1134028. Clear prep specs, VOC rules, and written scope.",
+      "canonical": "https://wppaint.com/free-estimate/",
+      "primaryIntent": "free painting estimate",
+      "secondaryIntent": "request a painting quote",
+      "beforePhotos": [
+        "plans",
+        "eaves",
+        "plaster"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/resources/",
+      "group": "core",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "San Diego painting guides & checklists",
+      "beforeTitle": "San Diego Painting Guides and Checklists | West Pacific",
+      "beforeDescription": "Explore San Diego painting guides with cost, color, and prep checklists from West Pacific Painting (CSLB #1134028) for coastal stucco and interiors.",
+      "canonical": "https://wppaint.com/resources/",
+      "primaryIntent": "San Diego painting guides",
+      "secondaryIntent": "cost color and prep checklists",
+      "beforePhotos": [
+        "plans",
+        "lounge",
+        "adobe"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/tools/",
+      "group": "core",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Interactive painting calculators & tools",
+      "beforeTitle": "Painting Calculators and Tools | West Pacific Painting",
+      "beforeDescription": "Use free painting calculators and tools from West Pacific Painting in Vista to estimate gallons, compare MPI sheens, pick stucco primers, and check LRV.",
+      "canonical": "https://wppaint.com/tools/",
+      "primaryIntent": "painting calculators and tools",
+      "secondaryIntent": "gallon sheen primer and LRV tools",
+      "beforePhotos": [
+        "plans",
+        "studio",
+        "brush"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/sitemap/",
+      "group": "core",
+      "status": "draft",
+      "tier": "utility-conversion",
+      "indexableWhenPublic": true,
+      "beforeH1": "West Pacific Painting site directory",
+      "beforeTitle": "Site Directory and Sitemap | West Pacific Painting",
+      "beforeDescription": "Browse the West Pacific Painting sitemap for North County San Diego services, city guides, technical planning resources, tools, and estimate intake.",
+      "canonical": "https://wppaint.com/sitemap/",
+      "primaryIntent": "West Pacific Painting sitemap",
+      "secondaryIntent": "all pages services cities guides",
+      "beforePhotos": [
+        "corridor",
+        "adobe",
+        "suite"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/services/residential-painting/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Residential painting for North County homes",
+      "beforeTitle": "Residential Painting in San Diego | West Pacific",
+      "beforeDescription": "Plan interior and exterior residential painting in San Diego with Vista house painters. Surface prep, SDAPCD-compliant coatings, and clear scope phasing.",
+      "canonical": "https://wppaint.com/services/residential-painting/",
+      "primaryIntent": "residential painting San Diego",
+      "secondaryIntent": "house painters",
+      "beforePhotos": [
+        "veranda",
+        "bedroom",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/services/interior-painting/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Interior painting in North County San Diego",
+      "beforeTitle": "Interior Painters San Diego | West Pacific Painting",
+      "beforeDescription": "Interior painters San Diego homeowners rely on for walls, ceilings, and trim. SDAPCD Rule 67.0.1 low-VOC paints, GA-214 drywall prep, and itemized scope.",
+      "canonical": "https://wppaint.com/services/interior-painting/",
+      "primaryIntent": "interior painters San Diego",
+      "secondaryIntent": "walls ceilings and trim",
+      "beforePhotos": [
+        "lounge",
+        "sleeve",
+        "bedroom"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/services/exterior-painting/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Exterior house painting in North County",
+      "beforeTitle": "Exterior House Painting San Diego | West Pacific",
+      "beforeDescription": "Exterior house painting in San Diego and North County by CSLB #1134028 painters. Elevation-by-elevation stucco prep, UV coatings, and clean trim.",
+      "canonical": "https://wppaint.com/services/exterior-painting/",
+      "primaryIntent": "exterior house painting San Diego",
+      "secondaryIntent": "exterior house painters",
+      "beforePhotos": [
+        "eaves",
+        "plaster",
+        "shutter"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/services/cabinet-refinishing/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Kitchen cabinet refinishing in North County",
+      "beforeTitle": "Kitchen Cabinet Refinishing San Diego | West Pacific",
+      "beforeDescription": "Factory-smooth cabinet refinishing in San Diego and North County. Deep degreasing, grain filling, SDAPCD-compliant 2K coatings, and itemized scopes.",
+      "canonical": "https://wppaint.com/services/cabinet-refinishing/",
+      "primaryIntent": "cabinet refinishing San Diego",
+      "secondaryIntent": "cabinet painting",
+      "beforePhotos": [
+        "blue",
+        "navy",
+        "whitework"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/services/commercial-painting/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Commercial painting in North County San Diego",
+      "beforeTitle": "Commercial Painting Contractors San Diego | West Pacific",
+      "beforeDescription": "Compare commercial painting contractors in San Diego on phased tenant access, SDAPCD Rule 67.0.1 VOC compliance, COI endorsements, and off-hours prep.",
+      "canonical": "https://wppaint.com/services/commercial-painting/",
+      "primaryIntent": "commercial painting contractors San Diego",
+      "secondaryIntent": "commercial property painters",
+      "beforePhotos": [
+        "corridor",
+        "boardroom",
+        "suite"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/services/office-painting/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Office painting for occupied workplaces",
+      "beforeTitle": "Occupied Office Painting San Diego | West Pacific",
+      "beforeDescription": "Occupied office painting in San Diego phased around active desks, conference rooms, low-VOC coatings, and weekend or after-hours building access.",
+      "canonical": "https://wppaint.com/services/office-painting/",
+      "primaryIntent": "office painting San Diego",
+      "secondaryIntent": "office repainting",
+      "beforePhotos": [
+        "boardroom",
+        "corridor",
+        "suite"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/services/retail-painting/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Retail store and storefront painting",
+      "beforeTitle": "Retail Store Painting San Diego | West Pacific",
+      "beforeDescription": "Retail store painting in San Diego timed around deliveries, display resets, and customer entry. Low-VOC shop interiors and storefronts by CSLB #1134028.",
+      "canonical": "https://wppaint.com/services/retail-painting/",
+      "primaryIntent": "retail store painting San Diego",
+      "secondaryIntent": "shop interiors",
+      "beforePhotos": [
+        "entry",
+        "racks",
+        "suite"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/services/warehouse-painting/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Warehouse painting in North County",
+      "beforeTitle": "Warehouse Painters San Diego | West Pacific Painting",
+      "beforeDescription": "Industrial warehouse painters in San Diego for tilt-up concrete, open-web steel ceilings, racking bays, and SDAPCD-compliant coatings. Free walkthrough.",
+      "canonical": "https://wppaint.com/services/warehouse-painting/",
+      "primaryIntent": "warehouse painters San Diego",
+      "secondaryIntent": "warehouse walls and ceilings",
+      "beforePhotos": [
+        "racks",
+        "rack",
+        "stock"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/services/hoa-painting/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "HOA painting for North County communities",
+      "beforeTitle": "HOA Painting Contractors San Diego | West Pacific",
+      "beforeDescription": "Compare HOA painting contractors in San Diego with uniform board repaint proposals, Davis-Stirling notice schedules, stucco specs, and COI rules.",
+      "canonical": "https://wppaint.com/services/hoa-painting/",
+      "primaryIntent": "HOA painting contractors San Diego",
+      "secondaryIntent": "board repaint proposals",
+      "beforePhotos": [
+        "commons",
+        "balcony",
+        "eaves"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/services/condominium-painting/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Condominium painting and shared surfaces",
+      "beforeTitle": "Condominium Painting San Diego | West Pacific",
+      "beforeDescription": "Plan condominium painting in San Diego with West Pacific Painting Inc. Separate HOA common exteriors from private unit interiors, VOC rules, and prep.",
+      "canonical": "https://wppaint.com/services/condominium-painting/",
+      "primaryIntent": "condominium painting San Diego",
+      "secondaryIntent": "condo painters",
+      "beforePhotos": [
+        "balcony",
+        "corridor",
+        "veranda"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/services/multifamily-painting/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Multifamily and apartment painting",
+      "beforeTitle": "Multifamily Painting San Diego | West Pacific Painting",
+      "beforeDescription": "Multifamily painting San Diego property managers rely on for fast apartment turnovers, corridor maintenance, and exterior repaints. CSLB #1134028.",
+      "canonical": "https://wppaint.com/services/multifamily-painting/",
+      "primaryIntent": "multifamily painting San Diego",
+      "secondaryIntent": "apartment turnover painters",
+      "beforePhotos": [
+        "corridor",
+        "balcony",
+        "commons"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/services/drywall-repair/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Drywall repair before painting",
+      "beforeTitle": "Drywall Repair and Painting San Diego | West Pacific",
+      "beforeDescription": "Professional drywall repair and painting in San Diego. Precision patching, GA-214 Level 4/5 skimming, texture matching, and priming. CSLB #1134028.",
+      "canonical": "https://wppaint.com/services/drywall-repair/",
+      "primaryIntent": "drywall repair and painting San Diego",
+      "secondaryIntent": "patching and texture matching",
+      "beforePhotos": [
+        "drywall",
+        "plaster",
+        "cracks"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/services/stucco-painting/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painting stucco exteriors",
+      "beforeTitle": "Stucco Painting San Diego Exteriors | West Pacific",
+      "beforeDescription": "Stucco painting in San Diego covering crack isolation, pH-safe priming, texture matching, and breathable exterior coatings for coastal and inland homes.",
+      "canonical": "https://wppaint.com/services/stucco-painting/",
+      "primaryIntent": "stucco painting San Diego",
+      "secondaryIntent": "stucco repainting",
+      "beforePhotos": [
+        "plaster",
+        "adobe",
+        "cracks"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/services/wood-staining/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Wood staining for exterior details",
+      "beforeTitle": "Wood Staining San Diego Exterior Details | West Pacific",
+      "beforeDescription": "Exterior wood staining in San Diego for fascia, entry doors, pergolas, and beams. Compare stain opacities, moisture prep, and UV-resistant finishes.",
+      "canonical": "https://wppaint.com/services/wood-staining/",
+      "primaryIntent": "wood staining San Diego",
+      "secondaryIntent": "wood finish restoration",
+      "beforePhotos": [
+        "stain",
+        "eaves",
+        "veranda"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/services/deck-fence-staining/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Deck and fence staining",
+      "beforeTitle": "Deck and Fence Staining San Diego | West Pacific",
+      "beforeDescription": "Deck and fence staining in San Diego using SDAPCD-compliant outdoor wood stain, moisture checks, and targeted prep for cedar, redwood, and pine decks.",
+      "canonical": "https://wppaint.com/services/deck-fence-staining/",
+      "primaryIntent": "deck and fence staining San Diego",
+      "secondaryIntent": "outdoor wood stain",
+      "beforePhotos": [
+        "stain",
+        "fence",
+        "balcony"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/services/trim-door-painting/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Trim and door painting",
+      "beforeTitle": "Door and Trim Painting San Diego | West Pacific",
+      "beforeDescription": "Precision door and trim painting in San Diego by West Pacific Painting (CSLB #1134028). Low-VOC enamels, baseboard painting, and clean millwork prep.",
+      "canonical": "https://wppaint.com/services/trim-door-painting/",
+      "primaryIntent": "door and trim painting San Diego",
+      "secondaryIntent": "baseboard painting",
+      "beforePhotos": [
+        "trim",
+        "whitework",
+        "entry"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/services/commercial-hoa-painting/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Commercial and HOA painting programs",
+      "beforeTitle": "Commercial and HOA Painting San Diego | West Pacific",
+      "beforeDescription": "Commercial and HOA painting San Diego programs for multi-building properties. Phased scheduling, SDAPCD Rule 67.0.1 coatings, and COIs. CSLB #1134028.",
+      "canonical": "https://wppaint.com/services/commercial-hoa-painting/",
+      "primaryIntent": "commercial and HOA painting San Diego",
+      "secondaryIntent": "multi-building property painting",
+      "beforePhotos": [
+        "balcony",
+        "corridor",
+        "eaves"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/services/popcorn-ceiling-removal/",
+      "group": "services",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Popcorn ceiling removal and skim coating",
+      "beforeTitle": "Popcorn Ceiling Removal San Diego | West Pacific",
+      "beforeDescription": "Popcorn ceiling removal in San Diego and North County: asbestos testing guidance, containment, Level 5 skim coating, and SDAPCD-compliant flat paint.",
+      "canonical": "https://wppaint.com/services/popcorn-ceiling-removal/",
+      "primaryIntent": "popcorn ceiling removal San Diego",
+      "secondaryIntent": "acoustic ceiling scraping and painting",
+      "beforePhotos": [
+        "drywall",
+        "whitework",
+        "plaster"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/vista/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Vista, CA",
+      "beforeTitle": "House Painters in Vista, CA | West Pacific Painting",
+      "beforeDescription": "Licensed painters in Vista, CA (CSLB #1134028) for Shadowridge, Vista Village, Breeze Hill, and Vista Business Park homes, HOAs, and facilities.",
+      "canonical": "https://wppaint.com/service-areas/vista/",
+      "primaryIntent": "painters in vista, ca",
+      "secondaryIntent": "house painters in Vista",
+      "beforePhotos": [
+        "adobe",
+        "eaves",
+        "plaster"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/service-areas/oceanside/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Oceanside, CA",
+      "beforeTitle": "Painters in Oceanside, CA | West Pacific Painting",
+      "beforeDescription": "Licensed painters in Oceanside, CA (CSLB #1134028) for coastal stucco, salt-air exterior repaints, and interiors across 92054, 92056, 92057, and 92058.",
+      "canonical": "https://wppaint.com/service-areas/oceanside/",
+      "primaryIntent": "painters in oceanside, ca",
+      "secondaryIntent": "exterior painters in Oceanside",
+      "beforePhotos": [
+        "balcony",
+        "eaves",
+        "plaster"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/carlsbad/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Carlsbad, CA",
+      "beforeTitle": "Painters in Carlsbad, CA | West Pacific Painting",
+      "beforeDescription": "Licensed painters in Carlsbad, CA for coastal homes, HOAs, and storefronts across 92008 to 92011. Salt-resistant stucco systems and SDAPCD compliance.",
+      "canonical": "https://wppaint.com/service-areas/carlsbad/",
+      "primaryIntent": "painters in carlsbad, ca",
+      "secondaryIntent": "commercial painters in Carlsbad",
+      "beforePhotos": [
+        "palms",
+        "eaves",
+        "balcony"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/service-areas/san-marcos/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in San Marcos, CA",
+      "beforeTitle": "Painters in San Marcos, CA | West Pacific Painting",
+      "beforeDescription": "Licensed painters in San Marcos, CA for stucco homes, San Elijo Hills HOAs, and CSUSM apartments. SDAPCD Rule 67.0.1 coatings and clear scope planning.",
+      "canonical": "https://wppaint.com/service-areas/san-marcos/",
+      "primaryIntent": "painters in san marcos, ca",
+      "secondaryIntent": "apartment painters in San Marcos",
+      "beforePhotos": [
+        "adobe",
+        "eaves",
+        "balcony"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/escondido/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Escondido, CA",
+      "beforeTitle": "Painters in Escondido, CA | West Pacific Painting",
+      "beforeDescription": "Licensed painters in Escondido, CA (CSLB #1134028) for inland heat stucco systems, Old Escondido wood restoration, and HOA interiors. Free estimates.",
+      "canonical": "https://wppaint.com/service-areas/escondido/",
+      "primaryIntent": "painters in escondido, ca",
+      "secondaryIntent": "house painting in Escondido",
+      "beforePhotos": [
+        "adobe",
+        "eaves",
+        "plaster"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/encinitas/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Encinitas, CA",
+      "beforeTitle": "Painters in Encinitas, CA | West Pacific Painting",
+      "beforeDescription": "Licensed painters in Encinitas, CA (CSLB #1134028) for Leucadia stucco, Olivenhain wood, interior repainting, and HOA properties. Request a free estimate.",
+      "canonical": "https://wppaint.com/service-areas/encinitas/",
+      "primaryIntent": "painters in encinitas, ca",
+      "secondaryIntent": "interior painters in Encinitas",
+      "beforePhotos": [
+        "veranda",
+        "plaster",
+        "fence"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/poway/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Poway, CA",
+      "beforeTitle": "Painters in Poway, CA (92064) | West Pacific Painting",
+      "beforeDescription": "Licensed painters in Poway, CA (CSLB #1134028) for 92064 stucco, WUI wood trim, and interiors in Green Valley, Bridalwood, and Old Poway. Call today.",
+      "canonical": "https://wppaint.com/service-areas/poway/",
+      "primaryIntent": "painters in poway, ca",
+      "secondaryIntent": "painting contractors in Poway",
+      "beforePhotos": [
+        "veranda",
+        "eaves",
+        "adobe"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/lake-san-marcos/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Lake San Marcos, CA",
+      "beforeTitle": "Painters in Lake San Marcos, CA | West Pacific Painting",
+      "beforeDescription": "Licensed painters in Lake San Marcos, CA (92078) for midcentury patio homes, condos, and LSMCA ACC-compliant stucco, trim, and interior finishes.",
+      "canonical": "https://wppaint.com/service-areas/lake-san-marcos/",
+      "primaryIntent": "painters in lake san marcos, ca",
+      "secondaryIntent": "condo painting in Lake San Marcos",
+      "beforePhotos": [
+        "patio",
+        "eaves",
+        "balcony"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/rancho-bernardo/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Rancho Bernardo, CA",
+      "beforeTitle": "Painters in Rancho Bernardo, CA | West Pacific",
+      "beforeDescription": "Licensed painters in Rancho Bernardo, CA (92127, 92128) for HOA villages, stucco tracts, and interiors. CSLB #1134028. Request a detailed scope.",
+      "canonical": "https://wppaint.com/service-areas/rancho-bernardo/",
+      "primaryIntent": "painters in rancho bernardo, ca",
+      "secondaryIntent": "HOA painters in Rancho Bernardo",
+      "beforePhotos": [
+        "veranda",
+        "plaster",
+        "eaves"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/bonsall/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Bonsall, CA",
+      "beforeTitle": "Painters in Bonsall, CA | West Pacific Painting",
+      "beforeDescription": "Licensed painters in Bonsall, CA (92003) for stucco villas, ranch homes, and redwood fence staining. CSLB #1134028. Call (760) 421-3216 for estimates.",
+      "canonical": "https://wppaint.com/service-areas/bonsall/",
+      "primaryIntent": "painters in bonsall, ca",
+      "secondaryIntent": "wood staining in Bonsall",
+      "beforePhotos": [
+        "veranda",
+        "fence",
+        "stain"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/fallbrook/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Fallbrook, CA",
+      "beforeTitle": "Painters in Fallbrook, CA | West Pacific Painting",
+      "beforeDescription": "Licensed painters in Fallbrook, CA for 92028 hillside estates, stucco, and wood eaves. SDAPCD-compliant residential painting in Fallbrook. CSLB #1134028.",
+      "canonical": "https://wppaint.com/service-areas/fallbrook/",
+      "primaryIntent": "painters in fallbrook, ca",
+      "secondaryIntent": "residential painting in Fallbrook",
+      "beforePhotos": [
+        "eaves",
+        "veranda",
+        "stain"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/rancho-santa-fe/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Rancho Santa Fe, CA",
+      "beforeTitle": "Painters in Rancho Santa Fe, CA | West Pacific",
+      "beforeDescription": "Licensed painters in Rancho Santa Fe, CA (92067, 92091) for Covenant Art Jury mock-ups, stucco, and estate coatings. CSLB #1134028. Request an assessment.",
+      "canonical": "https://wppaint.com/service-areas/rancho-santa-fe/",
+      "primaryIntent": "painters in rancho santa fe, ca",
+      "secondaryIntent": "estate painting in Rancho Santa Fe",
+      "beforePhotos": [
+        "adobe",
+        "veranda",
+        "plaster"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/solana-beach/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Solana Beach, CA",
+      "beforeTitle": "Painters in Solana Beach, CA | West Pacific Painting",
+      "beforeDescription": "Licensed painters in Solana Beach, CA (CSLB #1134028) for coastal stucco, balcony metal, HOA condos, and Cedros retail storefronts. Request an estimate.",
+      "canonical": "https://wppaint.com/service-areas/solana-beach/",
+      "primaryIntent": "painters in solana beach, ca",
+      "secondaryIntent": "retail painters in Solana Beach",
+      "beforePhotos": [
+        "balcony",
+        "eaves",
+        "plaster"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/del-mar/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Del Mar, CA",
+      "beforeTitle": "Painters in Del Mar, CA | West Pacific Painting",
+      "beforeDescription": "Licensed painters in Del Mar, CA (92014) for coastal stucco, cedar wood, and DRB-compliant exterior house painting. CSLB #1134028. Request an estimate.",
+      "canonical": "https://wppaint.com/service-areas/del-mar/",
+      "primaryIntent": "painters in del mar, ca",
+      "secondaryIntent": "exterior house painting in Del Mar",
+      "beforePhotos": [
+        "veranda",
+        "adobe",
+        "balcony"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/cardiff-by-the-sea/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Cardiff-by-the-Sea, CA",
+      "beforeTitle": "Painters in Cardiff-by-the-Sea, CA | West Pacific",
+      "beforeDescription": "Licensed painters in Cardiff-by-the-Sea, CA (92007). Salt-air exterior stucco, cedar siding, and interior finishes by West Pacific. CSLB #1134028.",
+      "canonical": "https://wppaint.com/service-areas/cardiff-by-the-sea/",
+      "primaryIntent": "painters in cardiff-by-the-sea, ca",
+      "secondaryIntent": "house painters in Cardiff-by-the-Sea",
+      "beforePhotos": [
+        "eaves",
+        "veranda",
+        "shutter"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/carmel-valley/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Carmel Valley, San Diego",
+      "beforeTitle": "Painters in Carmel Valley, San Diego | West Pacific",
+      "beforeDescription": "Licensed painters in Carmel Valley, San Diego for multi-story stucco homes, HOA ARC submittals, and commercial offices in 92130. CSLB C-33 #1134028.",
+      "canonical": "https://wppaint.com/service-areas/carmel-valley/",
+      "primaryIntent": "painters in carmel valley, san diego",
+      "secondaryIntent": "office painters in Carmel Valley",
+      "beforePhotos": [
+        "adobe",
+        "eaves",
+        "suite"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/rancho-penasquitos/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Rancho Peñasquitos, CA",
+      "beforeTitle": "Painters in Rancho Peñasquitos, CA | West Pacific",
+      "beforeDescription": "Licensed painters in Rancho Peñasquitos, CA (92129) for sun-exposed stucco, drywall repair, and cabinet refinishing. CSLB #1134028. Free estimates.",
+      "canonical": "https://wppaint.com/service-areas/rancho-penasquitos/",
+      "primaryIntent": "painters in rancho peñasquitos, ca",
+      "secondaryIntent": "cabinet painters in Rancho Peñasquitos",
+      "beforePhotos": [
+        "adobe",
+        "eaves",
+        "island"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/service-areas/valley-center/",
+      "group": "service-areas",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painters in Valley Center, CA",
+      "beforeTitle": "Painters in Valley Center, CA | West Pacific Painting",
+      "beforeDescription": "Licensed painters in Valley Center, CA (92082) for custom stucco, barns, fences, and sun-baked exteriors. CSLB #1134028. Request an on-site estimate.",
+      "canonical": "https://wppaint.com/service-areas/valley-center/",
+      "primaryIntent": "painters in valley center, ca",
+      "secondaryIntent": "exterior painters in Valley Center",
+      "beforePhotos": [
+        "adobe",
+        "fence",
+        "eaves"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/projects/exterior-home-transformation/",
+      "group": "projects",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "A home exterior before and after painting",
+      "beforeTitle": "Exterior Repaint Before and After Guide | West Pacific",
+      "beforeDescription": "Compare an exterior repaint before and after using matched elevation views, stucco repair specs, and UV-stable North County San Diego paint systems.",
+      "canonical": "https://wppaint.com/projects/exterior-home-transformation/",
+      "primaryIntent": "exterior repaint before and after",
+      "secondaryIntent": "exterior paint transformation",
+      "beforePhotos": [
+        "eaves",
+        "adobe",
+        "shutter"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/projects/interior-home-repaint/",
+      "group": "projects",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "An interior repaint in matched views",
+      "beforeTitle": "Interior Repaint Before and After Guide | West Pacific",
+      "beforeDescription": "Evaluate an interior repaint before and after using matched daylight angles, drywall Level 4/5 prep, MPI sheen shifts, and low-VOC SDAPCD coatings.",
+      "canonical": "https://wppaint.com/projects/interior-home-repaint/",
+      "primaryIntent": "interior repaint before and after",
+      "secondaryIntent": "room painting project",
+      "beforePhotos": [
+        "lounge",
+        "drywall",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/projects/kitchen-cabinet-refinishing/",
+      "group": "projects",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Kitchen cabinet refinishing in detail",
+      "beforeTitle": "Kitchen Cabinet Refinishing Before and After | West Pacific",
+      "beforeDescription": "Inspect kitchen cabinet refinishing before and after details: door profiles, end panels, 2K urethane specs, and prep steps in North County San Diego.",
+      "canonical": "https://wppaint.com/projects/kitchen-cabinet-refinishing/",
+      "primaryIntent": "kitchen cabinet refinishing before and after",
+      "secondaryIntent": "painted cabinet project",
+      "beforePhotos": [
+        "whitework",
+        "navy",
+        "island"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/projects/hoa-community-repaint/",
+      "group": "projects",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "A community repaint for an HOA",
+      "beforeTitle": "HOA Repaint Project and Phasing Breakdown | West Pacific",
+      "beforeDescription": "See how a phased HOA repaint project coordinates building sequences, resident access, Davis-Stirling notices, and stucco coatings in North County.",
+      "canonical": "https://wppaint.com/projects/hoa-community-repaint/",
+      "primaryIntent": "HOA repaint project",
+      "secondaryIntent": "phased painting project",
+      "beforePhotos": [
+        "commons",
+        "balcony",
+        "eaves"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/projects/commercial-property-painting/",
+      "group": "projects",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painting a commercial property",
+      "beforeTitle": "Commercial Painting Case Study | West Pacific Painting",
+      "beforeDescription": "How to evaluate a commercial painting case study in North County San Diego: phased work areas, business hours, low-VOC specs, and reopen timing.",
+      "canonical": "https://wppaint.com/projects/commercial-property-painting/",
+      "primaryIntent": "commercial painting case study",
+      "secondaryIntent": "commercial repaint project",
+      "beforePhotos": [
+        "suite",
+        "corridor",
+        "boardroom"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/projects/wood-restoration-staining/",
+      "group": "projects",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Restoring and staining exterior wood",
+      "beforeTitle": "Wood Restoration Before and After | West Pacific",
+      "beforeDescription": "Learn how to read wood restoration before and after results for a staining project in San Diego: coating stripping, grain prep, and UV oil penetration.",
+      "canonical": "https://wppaint.com/projects/wood-restoration-staining/",
+      "primaryIntent": "wood restoration before and after",
+      "secondaryIntent": "staining project",
+      "beforePhotos": [
+        "stain",
+        "fence",
+        "veranda"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/house-painting-cost-san-diego/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What affects house painting cost in San Diego?",
+      "beforeTitle": "House Painting Cost in San Diego | West Pacific",
+      "beforeDescription": "Explore what drives house painting cost in San Diego, from stucco prep and coastal access to SDAPCD VOC coatings for accurate whole house estimates.",
+      "canonical": "https://wppaint.com/resources/house-painting-cost-san-diego/",
+      "primaryIntent": "house painting cost San Diego",
+      "secondaryIntent": "whole house estimates",
+      "beforePhotos": [
+        "eaves",
+        "plaster",
+        "plans"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/resources/interior-painting-cost/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What affects interior painting cost?",
+      "beforeTitle": "Interior Painting Cost in San Diego | West Pacific",
+      "beforeDescription": "Compare interior painting cost in San Diego room by room, from wall height, drywall prep, and trim conversion to SDAPCD Rule 67.0.1 low-VOC coatings.",
+      "canonical": "https://wppaint.com/resources/interior-painting-cost/",
+      "primaryIntent": "interior painting cost San Diego",
+      "secondaryIntent": "cost to paint a room",
+      "beforePhotos": [
+        "drywall",
+        "whitework",
+        "bedroom"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/exterior-painting-cost/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What affects exterior painting cost?",
+      "beforeTitle": "Exterior Painting Cost San Diego Guide | West Pacific",
+      "beforeDescription": "Learn what drives exterior painting cost in San Diego, from stucco prep and coastal access to trim repair, substrate pH, and Rule 67.0.1 coatings.",
+      "canonical": "https://wppaint.com/resources/exterior-painting-cost/",
+      "primaryIntent": "exterior painting cost San Diego",
+      "secondaryIntent": "cost to paint stucco",
+      "beforePhotos": [
+        "adobe",
+        "eaves",
+        "plaster"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/cabinet-refinishing-vs-replacement/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Should you refinish or replace kitchen cabinets?",
+      "beforeTitle": "Cabinet Refinishing vs Replacement Guide | West Pacific",
+      "beforeDescription": "Compare cabinet refinishing vs replacement in San Diego based on cabinet condition, box joinery, layout goals, SDAPCD Rule 67.0.1 coatings, and downtime.",
+      "canonical": "https://wppaint.com/resources/cabinet-refinishing-vs-replacement/",
+      "primaryIntent": "cabinet refinishing vs replacement",
+      "secondaryIntent": "cabinet condition",
+      "beforePhotos": [
+        "blue",
+        "navy",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/how-often-to-repaint-house/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How often should you repaint your house?",
+      "beforeTitle": "How Often to Repaint a House in SoCal | West Pacific",
+      "beforeDescription": "Learn how often to repaint a house in North County San Diego by reading early paint failure signs across stucco, wood trim, and coastal vs. inland walls.",
+      "canonical": "https://wppaint.com/resources/how-often-to-repaint-house/",
+      "primaryIntent": "how often to repaint a house",
+      "secondaryIntent": "paint failure signs",
+      "beforePhotos": [
+        "flake",
+        "cracks",
+        "eaves"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/exterior-paint-for-southern-california/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Choosing exterior paint in Southern California",
+      "beforeTitle": "Exterior Paint in Southern California | West Pacific",
+      "beforeDescription": "Select exterior paint for Southern California homes by matching coastal exterior finishes, UV resistance, permeability, and sheen to stucco and wood trim.",
+      "canonical": "https://wppaint.com/resources/exterior-paint-for-southern-california/",
+      "primaryIntent": "exterior paint Southern California",
+      "secondaryIntent": "coastal exterior finishes",
+      "beforePhotos": [
+        "adobe",
+        "veranda",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/prepare-for-professional-painting/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How to prepare for professional painters",
+      "beforeTitle": "How to Prepare for Professional Painters | West Pacific",
+      "beforeDescription": "Use this room preparation checklist to prepare for professional painters in San Diego: clear paths, protect floors, isolate HVAC, and plan dry times.",
+      "canonical": "https://wppaint.com/resources/prepare-for-professional-painting/",
+      "primaryIntent": "prepare for professional painters",
+      "secondaryIntent": "room preparation checklist",
+      "beforePhotos": [
+        "lounge",
+        "bedroom",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/hoa-painting-planning-guide/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How to plan an HOA painting project",
+      "beforeTitle": "HOA Painting Planning Guide for Boards | West Pacific",
+      "beforeDescription": "Follow our HOA painting planning guide and bid checklist for California boards: scope mapping, Davis-Stirling rules, SB 326 coordination, and phasing.",
+      "canonical": "https://wppaint.com/resources/hoa-painting-planning-guide/",
+      "primaryIntent": "HOA painting planning guide",
+      "secondaryIntent": "HOA bid checklist",
+      "beforePhotos": [
+        "balcony",
+        "veranda",
+        "teal"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/painting-cost-calculator/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painting cost calculator",
+      "beforeTitle": "Painting Cost Calculator | West Pacific Painting",
+      "beforeDescription": "Plan your painting cost calculator scope estimate for San Diego interiors, stucco exteriors, or cabinets before scheduling an on-site West Pacific review.",
+      "canonical": "https://wppaint.com/tools/painting-cost-calculator/",
+      "primaryIntent": "painting cost calculator",
+      "secondaryIntent": "project scope estimate",
+      "beforePhotos": [
+        "plans",
+        "drywall",
+        "plaster"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/tools/color-visualizer/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Paint color visualizer",
+      "beforeTitle": "Paint Color Visualizer and Sheen Preview | West Pacific",
+      "beforeDescription": "Use our paint color visualizer to preview wall colors on real rooms, compare LRV under coastal light, and prepare HOA color submittals in North County.",
+      "canonical": "https://wppaint.com/tools/color-visualizer/",
+      "primaryIntent": "paint color visualizer",
+      "secondaryIntent": "preview wall colors",
+      "beforePhotos": [
+        "studio",
+        "lounge",
+        "adobe"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/tools/paint-quantity-calculator/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How much paint do I need?",
+      "beforeTitle": "Paint Quantity Calculator and Gallon Guide | West Pacific",
+      "beforeDescription": "Use our paint quantity calculator to estimate gallons per coat for walls and ceilings by room size, openings, drywall texture, and VOC coat rules.",
+      "canonical": "https://wppaint.com/tools/paint-quantity-calculator/",
+      "primaryIntent": "paint quantity calculator",
+      "secondaryIntent": "gallons per coat",
+      "beforePhotos": [
+        "plans",
+        "drywall",
+        "sleeve"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/service-area-checker/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Check your ZIP code for painting service",
+      "beforeTitle": "Painting Service ZIP Code Checker | West Pacific",
+      "beforeDescription": "Use our painting service ZIP code checker to verify North County San Diego coverage from Vista to Del Mar, microclimate prep needs, and project intake.",
+      "canonical": "https://wppaint.com/tools/service-area-checker/",
+      "primaryIntent": "painting service ZIP code checker",
+      "secondaryIntent": "service area lookup",
+      "beforePhotos": [
+        "palms",
+        "adobe",
+        "veranda"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/privacy-policy/",
+      "group": "legal",
+      "status": "draft",
+      "tier": "utility-conversion",
+      "indexableWhenPublic": false,
+      "beforeH1": "Privacy policy",
+      "beforeTitle": "West Pacific Painting Privacy Policy | West Pacific",
+      "beforeDescription": "Read the West Pacific Painting privacy policy covering estimate request data, site photos, California personal information requests, and contact options.",
+      "canonical": "https://wppaint.com/privacy-policy/",
+      "primaryIntent": "West Pacific Painting privacy policy",
+      "secondaryIntent": "personal information requests",
+      "beforePhotos": [
+        "lounge",
+        "plans",
+        "teal"
+      ],
+      "representative": true
+    },
+    {
+      "path": "/terms/",
+      "group": "legal",
+      "status": "draft",
+      "tier": "utility-conversion",
+      "indexableWhenPublic": false,
+      "beforeH1": "Website terms of use",
+      "beforeTitle": "West Pacific Painting Website Terms | West Pacific",
+      "beforeDescription": "Review the West Pacific Painting website terms covering calculator disclaimers, estimate limitations, California C-33 contracting rules, and site usage.",
+      "canonical": "https://wppaint.com/terms/",
+      "primaryIntent": "West Pacific Painting website terms",
+      "secondaryIntent": "estimate limitations",
+      "beforePhotos": [
+        "plans",
+        "teal",
+        "bench"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/cost-to-paint-2000-sq-ft-house-california/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Cost to paint a 2,000 sq ft house in California",
+      "beforeTitle": "Cost to Paint 2000 Sq Ft House California | West Pacific",
+      "beforeDescription": "Break down the cost to paint a 2,000 sq ft house in California by stucco texture, story height, VOC rules, and North County San Diego prep scope.",
+      "canonical": "https://wppaint.com/resources/cost-to-paint-2000-sq-ft-house-california/",
+      "primaryIntent": "cost to paint 2000 sq ft house California",
+      "secondaryIntent": "whole house painting budget factors",
+      "beforePhotos": [
+        "eaves",
+        "plaster",
+        "veranda"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/cost-to-paint-1500-sq-ft-house-interior/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What affects 1,500 sq ft interior painting cost",
+      "beforeTitle": "Cost to Paint 1500 Sq Ft House Interior | West Pacific",
+      "beforeDescription": "Explore what drives the cost to paint a 1,500 sq ft house interior: wall ratios, GA-214 drywall prep, doors, trim, MPI sheens, and low-VOC planning.",
+      "canonical": "https://wppaint.com/resources/cost-to-paint-1500-sq-ft-house-interior/",
+      "primaryIntent": "cost to paint 1500 sq ft house interior",
+      "secondaryIntent": "interior repaint planning guide",
+      "beforePhotos": [
+        "drywall",
+        "whitework",
+        "bedroom"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/stucco-painting-cost-san-diego/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Stucco painting cost factors in San Diego",
+      "beforeTitle": "Stucco Painting Cost San Diego Guide | West Pacific",
+      "beforeDescription": "Break down stucco painting cost San Diego factors: crack routing, elastomeric vs acrylic systems, SDAPCD Rule 67.0.1 VOC rules, and exterior bid variables.",
+      "canonical": "https://wppaint.com/resources/stucco-painting-cost-san-diego/",
+      "primaryIntent": "stucco painting cost San Diego",
+      "secondaryIntent": "exterior stucco bid breakdown",
+      "beforePhotos": [
+        "plaster",
+        "cracks",
+        "adobe"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/kitchen-cabinet-painting-cost-per-door/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Kitchen cabinet painting scope per door and drawer",
+      "beforeTitle": "Kitchen Cabinet Painting Cost Per Door | West Pacific",
+      "beforeDescription": "Explore kitchen cabinet painting cost per door drivers: degreasing, grain filling, 2K polyurethane vs acrylic alkyd, spray booth curing, and box prep.",
+      "canonical": "https://wppaint.com/resources/kitchen-cabinet-painting-cost-per-door/",
+      "primaryIntent": "kitchen cabinet painting cost per door",
+      "secondaryIntent": "cabinet spray refinishing variables",
+      "beforePhotos": [
+        "blue",
+        "navy",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/commercial-painting-cost-per-square-foot/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Commercial painting cost drivers per square foot",
+      "beforeTitle": "Commercial Painting Cost Per Square Foot | West Pacific",
+      "beforeDescription": "Learn what drives commercial painting cost per square foot across office, retail, and warehouse scopes in North County San Diego to build accurate bids.",
+      "canonical": "https://wppaint.com/resources/commercial-painting-cost-per-square-foot/",
+      "primaryIntent": "commercial painting cost per square foot",
+      "secondaryIntent": "office retail warehouse bid scope",
+      "beforePhotos": [
+        "corridor",
+        "boardroom",
+        "racks"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/hoa-exterior-painting-reserve-budget-guide/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "HOA exterior painting reserve budget guide",
+      "beforeTitle": "HOA Exterior Painting Reserve Budget | West Pacific",
+      "beforeDescription": "Plan an accurate HOA exterior painting reserve budget for multi-building California HOAs using Davis-Stirling rules, SB 326 scopes, and coastal lifecycles.",
+      "canonical": "https://wppaint.com/resources/hoa-exterior-painting-reserve-budget-guide/",
+      "primaryIntent": "HOA exterior painting reserve budget",
+      "secondaryIntent": "multi-building reserve study planning",
+      "beforePhotos": [
+        "balcony",
+        "eaves",
+        "plaster"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/drywall-repair-and-texture-matching-cost/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Drywall repair and texture matching scope guide",
+      "beforeTitle": "Drywall Repair and Texture Matching Cost | West Pacific",
+      "beforeDescription": "Plan drywall repair and texture matching cost in San Diego County with GA-214 Level 4 and Level 5 prep, orange peel, knockdown, and primer drivers.",
+      "canonical": "https://wppaint.com/resources/drywall-repair-and-texture-matching-cost/",
+      "primaryIntent": "drywall repair and texture matching cost",
+      "secondaryIntent": "orange peel knockdown Level 5 prep",
+      "beforePhotos": [
+        "drywall",
+        "plaster",
+        "cracks"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/deck-and-fence-staining-cost-california/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Deck and fence staining scope in California",
+      "beforeTitle": "California Deck and Fence Staining Cost | West Pacific",
+      "beforeDescription": "Evaluate deck and fence staining cost California drivers: redwood and cedar tannins, prep chemistry, SDAPCD Rule 67.0.1 VOCs, and HOA stain rules.",
+      "canonical": "https://wppaint.com/resources/deck-and-fence-staining-cost-california/",
+      "primaryIntent": "deck and fence staining cost California",
+      "secondaryIntent": "redwood cedar staining factors",
+      "beforePhotos": [
+        "stain",
+        "fence",
+        "veranda"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/popcorn-ceiling-removal-and-painting-cost/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Popcorn ceiling removal and skim coating scope",
+      "beforeTitle": "Popcorn Ceiling Removal and Painting Cost | West Pacific",
+      "beforeDescription": "Estimate popcorn ceiling removal and painting cost in North County San Diego: asbestos testing, wet scraping, Level 5 skim coat, and flat ceiling paint.",
+      "canonical": "https://wppaint.com/resources/popcorn-ceiling-removal-and-painting-cost/",
+      "primaryIntent": "popcorn ceiling removal and painting cost",
+      "secondaryIntent": "acoustic ceiling testing and smooth finish",
+      "beforePhotos": [
+        "drywall",
+        "plaster",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/trim-baseboard-door-painting-cost/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Trim, baseboard, and interior door painting scope",
+      "beforeTitle": "Trim, Baseboard, and Door Painting Cost | West Pacific",
+      "beforeDescription": "Plan trim, baseboard, and door painting cost in North County San Diego: prep labor ratios, enamel woodwork selection, spray vs. brush scope, and sheen.",
+      "canonical": "https://wppaint.com/resources/trim-baseboard-door-painting-cost/",
+      "primaryIntent": "trim baseboard door painting cost",
+      "secondaryIntent": "enamel woodwork painting breakdown",
+      "beforePhotos": [
+        "trim",
+        "whitework",
+        "brush"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/how-to-compare-three-painting-quotes/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How to compare three painting quotes accurately",
+      "beforeTitle": "How to Compare Three Painting Quotes | West Pacific",
+      "beforeDescription": "Learn how to compare three painting quotes line by line in North County San Diego: prep hours, mil build, primer specs, CSLB license, and contract terms.",
+      "canonical": "https://wppaint.com/resources/how-to-compare-three-painting-quotes/",
+      "primaryIntent": "how to compare three painting quotes",
+      "secondaryIntent": "line-by-line contractor bid checklist",
+      "beforePhotos": [
+        "plans",
+        "lounge",
+        "brush"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/painting-estimate-red-flags-checklist/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Painting estimate red flags checklist for homeowners",
+      "beforeTitle": "Painting Estimate Red Flags Checklist | West Pacific",
+      "beforeDescription": "Use this painting estimate red flags checklist to spot vague bids, missing primers, unlicensed crews, and unlawful deposits before hiring in San Diego.",
+      "canonical": "https://wppaint.com/resources/painting-estimate-red-flags-checklist/",
+      "primaryIntent": "painting estimate red flags checklist",
+      "secondaryIntent": "spotting vague bids before hiring",
+      "beforePhotos": [
+        "cracks",
+        "teal",
+        "plaster"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/best-warm-white-exterior-paint-southern-california/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Warm white exterior paint guide for Southern California",
+      "beforeTitle": "Warm White Exterior Paint Southern California | West Pacific",
+      "beforeDescription": "Compare warm white exterior paint for Southern California stucco. Evaluate LRV limits, sun-glare undertones, MPI flat sheens, and SDAPCD VOC rules.",
+      "canonical": "https://wppaint.com/resources/best-warm-white-exterior-paint-southern-california/",
+      "primaryIntent": "warm white exterior paint Southern California",
+      "secondaryIntent": "stucco white undertones in sun",
+      "beforePhotos": [
+        "adobe",
+        "eaves",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/best-stucco-colors-coastal-san-diego/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Stucco color guide for coastal San Diego homes",
+      "beforeTitle": "Stucco Colors for Coastal San Diego Homes | West Pacific",
+      "beforeDescription": "Choose stucco colors for coastal San Diego homes that stay balanced in marine layer light, salt fog, and afternoon glare. See LRV and sheen specs.",
+      "canonical": "https://wppaint.com/resources/best-stucco-colors-coastal-san-diego/",
+      "primaryIntent": "stucco colors coastal San Diego",
+      "secondaryIntent": "marine layer exterior palettes",
+      "beforePhotos": [
+        "plaster",
+        "balcony",
+        "palms"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/spanish-colonial-revival-paint-palettes-san-diego/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Spanish Colonial Revival paint palettes for San Diego",
+      "beforeTitle": "Spanish Colonial Revival Palettes San Diego | West Pacific",
+      "beforeDescription": "Choose Spanish Colonial Revival paint palettes in San Diego to pair terracotta tile roofs with warm stucco colors, timber, and ironwork. Free estimates.",
+      "canonical": "https://wppaint.com/resources/spanish-colonial-revival-paint-palettes-san-diego/",
+      "primaryIntent": "Spanish Colonial Revival paint palettes San Diego",
+      "secondaryIntent": "terracotta tile roof and stucco colors",
+      "beforePhotos": [
+        "adobe",
+        "plaster",
+        "veranda"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/midcentury-modern-exterior-paint-colors-california/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Midcentury modern exterior paint colors in California",
+      "beforeTitle": "Midcentury Modern Exterior Paint Colors CA | West Pacific",
+      "beforeDescription": "Explore midcentury modern exterior paint colors in California for ranch and post-and-beam homes: LRV limits, fascia contrast, and UV-resistant prep.",
+      "canonical": "https://wppaint.com/resources/midcentury-modern-exterior-paint-colors-california/",
+      "primaryIntent": "midcentury modern exterior paint colors California",
+      "secondaryIntent": "ranch and post-and-beam palettes",
+      "beforePhotos": [
+        "eaves",
+        "patio",
+        "stain"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/best-kitchen-cabinet-paint-colors-san-diego/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Kitchen cabinet paint colors for bright coastal homes",
+      "beforeTitle": "Kitchen Cabinet Paint Colors San Diego | West Pacific",
+      "beforeDescription": "Compare the best kitchen cabinet paint colors in San Diego, from warm whites and greiges to navy islands, tuned for bright coastal light and durability.",
+      "canonical": "https://wppaint.com/resources/best-kitchen-cabinet-paint-colors-san-diego/",
+      "primaryIntent": "kitchen cabinet paint colors San Diego",
+      "secondaryIntent": "warm whites greiges and navy islands",
+      "beforePhotos": [
+        "island",
+        "navy",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/lrv-light-reflectance-value-guide-stucco/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Light Reflectance Value (LRV) guide for stucco homes",
+      "beforeTitle": "LRV Light Reflectance Value Stucco Guide | West Pacific",
+      "beforeDescription": "Learn how Light Reflectance Value (LRV) guides stucco paint selection in San Diego to prevent heat cracking, UV fading, and thermal shock on walls.",
+      "canonical": "https://wppaint.com/resources/lrv-light-reflectance-value-guide-stucco/",
+      "primaryIntent": "LRV light reflectance value guide stucco",
+      "secondaryIntent": "preventing heat cracking on exterior walls",
+      "beforePhotos": [
+        "adobe",
+        "plaster",
+        "cracks"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/how-north-south-coastal-light-changes-paint-color/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How coastal and directional light shifts paint color",
+      "beforeTitle": "How Coastal Light Changes Paint Color | West Pacific",
+      "beforeDescription": "See how coastal light changes paint color across north, south, east, and west rooms in North County San Diego, plus undertone testing tips by West Pacific.",
+      "canonical": "https://wppaint.com/resources/how-north-south-coastal-light-changes-paint-color/",
+      "primaryIntent": "how coastal light changes paint color",
+      "secondaryIntent": "north south east west light undertones",
+      "beforePhotos": [
+        "garden",
+        "eaves",
+        "shutter"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/hoa-approved-color-palettes-north-county-san-diego/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Navigating HOA color palettes in North County San Diego",
+      "beforeTitle": "HOA Approved Color Palettes, San Diego | West Pacific",
+      "beforeDescription": "Navigate HOA approved color palettes in North County San Diego with practical ARC color board submission, LRV limit, and Davis-Stirling review tips.",
+      "canonical": "https://wppaint.com/resources/hoa-approved-color-palettes-north-county-san-diego/",
+      "primaryIntent": "HOA approved color palettes North County San Diego",
+      "secondaryIntent": "ARC color board approval guide",
+      "beforePhotos": [
+        "adobe",
+        "commons",
+        "balcony"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/best-trim-colors-for-stucco-homes/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Trim and fascia color pairings for stucco exteriors",
+      "beforeTitle": "Best Trim Colors for Stucco Homes | West Pacific",
+      "beforeDescription": "Compare trim colors for stucco homes in San Diego using LRV contrast ratios, fascia undertone pairing, MPI G4-G5 acrylics, and SDAPCD Rule 67.0.1 specs.",
+      "canonical": "https://wppaint.com/resources/best-trim-colors-for-stucco-homes/",
+      "primaryIntent": "trim colors for stucco homes",
+      "secondaryIntent": "contrast ratios and crisp architectural lines",
+      "beforePhotos": [
+        "trim",
+        "eaves",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/best-front-door-colors-spanish-tile-roof/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Front door paint colors for Spanish tile roofs",
+      "beforeTitle": "Front Door Colors for a Spanish Tile Roof | West Pacific",
+      "beforeDescription": "Select front door colors for a Spanish tile roof using terracotta undertone pairing, MPI G5-G6 UV-stable urethanes, LRV heat limits, and San Diego prep.",
+      "canonical": "https://wppaint.com/resources/best-front-door-colors-spanish-tile-roof/",
+      "primaryIntent": "front door colors Spanish tile roof",
+      "secondaryIntent": "entry door sheen and UV stability",
+      "beforePhotos": [
+        "entry",
+        "adobe",
+        "teal"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/dunn-edwards-swiss-coffee-vs-white-picket-fence/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Dunn-Edwards Swiss Coffee vs. White Picket Fence",
+      "beforeTitle": "Swiss Coffee vs White Picket Fence | West Pacific",
+      "beforeDescription": "Compare Dunn-Edwards Swiss Coffee vs White Picket Fence in Southern California light. Undertones, LRV, exterior fade, and trim specs from Vista pros.",
+      "canonical": "https://wppaint.com/resources/dunn-edwards-swiss-coffee-vs-white-picket-fence/",
+      "primaryIntent": "Swiss Coffee vs White Picket Fence",
+      "secondaryIntent": "Southern California warm white comparison",
+      "beforePhotos": [
+        "whitework",
+        "eaves",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/sherwin-williams-alabaster-vs-pure-white/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Sherwin-Williams Alabaster vs. Pure White in SoCal light",
+      "beforeTitle": "Alabaster vs Pure White California Light | West Pacific",
+      "beforeDescription": "Compare Sherwin-Williams Alabaster vs Pure White in California light. See LRV, undertones, sheen pairing, and SDAPCD Rule 67.0.1 VOC specs for walls.",
+      "canonical": "https://wppaint.com/resources/sherwin-williams-alabaster-vs-pure-white/",
+      "primaryIntent": "Alabaster vs Pure White California light",
+      "secondaryIntent": "interior wall and trim white pairing",
+      "beforePhotos": [
+        "lounge",
+        "drywall",
+        "suite"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/benjamin-moore-white-dove-vs-simply-white/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Benjamin Moore White Dove vs. Simply White comparison",
+      "beforeTitle": "White Dove vs Simply White Comparison | West Pacific",
+      "beforeDescription": "Compare Benjamin Moore White Dove and Simply White undertones, LRV, cabinet sheen, and San Diego daylight performance before painting your interiors.",
+      "canonical": "https://wppaint.com/resources/benjamin-moore-white-dove-vs-simply-white/",
+      "primaryIntent": "White Dove vs Simply White comparison",
+      "secondaryIntent": "cabinet and interior white undertones",
+      "beforePhotos": [
+        "whitework",
+        "island",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/best-exterior-wood-stain-colors-redwood-cedar/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Exterior wood stain tones for redwood and cedar",
+      "beforeTitle": "Redwood, Cedar Exterior Wood Stain Colors | West Pacific",
+      "beforeDescription": "Compare exterior wood stain colors for redwood and cedar in North County San Diego, including UV pigment opacity, VOC rules, and tannin prep steps.",
+      "canonical": "https://wppaint.com/resources/best-exterior-wood-stain-colors-redwood-cedar/",
+      "primaryIntent": "exterior wood stain colors redwood cedar",
+      "secondaryIntent": "UV pigment longevity on California wood",
+      "beforePhotos": [
+        "stain",
+        "fence",
+        "veranda"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/interior-accent-wall-and-trim-sheen-pairing/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Pairing interior wall colors with trim and ceiling sheens",
+      "beforeTitle": "Interior Accent Wall and Trim Sheen Pairing | West Pacific",
+      "beforeDescription": "Master interior accent wall and trim sheen pairing with eggshell vs semi-gloss contrast, MPI G1-G7 levels, and coastal light tips from West Pacific.",
+      "canonical": "https://wppaint.com/resources/interior-accent-wall-and-trim-sheen-pairing/",
+      "primaryIntent": "interior accent wall and trim sheen pairing",
+      "secondaryIntent": "eggshell vs semi-gloss visual contrast",
+      "beforePhotos": [
+        "trim",
+        "lounge",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/elastomeric-vs-acrylic-paint-for-stucco/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Elastomeric vs. 100% acrylic paint for stucco",
+      "beforeTitle": "Elastomeric vs Acrylic Paint for Stucco | West Pacific",
+      "beforeDescription": "Compare elastomeric vs acrylic paint for stucco in San Diego. Weigh vapor drive, crack bridging, perm ratings, and coastal vs inland durability.",
+      "canonical": "https://wppaint.com/resources/elastomeric-vs-acrylic-paint-for-stucco/",
+      "primaryIntent": "elastomeric vs acrylic paint for stucco",
+      "secondaryIntent": "breathability vapor drive and crack bridging",
+      "beforePhotos": [
+        "plaster",
+        "cracks",
+        "adobe"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/sherwin-williams-vs-dunn-edwards-california/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Sherwin-Williams vs. Dunn-Edwards for California homes",
+      "beforeTitle": "Sherwin-Williams vs Dunn-Edwards California | West Pacific",
+      "beforeDescription": "Compare Sherwin-Williams vs Dunn-Edwards in California: Southwest UV defense, stucco pH primers, SDAPCD Rule 67.0.1 VOCs, and San Diego prep specs.",
+      "canonical": "https://wppaint.com/resources/sherwin-williams-vs-dunn-edwards-california/",
+      "primaryIntent": "Sherwin-Williams vs Dunn-Edwards California",
+      "secondaryIntent": "Southwest UV and stucco coating systems",
+      "beforePhotos": [
+        "adobe",
+        "plaster",
+        "eaves"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/sherwin-williams-vs-benjamin-moore-exterior/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Sherwin-Williams vs. Benjamin Moore exterior paints",
+      "beforeTitle": "Sherwin-Williams vs Benjamin Moore Exterior | West Pacific",
+      "beforeDescription": "Compare Sherwin-Williams vs Benjamin Moore exterior paints: coastal color retention, resin durability, SDAPCD Rule 67.0.1 VOCs, and trim enamels.",
+      "canonical": "https://wppaint.com/resources/sherwin-williams-vs-benjamin-moore-exterior/",
+      "primaryIntent": "Sherwin-Williams vs Benjamin Moore exterior",
+      "secondaryIntent": "coastal color retention and resin durability",
+      "beforePhotos": [
+        "veranda",
+        "trim",
+        "palms"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/2k-polyurethane-vs-conversion-varnish-cabinets/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "2K polyurethane vs. conversion varnish for cabinets",
+      "beforeTitle": "2K Polyurethane/Conversion Varnish Cabinets | West Pacific",
+      "beforeDescription": "Compare 2K polyurethane vs. conversion varnish for cabinets in San Diego: KCMA chemical resistance, VOC rules, cure hardness, and refinishing prep.",
+      "canonical": "https://wppaint.com/resources/2k-polyurethane-vs-conversion-varnish-cabinets/",
+      "primaryIntent": "2K polyurethane vs conversion varnish cabinets",
+      "secondaryIntent": "KCMA chemical resistance and VOC compliance",
+      "beforePhotos": [
+        "blue",
+        "navy",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/urethane-alkyd-enamel-vs-latex-trim/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Urethane alkyd enamel vs. acrylic latex for trim",
+      "beforeTitle": "Urethane Alkyd Enamel vs Latex Trim | West Pacific",
+      "beforeDescription": "Compare urethane alkyd enamel vs. acrylic latex for trim, doors, and baseboards: blocking resistance, non-yellowing finish, dry time, and sheen guide.",
+      "canonical": "https://wppaint.com/resources/urethane-alkyd-enamel-vs-latex-trim/",
+      "primaryIntent": "urethane alkyd enamel vs latex trim",
+      "secondaryIntent": "blocking resistance and non-yellowing finish",
+      "beforePhotos": [
+        "trim",
+        "brush",
+        "entry"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/flat-vs-eggshell-vs-satin-interior-walls/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Flat vs. eggshell vs. satin paint for interior walls",
+      "beforeTitle": "Flat vs Eggshell vs Satin Interior Walls | West Pacific",
+      "beforeDescription": "Compare flat vs. eggshell vs. satin paint for interior walls using MPI G1-G4 gloss ratings, GA-214 drywall prep, and Southern California daylight rules.",
+      "canonical": "https://wppaint.com/resources/flat-vs-eggshell-vs-satin-interior-walls/",
+      "primaryIntent": "flat vs eggshell vs satin interior walls",
+      "secondaryIntent": "MPI sheen guide for California daylight",
+      "beforePhotos": [
+        "lounge",
+        "drywall",
+        "corridor"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/semi-transparent-vs-solid-deck-stain-california/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Semi-transparent vs. solid deck stain in California",
+      "beforeTitle": "Semi-Transparent/Solid Deck Stain California | West Pacific",
+      "beforeDescription": "Compare semi-transparent vs. solid deck stain in California. Learn wood moisture limits, SDAPCD 100 g/L VOC rules, peeling prevention, and recoat cycles.",
+      "canonical": "https://wppaint.com/resources/semi-transparent-vs-solid-deck-stain-california/",
+      "primaryIntent": "semi-transparent vs solid deck stain California",
+      "secondaryIntent": "peeling prevention and maintenance cycles",
+      "beforePhotos": [
+        "stain",
+        "veranda",
+        "fence"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/pva-primer-vs-bonding-primer-vs-shellac/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "PVA primer vs. bonding primer vs. shellac stain-blocker",
+      "beforeTitle": "PVA Primer vs Bonding Primer vs Shellac | West Pacific",
+      "beforeDescription": "Compare PVA primer vs bonding primer vs shellac stain-blockers for drywall, slick trim, and tannin bleed in North County San Diego under SDAPCD rules.",
+      "canonical": "https://wppaint.com/resources/pva-primer-vs-bonding-primer-vs-shellac/",
+      "primaryIntent": "PVA primer vs bonding primer vs shellac",
+      "secondaryIntent": "matching primer chemistry to substrate",
+      "beforePhotos": [
+        "drywall",
+        "brush",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/zero-voc-paint-guide-california-sdapcd/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Zero-VOC and low-VOC paint guide under SDAPCD Rule 67.0.1",
+      "beforeTitle": "Zero-VOC Paint Guide California SDAPCD | West Pacific",
+      "beforeDescription": "Explore our zero VOC paint guide for California SDAPCD Rule 67.0.1 limits, colorant rules, SCAQMD Method 313 testing, and San Diego project specs.",
+      "canonical": "https://wppaint.com/resources/zero-voc-paint-guide-california-sdapcd/",
+      "primaryIntent": "zero VOC paint guide California SDAPCD",
+      "secondaryIntent": "San Diego architectural coating limits",
+      "beforePhotos": [
+        "sleeve",
+        "corridor",
+        "teal"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/spray-vs-brush-and-roll-exterior-stucco/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Spray and back-roll vs. brush and roll on stucco",
+      "beforeTitle": "Spray vs Brush and Roll Exterior Stucco | West Pacific",
+      "beforeDescription": "Compare spray and back-roll vs. brush and roll on exterior stucco in North County San Diego: pinhole sealing, mil build, primer choice, and coastal wear.",
+      "canonical": "https://wppaint.com/resources/spray-vs-brush-and-roll-exterior-stucco/",
+      "primaryIntent": "spray vs brush and roll exterior stucco",
+      "secondaryIntent": "pinhole sealing and film thickness control",
+      "beforePhotos": [
+        "plaster",
+        "sleeve",
+        "brush"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/california-davis-stirling-hoa-painting-rules/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "California Davis-Stirling rules for HOA painting projects",
+      "beforeTitle": "California Davis-Stirling HOA Painting Rules: West Pacific",
+      "beforeDescription": "Board guide to California Davis-Stirling HOA painting rules: Civil Code 4360, 4765, and 5550 reserves, SB 326 balconies, notices, and vendor COIs.",
+      "canonical": "https://wppaint.com/resources/california-davis-stirling-hoa-painting-rules/",
+      "primaryIntent": "California Davis-Stirling HOA painting rules",
+      "secondaryIntent": "Civil Code 4360 4765 5550 board guide",
+      "beforePhotos": [
+        "teal",
+        "balcony",
+        "commons"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/sb-326-balcony-inspections-and-hoa-painting/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Coordinating SB-326 balcony inspections with HOA painting",
+      "beforeTitle": "SB-326 Balcony Inspections and HOA Painting | West Pacific",
+      "beforeDescription": "Coordinate SB-326 balcony inspections with HOA painting in North County San Diego. Sequencing, waterproofing, Davis-Stirling rules, and scope planning.",
+      "canonical": "https://wppaint.com/resources/sb-326-balcony-inspections-and-hoa-painting/",
+      "primaryIntent": "SB-326 balcony inspections HOA painting",
+      "secondaryIntent": "exterior elevated elements waterproofing sequence",
+      "beforePhotos": [
+        "balcony",
+        "veranda",
+        "eaves"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/epa-lead-safe-rrp-painting-pre-1978-california/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "EPA Lead-Safe RRP practices for pre-1978 California homes",
+      "beforeTitle": "EPA Lead-Safe RRP Painting Pre-1978 CA | West Pacific",
+      "beforeDescription": "EPA Lead-Safe RRP painting guide for pre-1978 California homes. Containment rules, HEPA prep, CDPH oversight, and homeowner rights in North County SD.",
+      "canonical": "https://wppaint.com/resources/epa-lead-safe-rrp-painting-pre-1978-california/",
+      "primaryIntent": "EPA Lead-Safe RRP painting pre-1978 California",
+      "secondaryIntent": "containment HEPA prep and homeowner rights",
+      "beforePhotos": [
+        "whitework",
+        "shutter",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/how-to-verify-california-c33-painting-license/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How to verify a California CSLB C-33 painting license",
+      "beforeTitle": "Verify California C-33 Painting License | West Pacific",
+      "beforeDescription": "Step-by-step guide to verify a California CSLB C-33 painting license, $25,000 surety bond, workers comp status, SB 216/1455 rules, and contract limits.",
+      "canonical": "https://wppaint.com/resources/how-to-verify-california-c33-painting-license/",
+      "primaryIntent": "verify California C-33 painting license",
+      "secondaryIntent": "bond workers comp and SB 216 checks",
+      "beforePhotos": [
+        "plans",
+        "lounge",
+        "brush"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/resources/commercial-painting-coi-cg2010-cg2037-guide/",
+      "group": "resources",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Commercial painting COI, CG 20 10 & CG 20 37 guide",
+      "beforeTitle": "Commercial Painting COI CG 20 10 CG 20 37 | West Pacific",
+      "beforeDescription": "How facility managers verify a commercial painting COI, ISO CG 20 10 ongoing and CG 20 37 completed operations endorsements, CG 20 01, and waivers.",
+      "canonical": "https://wppaint.com/resources/commercial-painting-coi-cg2010-cg2037-guide/",
+      "primaryIntent": "commercial painting COI CG 20 10 CG 20 37",
+      "secondaryIntent": "additional insured requirements for facility managers",
+      "beforePhotos": [
+        "boardroom",
+        "corridor",
+        "suite"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/interior-painting-cost-calculator/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Interior painting scope calculator",
+      "beforeTitle": "Interior Painting Cost Calculator | West Pacific",
+      "beforeDescription": "Plan walls, ceilings, trim, and prep scope with our Vista interior painting cost calculator for accurate North County San Diego project budgets.",
+      "canonical": "https://wppaint.com/tools/interior-painting-cost-calculator/",
+      "primaryIntent": "interior painting cost calculator",
+      "secondaryIntent": "room walls ceiling trim scope planner",
+      "beforePhotos": [
+        "bedroom",
+        "drywall",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/exterior-stucco-painting-cost-calculator/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Exterior stucco painting scope calculator",
+      "beforeTitle": "Exterior Stucco Painting Cost Calculator | West Pacific",
+      "beforeDescription": "Model stucco elevation prep, crack repair, primer, and coats with our exterior stucco painting cost calculator for North County San Diego homes.",
+      "canonical": "https://wppaint.com/tools/exterior-stucco-painting-cost-calculator/",
+      "primaryIntent": "exterior stucco painting cost calculator",
+      "secondaryIntent": "stucco elevation prep and coat planner",
+      "beforePhotos": [
+        "plaster",
+        "cracks",
+        "adobe"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/cabinet-painting-cost-calculator/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Kitchen cabinet painting scope calculator",
+      "beforeTitle": "Cabinet Painting Cost Calculator | West Pacific",
+      "beforeDescription": "Use our cabinet painting cost calculator to size your kitchen door and drawer refinishing scope, prep hours, 2K polyurethane gallons, and Vista quote.",
+      "canonical": "https://wppaint.com/tools/cabinet-painting-cost-calculator/",
+      "primaryIntent": "cabinet painting cost calculator",
+      "secondaryIntent": "cabinet door and drawer refinishing planner",
+      "beforePhotos": [
+        "blue",
+        "navy",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/room-paint-gallon-calculator/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Room paint gallon calculator",
+      "beforeTitle": "Room Paint Gallon Calculator | West Pacific Painting",
+      "beforeDescription": "Estimate net wall area, ceiling surface, and multi-coat gallon needs with our room paint gallon calculator built for San Diego drywall and sheen specs.",
+      "canonical": "https://wppaint.com/tools/room-paint-gallon-calculator/",
+      "primaryIntent": "room paint gallon calculator",
+      "secondaryIntent": "net wall area and coat calculator",
+      "beforePhotos": [
+        "drywall",
+        "sleeve",
+        "bedroom"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/12x12-room-paint-calculator/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "12x12 bedroom paint calculator",
+      "beforeTitle": "12x12 Room Paint Calculator | West Pacific Painting",
+      "beforeDescription": "Calculate exact wall, ceiling, and trim gallons with our 12x12 room paint calculator. Accounts for texture, sheen, and San Diego SDAPCD Rule 67.0.1 coats.",
+      "canonical": "https://wppaint.com/tools/12x12-room-paint-calculator/",
+      "primaryIntent": "12x12 room paint calculator",
+      "secondaryIntent": "how much paint for a 12x12 room",
+      "beforePhotos": [
+        "bedroom",
+        "drywall",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/1500-sq-ft-house-paint-calculator/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "1,500 sq ft house paint calculator",
+      "beforeTitle": "1500 Sq Ft House Paint Calculator | West Pacific",
+      "beforeDescription": "Estimate whole house interior paint gallons with our 1500 sq ft house paint calculator. Factor ceiling height, texture, primer, and SDAPCD Rule 67.0.1.",
+      "canonical": "https://wppaint.com/tools/1500-sq-ft-house-paint-calculator/",
+      "primaryIntent": "1500 sq ft house paint calculator",
+      "secondaryIntent": "whole house interior paint gallons",
+      "beforePhotos": [
+        "suite",
+        "plans",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/2000-sq-ft-house-paint-calculator/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "2,000 sq ft house paint calculator",
+      "beforeTitle": "2000 Sq Ft House Paint Calculator | West Pacific",
+      "beforeDescription": "Calculate gallons for a 2000 sq ft house with our paint calculator. Plan two-story interior walls, ceilings, trim, and SDAPCD-compliant primer coats.",
+      "canonical": "https://wppaint.com/tools/2000-sq-ft-house-paint-calculator/",
+      "primaryIntent": "2000 sq ft house paint calculator",
+      "secondaryIntent": "two-story home interior gallon estimate",
+      "beforePhotos": [
+        "plans",
+        "lounge",
+        "corridor"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/ceiling-paint-calculator/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Ceiling paint gallon calculator",
+      "beforeTitle": "Ceiling Paint Calculator: Gallons | West Pacific",
+      "beforeDescription": "Use our ceiling paint calculator to estimate flat ceiling coverage by square footage, drywall texture, stain-blocking primer, and two-coat gallon needs.",
+      "canonical": "https://wppaint.com/tools/ceiling-paint-calculator/",
+      "primaryIntent": "ceiling paint calculator",
+      "secondaryIntent": "flat ceiling coverage square footage tool",
+      "beforePhotos": [
+        "whitework",
+        "drywall",
+        "plaster"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/exterior-house-paint-gallon-calculator/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Exterior house paint gallon calculator",
+      "beforeTitle": "Exterior House Paint Gallon Calculator | West Pacific",
+      "beforeDescription": "Estimate exterior house paint gallons accurately for California stucco, wood siding, eaves, and trim using real texture, porosity, and two-coat math.",
+      "canonical": "https://wppaint.com/tools/exterior-house-paint-gallon-calculator/",
+      "primaryIntent": "exterior house paint gallon calculator",
+      "secondaryIntent": "stucco and siding coverage estimator",
+      "beforePhotos": [
+        "adobe",
+        "eaves",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/deck-and-fence-stain-calculator/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Deck and fence wood stain calculator",
+      "beforeTitle": "Deck and Fence Wood Stain Calculator | West Pacific",
+      "beforeDescription": "Calculate deck and fence wood stain gallons for San Diego redwood, cedar, and pressure-treated lumber using board area, porosity, and coat factors.",
+      "canonical": "https://wppaint.com/tools/deck-and-fence-stain-calculator/",
+      "primaryIntent": "deck and fence stain calculator",
+      "secondaryIntent": "redwood and cedar stain gallon tool",
+      "beforePhotos": [
+        "stain",
+        "fence",
+        "patio"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/paint-sheen-selector/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Interior and exterior paint sheen selector",
+      "beforeTitle": "Paint Sheen Selector Tool: MPI Guide | West Pacific",
+      "beforeDescription": "Use our paint sheen selector tool and MPI G1-G7 guide to match interior rooms and San Diego exteriors by traffic, glare, moisture, and drywall level.",
+      "canonical": "https://wppaint.com/tools/paint-sheen-selector/",
+      "primaryIntent": "paint sheen selector tool",
+      "secondaryIntent": "MPI sheen guide for every room",
+      "beforePhotos": [
+        "whitework",
+        "drywall",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/stucco-primer-selector/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Stucco primer and sealer selector",
+      "beforeTitle": "Stucco Primer Selector and Sealer Guide | West Pacific",
+      "beforeDescription": "Use our stucco primer selector to match masonry sealers for Vista and coastal San Diego homes by pH, chalking, efflorescence, and moisture exposure.",
+      "canonical": "https://wppaint.com/tools/stucco-primer-selector/",
+      "primaryIntent": "stucco primer selector",
+      "secondaryIntent": "coastal vs inland masonry primer guide",
+      "beforePhotos": [
+        "plaster",
+        "cracks",
+        "adobe"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/hoa-repaint-budget-planner/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "HOA multi-building repaint scope planner",
+      "beforeTitle": "HOA Repaint Budget Planner and Scope Guide | West Pacific",
+      "beforeDescription": "Use our HOA repaint budget planner to model building phasing, lift access, SB-326 balcony coordination, and stucco prep across San Diego associations.",
+      "canonical": "https://wppaint.com/tools/hoa-repaint-budget-planner/",
+      "primaryIntent": "HOA repaint budget planner",
+      "secondaryIntent": "phasing access and SB-326 planning tool",
+      "beforePhotos": [
+        "commons",
+        "balcony",
+        "plans"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/tools/paint-color-lrv-checker/",
+      "group": "tools",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Exterior paint color LRV checker",
+      "beforeTitle": "Paint Color LRV Checker for Heat Risk | West Pacific",
+      "beforeDescription": "Use our exterior paint color LRV checker to evaluate light reflectance value, solar heat gain, stucco cracking, and vinyl warping risks in San Diego.",
+      "canonical": "https://wppaint.com/tools/paint-color-lrv-checker/",
+      "primaryIntent": "paint color LRV checker",
+      "secondaryIntent": "light reflectance value heat risk tool",
+      "beforePhotos": [
+        "adobe",
+        "shade",
+        "plaster"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-fix-hairline-stucco-cracks-before-painting/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do you fix hairline stucco cracks before painting?",
+      "beforeTitle": "Fix Hairline Stucco Cracks Before Painting | West Pacific",
+      "beforeDescription": "Learn how to fix hairline stucco cracks before painting in North County San Diego using elastomeric patch, texture matching, and breathable primer coats.",
+      "canonical": "https://wppaint.com/faq/how-to-fix-hairline-stucco-cracks-before-painting/",
+      "primaryIntent": "fix hairline stucco cracks before painting",
+      "secondaryIntent": "elastomeric patch and texture match",
+      "beforePhotos": [
+        "cracks",
+        "plaster",
+        "adobe"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-causes-white-chalky-efflorescence-on-stucco/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What causes white chalky efflorescence on stucco walls?",
+      "beforeTitle": "White Chalky Efflorescence on Stucco | West Pacific",
+      "beforeDescription": "Discover what causes white chalky efflorescence on stucco walls in San Diego, how to neutralize alkali salts, and when to apply breathable masonry primer.",
+      "canonical": "https://wppaint.com/faq/what-causes-white-chalky-efflorescence-on-stucco/",
+      "primaryIntent": "white chalky efflorescence on stucco",
+      "secondaryIntent": "alkali salt removal and breathable primer",
+      "beforePhotos": [
+        "plaster",
+        "block",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-long-must-new-stucco-cure-before-painting/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How long must new stucco cure before painting in California?",
+      "beforeTitle": "How Long to Cure New Stucco Before Painting | West Pacific",
+      "beforeDescription": "Learn how long new stucco must cure before painting in California, why pH testing beats waiting by the calendar, and which alkali-resistant primers hold up.",
+      "canonical": "https://wppaint.com/faq/how-long-must-new-stucco-cure-before-painting/",
+      "primaryIntent": "how long new stucco cure before painting",
+      "secondaryIntent": "pH testing and alkali-resistant primer",
+      "beforePhotos": [
+        "adobe",
+        "plaster",
+        "veranda"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/should-you-back-roll-sprayed-stucco-paint/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Should painters back-roll sprayed exterior stucco?",
+      "beforeTitle": "Back-Roll Sprayed Exterior Stucco? | West Pacific",
+      "beforeDescription": "Should painters back-roll sprayed exterior stucco? Learn how back-rolling seals porous stucco pinholes, prevents blistering, and builds uniform dry film.",
+      "canonical": "https://wppaint.com/faq/should-you-back-roll-sprayed-stucco-paint/",
+      "primaryIntent": "back-roll sprayed exterior stucco",
+      "secondaryIntent": "sealing stucco pinholes and film build",
+      "beforePhotos": [
+        "sleeve",
+        "brush",
+        "adobe"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/why-is-exterior-stucco-paint-blistering-or-bubbling/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Why does exterior stucco paint blister or bubble?",
+      "beforeTitle": "Why Exterior Stucco Paint Blisters | West Pacific",
+      "beforeDescription": "Learn why exterior stucco paint blisters in Southern California, from trapped moisture vapor drive and salt efflorescence to low-perm topcoat failures.",
+      "canonical": "https://wppaint.com/faq/why-is-exterior-stucco-paint-blistering-or-bubbling/",
+      "primaryIntent": "why exterior stucco paint blisters",
+      "secondaryIntent": "moisture vapor drive and salt contamination",
+      "beforePhotos": [
+        "plaster",
+        "adobe",
+        "cracks"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/can-you-paint-over-chalky-oxidized-stucco/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Can you paint over chalky oxidized stucco without peeling?",
+      "beforeTitle": "How to Paint Over Chalky Oxidized Stucco | West Pacific",
+      "beforeDescription": "Can you paint over chalky oxidized stucco without peeling? See how masonry surface conditioner prep, chalk grading, and alkali primers lock down failure.",
+      "canonical": "https://wppaint.com/faq/can-you-paint-over-chalky-oxidized-stucco/",
+      "primaryIntent": "paint over chalky oxidized stucco",
+      "secondaryIntent": "masonry surface conditioner prep",
+      "beforePhotos": [
+        "adobe",
+        "plaster",
+        "brush"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/does-dark-paint-cause-stucco-to-crack-in-california/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Does dark paint cause stucco to crack in California heat?",
+      "beforeTitle": "Does Dark Paint Cause Stucco to Crack? | West Pacific",
+      "beforeDescription": "Does dark paint cause stucco to crack in California heat? Learn LRV thresholds, thermal expansion stress, solar reflectance, and elastomeric system rules.",
+      "canonical": "https://wppaint.com/faq/does-dark-paint-cause-stucco-to-crack-in-california/",
+      "primaryIntent": "does dark paint cause stucco to crack",
+      "secondaryIntent": "LRV threshold and thermal expansion",
+      "beforePhotos": [
+        "cracks",
+        "adobe",
+        "shade"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-match-lace-or-sand-stucco-patch-texture/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do painters match lace or sand stucco patch texture?",
+      "beforeTitle": "Match Lace or Sand Stucco Patch Texture | West Pacific",
+      "beforeDescription": "Learn how pros match lace or sand stucco patch texture, feather brown-coat edges, calibrate aggregate, and blend exterior masonry repairs seamlessly in CA.",
+      "canonical": "https://wppaint.com/faq/how-to-match-lace-or-sand-stucco-patch-texture/",
+      "primaryIntent": "match lace sand stucco patch texture",
+      "secondaryIntent": "blending exterior repairs invisibly",
+      "beforePhotos": [
+        "patio",
+        "plaster",
+        "adobe"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/is-elastomeric-coating-bad-for-coastal-stucco/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "When can elastomeric coating trap moisture in coastal stucco?",
+      "beforeTitle": "Elastomeric Coating: Trap Stucco Moisture? | West Pacific",
+      "beforeDescription": "Learn when high-build elastomeric coating can trap moisture in coastal San Diego stucco, how perm ratings work, and when breathable acrylic fits best.",
+      "canonical": "https://wppaint.com/faq/is-elastomeric-coating-bad-for-coastal-stucco/",
+      "primaryIntent": "elastomeric coating trap moisture stucco",
+      "secondaryIntent": "perm rating and vapor permeability",
+      "beforePhotos": [
+        "cracks",
+        "plaster",
+        "adobe"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-many-coats-of-paint-does-stucco-need/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How many coats of paint does exterior stucco need?",
+      "beforeTitle": "How Many Coats of Paint Stucco Needs | West Pacific",
+      "beforeDescription": "Find out how many coats of paint exterior stucco needs in North County San Diego, when alkali-resistant primer is required, and target mil thickness.",
+      "canonical": "https://wppaint.com/faq/how-many-coats-of-paint-does-stucco-need/",
+      "primaryIntent": "how many coats of paint stucco needs",
+      "secondaryIntent": "primer plus two finish coats coverage",
+      "beforePhotos": [
+        "plaster",
+        "adobe",
+        "sleeve"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-often-do-coastal-san-diego-homes-need-repainting/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How often do coastal San Diego homes need repainting?",
+      "beforeTitle": "How Often Coastal San Diego Homes Repaint | West Pacific",
+      "beforeDescription": "See how often coastal San Diego homes repaint based on salt air exposure, UV fade, stucco vs wood trim wear, and North County microclimate zones.",
+      "canonical": "https://wppaint.com/faq/how-often-do-coastal-san-diego-homes-need-repainting/",
+      "primaryIntent": "how often coastal San Diego homes repaint",
+      "secondaryIntent": "salt air UV wear intervals",
+      "beforePhotos": [
+        "eaves",
+        "palms",
+        "shutter"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/best-time-of-day-to-paint-near-the-ocean/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What is the best time of day to paint near the ocean?",
+      "beforeTitle": "Best Time of Day to Paint Near Ocean | West Pacific",
+      "beforeDescription": "Discover the best time of day to paint near the ocean in coastal San Diego, managing marine layer humidity, dew point spread, and safe dry windows.",
+      "canonical": "https://wppaint.com/faq/best-time-of-day-to-paint-near-the-ocean/",
+      "primaryIntent": "best time of day to paint near ocean",
+      "secondaryIntent": "marine layer dew point and dry window",
+      "beforePhotos": [
+        "veranda",
+        "eaves",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-remove-salt-residue-before-exterior-painting/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do you remove salt residue before exterior painting?",
+      "beforeTitle": "Remove Salt Residue Before Exterior Painting: West Pacific",
+      "beforeDescription": "Learn how to remove salt residue before exterior painting in coastal San Diego using soluble-salt wash, low-PSI rinsing, and moisture checks before priming.",
+      "canonical": "https://wppaint.com/faq/how-to-remove-salt-residue-before-exterior-painting/",
+      "primaryIntent": "remove salt residue before exterior painting",
+      "secondaryIntent": "coastal pre-paint washing method",
+      "beforePhotos": [
+        "eaves",
+        "plaster",
+        "veranda"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-stop-coastal-rust-bleed-on-exterior-trim/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do you stop coastal rust bleed through exterior paint?",
+      "beforeTitle": "Stop Coastal Rust Bleed on Exterior Paint | West Pacific",
+      "beforeDescription": "Stop coastal rust bleed on exterior paint in North County San Diego using 316 stainless fasteners, SSPC-SP3 metal prep, and rust-inhibitive primers.",
+      "canonical": "https://wppaint.com/faq/how-to-stop-coastal-rust-bleed-on-exterior-trim/",
+      "primaryIntent": "stop coastal rust bleed exterior paint",
+      "secondaryIntent": "stainless fasteners and rust-inhibitive primer",
+      "beforePhotos": [
+        "trim",
+        "shutter",
+        "balcony"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-humidity-is-too-high-for-exterior-painting/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What humidity level is too high for exterior painting?",
+      "beforeTitle": "Humidity Too High for Exterior Painting? | West Pacific",
+      "beforeDescription": "Discover when humidity is too high for exterior painting in coastal San Diego, including the 85% RH cap, 5-degree dew point margin, and marine layer timing.",
+      "canonical": "https://wppaint.com/faq/what-humidity-is-too-high-for-exterior-painting/",
+      "primaryIntent": "humidity too high for exterior painting",
+      "secondaryIntent": "dew point margin and surfactant leaching",
+      "beforePhotos": [
+        "veranda",
+        "shade",
+        "eaves"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-is-surfactant-leaching-on-fresh-exterior-paint/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What causes glossy brown surfactant leaching streaks on fresh paint?",
+      "beforeTitle": "Surfactant Leaching Streaks on Fresh Paint | West Pacific",
+      "beforeDescription": "Identify and fix glossy brown surfactant leaching streaks on fresh exterior paint in coastal San Diego, caused by cool damp morning curing and evening dew.",
+      "canonical": "https://wppaint.com/faq/what-is-surfactant-leaching-on-fresh-exterior-paint/",
+      "primaryIntent": "surfactant leaching streaks fresh paint",
+      "secondaryIntent": "cool damp morning curing cure",
+      "beforePhotos": [
+        "brush",
+        "blue",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/can-you-paint-exterior-walls-in-95-degree-inland-heat/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Can you paint exterior walls in 95-degree inland heat?",
+      "beforeTitle": "Paint Exterior Walls in Hot Weather | West Pacific",
+      "beforeDescription": "Can you paint exterior walls in 95-degree inland San Diego heat? Learn substrate limits, flash drying prevention, and shade-tracking schedules.",
+      "canonical": "https://wppaint.com/faq/can-you-paint-exterior-walls-in-95-degree-inland-heat/",
+      "primaryIntent": "paint exterior walls in hot weather",
+      "secondaryIntent": "flash drying and following the shade",
+      "beforePhotos": [
+        "adobe",
+        "eaves",
+        "plaster"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-does-santa-ana-wind-dust-affect-fresh-paint/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do Santa Ana winds and dust affect exterior painting?",
+      "beforeTitle": "Santa Ana Winds, Dust: Exterior Painting | West Pacific",
+      "beforeDescription": "How do Santa Ana winds and dust affect exterior painting in San Diego? See wind thresholds, wet film debris fixes, and low-humidity curing rules.",
+      "canonical": "https://wppaint.com/faq/how-does-santa-ana-wind-dust-affect-fresh-paint/",
+      "primaryIntent": "Santa Ana winds dust exterior painting",
+      "secondaryIntent": "wind thresholds and wet film debris",
+      "beforePhotos": [
+        "palms",
+        "cracks",
+        "veranda"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/best-exterior-paint-sheen-for-coastal-fog-and-salt/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What exterior paint sheen holds up best in coastal salt air?",
+      "beforeTitle": "Best Coastal Salt Air Exterior Paint Sheen | West Pacific",
+      "beforeDescription": "Which exterior paint sheen handles coastal salt air and fog best? Compare flat vs low-sheen stucco washability, MPI G1-G5 gloss levels, and salt prep.",
+      "canonical": "https://wppaint.com/faq/best-exterior-paint-sheen-for-coastal-fog-and-salt/",
+      "primaryIntent": "best exterior paint sheen coastal salt air",
+      "secondaryIntent": "flat vs low-sheen stucco washability",
+      "beforePhotos": [
+        "teal",
+        "balcony",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-prevent-mildew-on-north-facing-coastal-stucco/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do you prevent mildew on shaded north-facing stucco?",
+      "beforeTitle": "Prevent Mildew on Shaded Coastal Stucco | West Pacific",
+      "beforeDescription": "How do you prevent mildew on shaded north-facing coastal stucco? Learn the spot bleach wash test, low-pressure rinsing, and mildewcide coatings.",
+      "canonical": "https://wppaint.com/faq/how-to-prevent-mildew-on-north-facing-coastal-stucco/",
+      "primaryIntent": "prevent mildew shaded coastal stucco",
+      "secondaryIntent": "bleach wash and mildewcide coatings",
+      "beforePhotos": [
+        "garden",
+        "patio",
+        "block"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/why-do-drywall-patches-flash-through-fresh-paint/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Why do drywall patches flash dull through fresh paint?",
+      "beforeTitle": "Why Drywall Patches Flash Through Paint | West Pacific",
+      "beforeDescription": "Learn why drywall patches flash dull through fresh paint and how PVA primer, feather sanding, and uniform topcoats restore an even wall sheen in Vista.",
+      "canonical": "https://wppaint.com/faq/why-do-drywall-patches-flash-through-fresh-paint/",
+      "primaryIntent": "why drywall patches flash through paint",
+      "secondaryIntent": "PVA primer sealing joint compound",
+      "beforePhotos": [
+        "drywall",
+        "plaster",
+        "brush"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-is-level-4-vs-level-5-drywall-finish/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What is the difference between Level 4 and Level 5 drywall finish?",
+      "beforeTitle": "Level 4 vs Level 5 Drywall Finish | West Pacific",
+      "beforeDescription": "Compare Level 4 vs Level 5 drywall finish per GA-214 standards, skim coating for raking light, and choosing the right interior sheen in San Diego.",
+      "canonical": "https://wppaint.com/faq/what-is-level-4-vs-level-5-drywall-finish/",
+      "primaryIntent": "Level 4 vs Level 5 drywall finish",
+      "secondaryIntent": "GA-214 skim coating for raking light",
+      "beforePhotos": [
+        "whitework",
+        "drywall",
+        "corridor"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-match-orange-peel-and-knockdown-drywall-texture/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do painters match orange peel and knockdown texture?",
+      "beforeTitle": "Match Orange Peel Knockdown Drywall Texture | West Pacific",
+      "beforeDescription": "See how pros match orange peel and knockdown drywall texture with hopper pressure control, edge feathering, and PVA priming for seamless interior repairs.",
+      "canonical": "https://wppaint.com/faq/how-to-match-orange-peel-and-knockdown-drywall-texture/",
+      "primaryIntent": "match orange peel knockdown drywall texture",
+      "secondaryIntent": "feathering edges before priming",
+      "beforePhotos": [
+        "plaster",
+        "drywall",
+        "cracks"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-causes-roller-lap-marks-on-sunny-interior-walls/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What causes roller lap marks on sunlit interior walls?",
+      "beforeTitle": "Causes of Roller Lap Marks: Interior Walls | West Pacific",
+      "beforeDescription": "Discover what causes roller lap marks on sunlit interior walls and how maintaining a wet edge, proper nap size, and sheen selection prevent flashing.",
+      "canonical": "https://wppaint.com/faq/what-causes-roller-lap-marks-on-sunny-interior-walls/",
+      "primaryIntent": "causes roller lap marks interior walls",
+      "secondaryIntent": "keeping a wet edge and sheen choice",
+      "beforePhotos": [
+        "corridor",
+        "lounge",
+        "sleeve"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/do-you-need-primer-when-painting-dark-walls-white/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Do you need primer when painting dark interior walls white?",
+      "beforeTitle": "Need Primer Painting Dark Walls White? | West Pacific",
+      "beforeDescription": "Learn when you need primer painting dark walls white, how tinted primer compares to extra topcoats, and how North County painters prevent bleed-through.",
+      "canonical": "https://wppaint.com/faq/do-you-need-primer-when-painting-dark-walls-white/",
+      "primaryIntent": "need primer painting dark walls white",
+      "secondaryIntent": "tinted primer vs extra topcoats",
+      "beforePhotos": [
+        "navy",
+        "whitework",
+        "sleeve"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-cover-water-stains-on-ceilings-permanently/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do you permanently block water stains on ceilings?",
+      "beforeTitle": "Cover Water Stains on Ceilings Permanently | West Pacific",
+      "beforeDescription": "Discover how to cover water stains on ceilings permanently using shellac vs oil stain-blocking primer and moisture checks in San Diego County homes.",
+      "canonical": "https://wppaint.com/faq/how-to-cover-water-stains-on-ceilings-permanently/",
+      "primaryIntent": "cover water stains on ceilings permanently",
+      "secondaryIntent": "shellac vs oil stain-blocking primer",
+      "beforePhotos": [
+        "plaster",
+        "drywall",
+        "brush"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/should-you-paint-ceilings-or-walls-first/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Should professional painters paint ceilings, trim, or walls first?",
+      "beforeTitle": "Paint Ceilings, Walls, or Trim First? | West Pacific",
+      "beforeDescription": "Find out whether pros paint ceilings, walls, or trim first, why top-down interior painting sequence cuts touch-ups, and how spray vs roll order works.",
+      "canonical": "https://wppaint.com/faq/should-you-paint-ceilings-or-walls-first/",
+      "primaryIntent": "paint ceilings walls or trim first",
+      "secondaryIntent": "top-down interior painting sequence",
+      "beforePhotos": [
+        "trim",
+        "corridor",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-long-does-low-voc-interior-paint-take-to-cure/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How long does low-VOC interior paint take to fully cure?",
+      "beforeTitle": "How Long Low-VOC Interior Paint Cures | West Pacific",
+      "beforeDescription": "Learn how long low-VOC interior paint cures under San Diego humidity, the difference between dry to touch and scrubbable cure time, and care tips.",
+      "canonical": "https://wppaint.com/faq/how-long-does-low-voc-interior-paint-take-to-cure/",
+      "primaryIntent": "how long low-VOC interior paint cures",
+      "secondaryIntent": "dry to touch vs scrubbable cure time",
+      "beforePhotos": [
+        "suite",
+        "studio",
+        "bedroom"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-get-razor-sharp-paint-lines-on-textured-walls/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do painters get sharp cut lines on textured walls?",
+      "beforeTitle": "Sharp Paint Lines on Textured Walls | West Pacific",
+      "beforeDescription": "Learn how pros get razor-sharp paint lines on textured walls in North County San Diego using sealed tape edges, caulk locking, and steady brushwork.",
+      "canonical": "https://wppaint.com/faq/how-to-get-razor-sharp-paint-lines-on-textured-walls/",
+      "primaryIntent": "sharp paint lines on textured walls",
+      "secondaryIntent": "sealing tape edges and steady brushwork",
+      "beforePhotos": [
+        "drywall",
+        "brush",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/should-popcorn-ceilings-be-tested-for-asbestos-before-removal/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Should popcorn ceilings be tested for asbestos before scraping?",
+      "beforeTitle": "Test Popcorn Ceiling Asbestos Removal | West Pacific",
+      "beforeDescription": "Learn why pre-1980 California rules require testing popcorn ceilings for asbestos before removal, how NVLAP labs sample, and safe prep steps.",
+      "canonical": "https://wppaint.com/faq/should-popcorn-ceilings-be-tested-for-asbestos-before-removal/",
+      "primaryIntent": "test popcorn ceiling asbestos before removal",
+      "secondaryIntent": "pre-1980 California testing rules",
+      "beforePhotos": [
+        "plaster",
+        "cracks",
+        "drywall"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-long-do-professionally-sprayed-kitchen-cabinets-last/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How long do professionally sprayed kitchen cabinets last?",
+      "beforeTitle": "How Long Sprayed Kitchen Cabinets Last | West Pacific",
+      "beforeDescription": "See how long professionally sprayed kitchen cabinets last in San Diego homes, comparing 1K vs 2K polyurethane wear, grease prep, and bonding primers.",
+      "canonical": "https://wppaint.com/faq/how-long-do-professionally-sprayed-kitchen-cabinets-last/",
+      "primaryIntent": "how long sprayed kitchen cabinets last",
+      "secondaryIntent": "prep bonding primer and 2K topcoat wear",
+      "beforePhotos": [
+        "island",
+        "whitework",
+        "shutter"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/can-you-paint-thermofoil-or-laminate-kitchen-cabinets/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Can you paint thermofoil or laminate kitchen cabinets?",
+      "beforeTitle": "Paint Thermofoil Laminate Kitchen Cabinets | West Pacific",
+      "beforeDescription": "Find out when you can paint thermofoil or laminate kitchen cabinets, how to fix peeling vinyl edges, and which bonding primers hold up long term.",
+      "canonical": "https://wppaint.com/faq/can-you-paint-thermofoil-or-laminate-kitchen-cabinets/",
+      "primaryIntent": "paint thermofoil laminate kitchen cabinets",
+      "secondaryIntent": "peeling vinyl repair and bonding primers",
+      "beforePhotos": [
+        "whitework",
+        "navy",
+        "island"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-hide-oak-wood-grain-when-painting-cabinets/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do painters hide heavy oak wood grain on cabinets?",
+      "beforeTitle": "Hide Oak Wood Grain Painting Cabinets | West Pacific",
+      "beforeDescription": "Learn how pros hide oak wood grain when painting cabinets using pore fillers, high-build primer, and multi-stage sanding in North County San Diego.",
+      "canonical": "https://wppaint.com/faq/how-to-hide-oak-wood-grain-when-painting-cabinets/",
+      "primaryIntent": "hide oak wood grain painting cabinets",
+      "secondaryIntent": "grain filling sanding and high-build primer",
+      "beforePhotos": [
+        "whitework",
+        "island",
+        "brush"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/why-do-painted-kitchen-cabinets-chip-around-handles/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Why do painted kitchen cabinets chip around pulls and sinks?",
+      "beforeTitle": "Why Painted Cabinets Chip Around Handles | West Pacific",
+      "beforeDescription": "Discover why painted kitchen cabinets chip around handles and sinks, from skipped degreasing to soft wall paint, plus how hard-cure enamel prevents it.",
+      "canonical": "https://wppaint.com/faq/why-do-painted-kitchen-cabinets-chip-around-handles/",
+      "primaryIntent": "why painted cabinets chip around handles",
+      "secondaryIntent": "degreasing TSP prep and hard cure enamel",
+      "beforePhotos": [
+        "blue",
+        "navy",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/should-cabinet-doors-be-sprayed-offsite-or-onsite/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Should cabinet doors be sprayed in a shop or on-site?",
+      "beforeTitle": "Cabinet Doors Sprayed Offsite vs Onsite | West Pacific",
+      "beforeDescription": "Compare cabinet doors sprayed offsite vs onsite for dust control, drying-rack curing, kitchen masking, and finish durability in San Diego homes.",
+      "canonical": "https://wppaint.com/faq/should-cabinet-doors-be-sprayed-offsite-or-onsite/",
+      "primaryIntent": "cabinet doors sprayed offsite vs onsite",
+      "secondaryIntent": "dust control rack curing and masking",
+      "beforePhotos": [
+        "blue",
+        "navy",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-primer-stops-wood-tannin-bleed-on-white-cabinets/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What primer stops yellow tannin bleed on white cabinets?",
+      "beforeTitle": "Primer Stops Tannin Bleed: White Cabinets | West Pacific",
+      "beforeDescription": "Learn which primer stops yellow tannin bleed on white cabinets, comparing pigmented shellac, solvent oil, and waterborne stain-blocking primers.",
+      "canonical": "https://wppaint.com/faq/what-primer-stops-wood-tannin-bleed-on-white-cabinets/",
+      "primaryIntent": "primer stops tannin bleed white cabinets",
+      "secondaryIntent": "shellac vs high-hide stain blocking",
+      "beforePhotos": [
+        "stain",
+        "whitework",
+        "green"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/should-you-use-oil-or-waterborne-enamel-on-baseboards/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Should you use oil or waterborne urethane enamel on trim?",
+      "beforeTitle": "Oil vs Waterborne Enamel on Baseboards | West Pacific",
+      "beforeDescription": "Compare oil vs waterborne enamel on baseboards in Vista and San Diego: yellowing resistance, dry time, and SDAPCD Rule 67.0.1 VOC limits explained.",
+      "canonical": "https://wppaint.com/faq/should-you-use-oil-or-waterborne-enamel-on-baseboards/",
+      "primaryIntent": "oil vs waterborne enamel on baseboards",
+      "secondaryIntent": "yellowing dry time and California VOC",
+      "beforePhotos": [
+        "trim",
+        "whitework",
+        "brush"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-paint-over-glossy-oil-based-trim-with-latex/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do you paint over glossy oil-based trim without peeling?",
+      "beforeTitle": "Paint Over Glossy Oil Trim With Latex | West Pacific",
+      "beforeDescription": "Learn how to paint over glossy oil trim with latex without peeling using a solvent wipe, scuff sand, and high-adhesion bonding primer in North County.",
+      "canonical": "https://wppaint.com/faq/how-to-paint-over-glossy-oil-based-trim-with-latex/",
+      "primaryIntent": "paint over glossy oil trim with latex",
+      "secondaryIntent": "solvent wipe scuff sand bonding primer",
+      "beforePhotos": [
+        "whitework",
+        "trim",
+        "brush"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-sheen-is-best-for-interior-doors-and-baseboards/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What paint sheen works best for interior doors and baseboards?",
+      "beforeTitle": "Best Paint Sheen for Doors and Baseboards | West Pacific",
+      "beforeDescription": "Compare satin vs semi-gloss for the best paint sheen on doors and baseboards: MPI G4-G5 ratings, scuff resistance, cleaning durability, and touch-ups.",
+      "canonical": "https://wppaint.com/faq/what-sheen-is-best-for-interior-doors-and-baseboards/",
+      "primaryIntent": "best paint sheen doors and baseboards",
+      "secondaryIntent": "satin vs semi-gloss scuff resistance",
+      "beforePhotos": [
+        "entry",
+        "trim",
+        "corridor"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-prepare-a-kitchen-before-cabinet-refinishing/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do homeowners prepare a kitchen before cabinet refinishing?",
+      "beforeTitle": "Prepare Kitchen Before Cabinet Refinishing | West Pacific",
+      "beforeDescription": "Checklist to prepare a kitchen before cabinet refinishing: emptying counters, clearing appliance access, protecting floors, and staging temporary prep.",
+      "canonical": "https://wppaint.com/faq/how-to-prepare-a-kitchen-before-cabinet-refinishing/",
+      "primaryIntent": "prepare kitchen before cabinet refinishing",
+      "secondaryIntent": "emptying counters and appliance access",
+      "beforePhotos": [
+        "blue",
+        "navy",
+        "whitework"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-dry-must-deck-wood-be-before-staining/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How dry must exterior deck wood be before staining?",
+      "beforeTitle": "How Dry Must Deck Wood Be Before Staining? | West Pacific",
+      "beforeDescription": "Learn how dry exterior deck wood must be before staining in San Diego, why a 15 percent moisture meter check stops peeling, and typical drying windows.",
+      "canonical": "https://wppaint.com/faq/how-dry-must-deck-wood-be-before-staining/",
+      "primaryIntent": "how dry must deck wood be before staining",
+      "secondaryIntent": "15 percent moisture meter check",
+      "beforePhotos": [
+        "stain",
+        "veranda",
+        "balcony"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-is-mill-glaze-on-new-cedar-and-redwood/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What is mill glaze on new redwood or cedar and how is it removed?",
+      "beforeTitle": "What Is Mill Glaze on Redwood and Cedar? | West Pacific",
+      "beforeDescription": "Learn what mill glaze is on new redwood and cedar lumber, why it blocks stain adhesion, and how sanding and brightening for stain absorption solves it.",
+      "canonical": "https://wppaint.com/faq/what-is-mill-glaze-on-new-cedar-and-redwood/",
+      "primaryIntent": "what is mill glaze redwood cedar",
+      "secondaryIntent": "sanding and brightening for stain absorption",
+      "beforePhotos": [
+        "fence",
+        "patio",
+        "stain"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/why-does-solid-deck-stain-peel-in-california-sun/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Why does solid deck stain peel on sun-exposed California decks?",
+      "beforeTitle": "Why Solid Deck Stain Peels in California | West Pacific",
+      "beforeDescription": "Discover why solid deck stain peels on sun-exposed California decks through moisture trapping and surface prep errors, and how pros stop flaking.",
+      "canonical": "https://wppaint.com/faq/why-does-solid-deck-stain-peel-in-california-sun/",
+      "primaryIntent": "why solid deck stain peels California",
+      "secondaryIntent": "moisture trapping and surface prep",
+      "beforePhotos": [
+        "flake",
+        "cracks",
+        "balcony"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/stain-vs-paint-for-exterior-wood-fences-in-san-diego/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Should you stain or paint an exterior wood fence in San Diego?",
+      "beforeTitle": "Stain vs Paint for Exterior Wood Fence | West Pacific",
+      "beforeDescription": "Compare stain vs paint for an exterior wood fence in San Diego, covering maintenance peeling and UV durability, moisture behavior, and HOA standards.",
+      "canonical": "https://wppaint.com/faq/stain-vs-paint-for-exterior-wood-fences-in-san-diego/",
+      "primaryIntent": "stain vs paint exterior wood fence",
+      "secondaryIntent": "maintenance peeling and UV durability",
+      "beforePhotos": [
+        "garden",
+        "fence",
+        "eaves"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-restore-gray-weathered-redwood-deck-boards/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do you restore silver-gray weathered redwood deck boards?",
+      "beforeTitle": "Restore Gray Weathered Redwood Deck | West Pacific",
+      "beforeDescription": "Restore gray weathered redwood deck boards in San Diego using a pH-balanced wood cleaner, oxalic brightener, and penetrating oil. Step-by-step guide.",
+      "canonical": "https://wppaint.com/faq/how-to-restore-gray-weathered-redwood-deck-boards/",
+      "primaryIntent": "restore gray weathered redwood deck",
+      "secondaryIntent": "wood cleaner brightener and penetrating oil",
+      "beforePhotos": [
+        "stain",
+        "patio",
+        "veranda"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/best-low-voc-wood-stain-for-california-decks/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What low-VOC wood stains comply with California air rules?",
+      "beforeTitle": "Low-VOC Wood Stain California Compliance | West Pacific",
+      "beforeDescription": "Compare low-VOC wood stain options for California compliance, including SDAPCD Rule 67.0.1 and 100 g/L exterior stain limits for San Diego decks.",
+      "canonical": "https://wppaint.com/faq/best-low-voc-wood-stain-for-california-decks/",
+      "primaryIntent": "low-VOC wood stain California compliance",
+      "secondaryIntent": "SDAPCD 100 g/L exterior stain limits",
+      "beforePhotos": [
+        "fence",
+        "stain",
+        "balcony"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-prep-and-paint-peeling-wood-fascia-boards/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do you prep and paint peeling wood fascia and eaves?",
+      "beforeTitle": "Prep and Paint Peeling Wood Fascia Eaves | West Pacific",
+      "beforeDescription": "Learn how to prep and paint peeling wood fascia and eaves in North County San Diego using bare wood scraping, oil/acrylic primer, and topcoats.",
+      "canonical": "https://wppaint.com/faq/how-to-prep-and-paint-peeling-wood-fascia-boards/",
+      "primaryIntent": "prep paint peeling wood fascia eaves",
+      "secondaryIntent": "scraping bare wood oil/acrylic primer",
+      "beforePhotos": [
+        "eaves",
+        "trim",
+        "brush"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/can-you-stain-over-previously-painted-deck-boards/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Can you apply wood stain over a previously painted deck?",
+      "beforeTitle": "Stain Over Previously Painted Deck Guide | West Pacific",
+      "beforeDescription": "Can you apply wood stain over a previously painted deck? Compare stripping vs. solid deck coating options, adhesion tests, and North County moisture.",
+      "canonical": "https://wppaint.com/faq/can-you-stain-over-previously-painted-deck-boards/",
+      "primaryIntent": "stain over previously painted deck",
+      "secondaryIntent": "stripping vs solid deck coating options",
+      "beforePhotos": [
+        "patio",
+        "balcony",
+        "brush"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-often-should-redwood-fences-be-restained-in-socal/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How often should redwood fences be re-stained in SoCal?",
+      "beforeTitle": "Restain Redwood Fence SoCal: How Often? | West Pacific",
+      "beforeDescription": "Learn how often to restain a redwood fence in SoCal, why south-facing UV speeds graying, and how coastal vs. inland microclimates set your stain cycle.",
+      "canonical": "https://wppaint.com/faq/how-often-should-redwood-fences-be-restained-in-socal/",
+      "primaryIntent": "how often restain redwood fence SoCal",
+      "secondaryIntent": "south facing UV maintenance cycle",
+      "beforePhotos": [
+        "fence",
+        "stain",
+        "garden"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-wood-filler-holds-up-best-on-exterior-trim/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What exterior wood filler lasts under paint without shrinking?",
+      "beforeTitle": "Best Exterior Wood Filler Under Paint | West Pacific",
+      "beforeDescription": "Compare the best exterior wood filler under paint in SoCal: two-part epoxy vs. vinyl spackle, shrinkage limits, moisture thresholds, and priming steps.",
+      "canonical": "https://wppaint.com/faq/what-wood-filler-holds-up-best-on-exterior-trim/",
+      "primaryIntent": "best exterior wood filler under paint",
+      "secondaryIntent": "two-part epoxy vs vinyl spackle",
+      "beforePhotos": [
+        "trim",
+        "eaves",
+        "shutter"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-long-does-hoa-architectural-paint-approval-take/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How long does HOA architectural paint approval take in California?",
+      "beforeTitle": "California HOA Paint Approval Timeline | West Pacific",
+      "beforeDescription": "California HOA architectural paint approval timelines explained: Davis-Stirling Civil Code 4765 review windows, ARC submittal packets, and LRV rules.",
+      "canonical": "https://wppaint.com/faq/how-long-does-hoa-architectural-paint-approval-take/",
+      "primaryIntent": "HOA architectural paint approval timeline California",
+      "secondaryIntent": "Davis-Stirling review windows and packets",
+      "beforePhotos": [
+        "plans",
+        "teal",
+        "commons"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-belongs-in-an-hoa-painting-rfp-specification/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What belongs in a comparable HOA painting RFP specification?",
+      "beforeTitle": "HOA Painting RFP Specification Checklist | West Pacific",
+      "beforeDescription": "Use this California HOA painting RFP specification checklist for apples-to-apples board bidding: prep standards, SDAPCD VOC rules, SB 326, and COI terms.",
+      "canonical": "https://wppaint.com/faq/what-belongs-in-an-hoa-painting-rfp-specification/",
+      "primaryIntent": "HOA painting RFP specification checklist",
+      "secondaryIntent": "scope apples-to-apples board bidding",
+      "beforePhotos": [
+        "lounge",
+        "plans",
+        "commons"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-much-notice-must-hoas-give-residents-before-painting/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How much advance notice should HOAs give residents before painting?",
+      "beforeTitle": "HOA Resident Notice Before Painting | West Pacific",
+      "beforeDescription": "Learn how much advance HOA resident notice before painting California boards should give, plus parking, patio clearing, and staging calendar timelines.",
+      "canonical": "https://wppaint.com/faq/how-much-notice-must-hoas-give-residents-before-painting/",
+      "primaryIntent": "HOA resident notice before painting",
+      "secondaryIntent": "parking patio clearing and staging calendars",
+      "beforePhotos": [
+        "commons",
+        "patio",
+        "corridor"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-is-a-monotony-rule-in-hoa-color-palettes/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What is a monotony rule in North County HOA color palettes?",
+      "beforeTitle": "HOA Monotony Rule Paint Colors Guide | West Pacific",
+      "beforeDescription": "Understand how an HOA monotony rule governs paint colors, adjacent home separation, LRV limits, and Davis-Stirling ARC approvals in North County SD.",
+      "canonical": "https://wppaint.com/faq/what-is-a-monotony-rule-in-hoa-color-palettes/",
+      "primaryIntent": "HOA monotony rule paint colors",
+      "secondaryIntent": "adjacent home color separation standards",
+      "beforePhotos": [
+        "adobe",
+        "shutter",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-do-hoa-color-mock-up-boards-work/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do exterior HOA color mock-up boards work?",
+      "beforeTitle": "HOA Exterior Color Mock-Up Boards | West Pacific",
+      "beforeDescription": "See how HOA exterior color mock-up boards work using 4x4 sample panels in daylight, stucco drawdowns, sheen checks, and formal ARC board sign-offs.",
+      "canonical": "https://wppaint.com/faq/how-do-hoa-color-mock-up-boards-work/",
+      "primaryIntent": "HOA exterior color mock-up boards",
+      "secondaryIntent": "4x4 sample panels in daylight",
+      "beforePhotos": [
+        "plans",
+        "plaster",
+        "brush"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/who-pays-for-condo-balcony-and-front-door-painting/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Who is responsible for condo exterior door and balcony painting?",
+      "beforeTitle": "Condo Door and Balcony Paint Responsibility | West Pacific",
+      "beforeDescription": "Clarify condo exterior door and balcony painting responsibility under California CCandRs, exclusive-use common area rules, and SB 326 inspection mandates.",
+      "canonical": "https://wppaint.com/faq/who-pays-for-condo-balcony-and-front-door-painting/",
+      "primaryIntent": "condo exterior door balcony painting responsibility",
+      "secondaryIntent": "CC&Rs exclusive-use common area rules",
+      "beforePhotos": [
+        "balcony",
+        "veranda",
+        "entry"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-phase-a-multi-building-hoa-exterior-repaint/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do contractors phase a multi-building HOA repaint?",
+      "beforeTitle": "Phase Multi-Building HOA Exterior Repaint | West Pacific",
+      "beforeDescription": "Learn how contractors phase a multi-building HOA exterior repaint to cut parking conflicts, speed stucco curing, and limit resident disruption in CA.",
+      "canonical": "https://wppaint.com/faq/how-to-phase-a-multi-building-hoa-exterior-repaint/",
+      "primaryIntent": "phase multi-building HOA exterior repaint",
+      "secondaryIntent": "minimizing parking and resident disruption",
+      "beforePhotos": [
+        "commons",
+        "veranda",
+        "corridor"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-insurance-certificates-should-an-hoa-require-from-painters/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What insurance certificates should an HOA require from painters?",
+      "beforeTitle": "HOA Painter Insurance COI Requirements | West Pacific",
+      "beforeDescription": "See HOA painter insurance certificate requirements for California boards: GL limits, CG 20 10 and CG 20 37 additional insured, and workers comp checks.",
+      "canonical": "https://wppaint.com/faq/what-insurance-certificates-should-an-hoa-require-from-painters/",
+      "primaryIntent": "HOA painter insurance certificate requirements",
+      "secondaryIntent": "GL workers comp and additional insured",
+      "beforePhotos": [
+        "teal",
+        "plans",
+        "lounge"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/can-hoa-painting-wait-until-after-sb-326-balcony-repairs/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Why should HOA painting wait until after SB-326 balcony repairs?",
+      "beforeTitle": "HOA Painting After SB-326 Balcony Repairs | West Pacific",
+      "beforeDescription": "Why HOA painting after SB-326 balcony repairs prevents double work on waterproof decks, flashing cuts, and stucco patches across San Diego HOAs.",
+      "canonical": "https://wppaint.com/faq/can-hoa-painting-wait-until-after-sb-326-balcony-repairs/",
+      "primaryIntent": "HOA painting after SB-326 balcony repairs",
+      "secondaryIntent": "preventing double work on waterproof decks",
+      "beforePhotos": [
+        "balcony",
+        "cracks",
+        "plaster"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-do-historic-districts-in-escondido-or-del-mar-review-colors/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do historic or design review boards approve exterior colors?",
+      "beforeTitle": "Historic Design Review Board Exterior Color | West Pacific",
+      "beforeDescription": "How historic design review board exterior colors get approved in North County, covering Old Escondido Article 65, Del Mar DRB, LRV rules, and mockups.",
+      "canonical": "https://wppaint.com/faq/how-do-historic-districts-in-escondido-or-del-mar-review-colors/",
+      "primaryIntent": "historic design review board exterior colors",
+      "secondaryIntent": "Old Escondido Article 65 and Del Mar DRB",
+      "beforePhotos": [
+        "adobe",
+        "shutter",
+        "lime"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-do-commercial-painters-work-in-occupied-offices/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do commercial painters work inside occupied offices safely?",
+      "beforeTitle": "Commercial Painters in Occupied Offices | West Pacific",
+      "beforeDescription": "Learn how commercial painters work in occupied offices using after-hours phasing, zero-VOC paints, HEPA dust control, and strict Cal/OSHA safety protocols.",
+      "canonical": "https://wppaint.com/faq/how-do-commercial-painters-work-in-occupied-offices/",
+      "primaryIntent": "commercial painters occupied offices",
+      "secondaryIntent": "after-hours phasing and zero-VOC paints",
+      "beforePhotos": [
+        "boardroom",
+        "corridor",
+        "suite"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-is-dryfall-paint-for-warehouse-ceilings/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What is dryfall paint and why is it used on warehouse ceilings?",
+      "beforeTitle": "Dryfall Paint for Warehouse Ceilings | West Pacific",
+      "beforeDescription": "Learn how dryfall paint coats warehouse ceilings rapidly while turning overspray into dry sweepable dust before hitting stocked racks and slabs.",
+      "canonical": "https://wppaint.com/faq/what-is-dryfall-paint-for-warehouse-ceilings/",
+      "primaryIntent": "dryfall paint warehouse ceilings",
+      "secondaryIntent": "overspray dust control on open decks",
+      "beforePhotos": [
+        "racks",
+        "rack",
+        "stock"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-voc-rules-apply-to-commercial-painting-in-san-diego/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What VOC rules apply to commercial painting in San Diego County?",
+      "beforeTitle": "Commercial Painting VOC Rules San Diego | West Pacific",
+      "beforeDescription": "Learn commercial painting VOC rules in San Diego under SDAPCD Rule 67.0.1, including 50 g/L wall coats, 250 g/L industrial maintenance, and dry fog.",
+      "canonical": "https://wppaint.com/faq/what-voc-rules-apply-to-commercial-painting-in-san-diego/",
+      "primaryIntent": "commercial painting VOC rules San Diego",
+      "secondaryIntent": "SDAPCD Rule 67.0.1 industrial maintenance",
+      "beforePhotos": [
+        "plans",
+        "sleeve",
+        "plaster"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-paint-retail-storefronts-without-losing-business-hours/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How can retail stores repaint without losing business hours?",
+      "beforeTitle": "Paint Retail Store Without Losing Hours | West Pacific",
+      "beforeDescription": "See how to paint a retail store without losing hours using overnight shift windows, fast-dry zero-VOC coatings, air movers, and clean morning turnovers.",
+      "canonical": "https://wppaint.com/faq/how-to-paint-retail-storefronts-without-losing-business-hours/",
+      "primaryIntent": "paint retail store without losing hours",
+      "secondaryIntent": "night weekend schedules and fast dry",
+      "beforePhotos": [
+        "entry",
+        "lounge",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-safety-markings-and-coatings-do-warehouses-need/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What floor and safety striping coatings do warehouses need?",
+      "beforeTitle": "Warehouse Safety Markings and Coatings | West Pacific",
+      "beforeDescription": "Specify warehouse safety markings and epoxy floor coatings engineered for forklift shear, Cal/OSHA aisle compliance, and SDAPCD Rule 67.0.1 VOC limits.",
+      "canonical": "https://wppaint.com/faq/what-safety-markings-and-coatings-do-warehouses-need/",
+      "primaryIntent": "warehouse safety markings coatings",
+      "secondaryIntent": "OSHA aisle striping and epoxy durability",
+      "beforePhotos": [
+        "racks",
+        "flake",
+        "rack"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-long-must-commercial-tenants-ventilate-after-zero-voc-painting/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How fast can staff return after zero-VOC commercial painting?",
+      "beforeTitle": "Return to Office After Zero-VOC Painting | West Pacific",
+      "beforeDescription": "Plan safe return to office after zero-VOC commercial painting in San Diego with SDAPCD Rule 67.0.1 specs, re-entry timing, and HVAC filtration steps.",
+      "canonical": "https://wppaint.com/faq/how-long-must-commercial-tenants-ventilate-after-zero-voc-painting/",
+      "primaryIntent": "return to office after zero-VOC painting",
+      "secondaryIntent": "re-entry timing and HVAC filtration",
+      "beforePhotos": [
+        "boardroom",
+        "suite",
+        "corridor"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-prep-is-required-for-tilt-up-concrete-warehouse-walls/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What prep is required to paint tilt-up concrete warehouse walls?",
+      "beforeTitle": "Prep Tilt-Up Concrete Warehouse Walls | West Pacific",
+      "beforeDescription": "Learn how to prep tilt-up concrete warehouse walls in North County San Diego: bond breaker removal, pH testing, caulking, and breathable masonry primer.",
+      "canonical": "https://wppaint.com/faq/what-prep-is-required-for-tilt-up-concrete-warehouse-walls/",
+      "primaryIntent": "prep tilt-up concrete warehouse walls",
+      "secondaryIntent": "bond breaker removal and masonry primer",
+      "beforePhotos": [
+        "block",
+        "cracks",
+        "plaster"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-schedule-apartment-turnover-painting-efficiently/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do property managers schedule fast apartment turnover painting?",
+      "beforeTitle": "Schedule Apartment Turnover Painting | West Pacific",
+      "beforeDescription": "Learn how property managers schedule apartment turnover painting fast using standardized color codes, trade sequencing, and make-ready checklists.",
+      "canonical": "https://wppaint.com/faq/how-to-schedule-apartment-turnover-painting-efficiently/",
+      "primaryIntent": "schedule apartment turnover painting",
+      "secondaryIntent": "standardized color codes and checklists",
+      "beforePhotos": [
+        "corridor",
+        "drywall",
+        "trim"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-is-the-difference-between-commercial-and-residential-paint-grades/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How do commercial architectural paints differ from residential lines?",
+      "beforeTitle": "Commercial vs Residential Paint Grades | West Pacific",
+      "beforeDescription": "Compare commercial vs residential paint grades on ASTM D2486 scrub cycles, scuff defense, touch-up uniformity, and SDAPCD Rule 67.0.1 VOC limits.",
+      "canonical": "https://wppaint.com/faq/what-is-the-difference-between-commercial-and-residential-paint-grades/",
+      "primaryIntent": "commercial vs residential paint grades",
+      "secondaryIntent": "scrub cycles touch-up and scuff defense",
+      "beforePhotos": [
+        "corridor",
+        "suite",
+        "boardroom"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-documents-do-commercial-property-managers-need-before-mobilization/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What documents do facility managers need before painting starts?",
+      "beforeTitle": "Commercial Painting Mobilization Documents | West Pacific",
+      "beforeDescription": "Checklist of commercial painting mobilization documents for facility managers: ACORD COI with CG 20 10 and CG 20 37, W-9, CSLB C-33 license, and SDS sheets.",
+      "canonical": "https://wppaint.com/faq/what-documents-do-commercial-property-managers-need-before-mobilization/",
+      "primaryIntent": "commercial painting mobilization documents",
+      "secondaryIntent": "COI W-9 CSLB license and SDS sheets",
+      "beforePhotos": [
+        "plans",
+        "meeting",
+        "racks"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-is-the-california-cslb-deposit-limit-for-painting-contracts/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What is the California legal deposit limit for a painting contract?",
+      "beforeTitle": "California Deposit Limit Painting Contract | West Pacific",
+      "beforeDescription": "Learn the California deposit limit for a painting contract under CSLB Business and Professions Code 7159: the 10 percent or 1,000 dollar rule explained.",
+      "canonical": "https://wppaint.com/faq/what-is-the-california-cslb-deposit-limit-for-painting-contracts/",
+      "primaryIntent": "California deposit limit painting contract",
+      "secondaryIntent": "CSLB 10 percent or 1000 dollar rule",
+      "beforePhotos": [
+        "lounge",
+        "plans",
+        "entry"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/why-should-a-painting-quote-list-exact-paint-product-lines/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Why should every painting quote list exact paint product lines?",
+      "beforeTitle": "Painting Quote: List Exact Paint Products | West Pacific",
+      "beforeDescription": "Why every painting quote must list exact paint products, primer SKUs, and MPI sheens to stop contractor-grade substitutions and protect North County homes.",
+      "canonical": "https://wppaint.com/faq/why-should-a-painting-quote-list-exact-paint-product-lines/",
+      "primaryIntent": "painting quote list exact paint products",
+      "secondaryIntent": "preventing contractor-grade substitutions",
+      "beforePhotos": [
+        "sleeve",
+        "brush",
+        "teal"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-does-a-california-c33-painting-license-cover/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What work does a California CSLB C-33 painting license cover?",
+      "beforeTitle": "California C-33 Painting License Covers | West Pacific",
+      "beforeDescription": "Learn what a California CSLB C-33 painting license covers, from surface prep and architectural coatings to statutory limits in North County San Diego.",
+      "canonical": "https://wppaint.com/faq/what-does-a-california-c33-painting-license-cover/",
+      "primaryIntent": "what California C-33 painting license covers",
+      "secondaryIntent": "prep coatings and statutory scope",
+      "beforePhotos": [
+        "plans",
+        "lounge",
+        "drywall"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-to-prepare-furniture-and-landscaping-before-painters-arrive/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How should homeowners prepare furniture and plants before painting?",
+      "beforeTitle": "Prepare Furniture, Plants: Painters Arrive | West Pacific",
+      "beforeDescription": "Follow this Day 1 checklist to prepare furniture and plants before painters arrive, with room clearances, plant protection, and masking tips for homes.",
+      "canonical": "https://wppaint.com/faq/how-to-prepare-furniture-and-landscaping-before-painters-arrive/",
+      "primaryIntent": "prepare furniture plants before painters arrive",
+      "secondaryIntent": "clearance masking and Day 1 checklist",
+      "beforePhotos": [
+        "lounge",
+        "garden",
+        "patio"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/is-power-washing-always-safe-before-painting-stucco/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Is high-pressure power washing safe for exterior stucco?",
+      "beforeTitle": "Is Power Washing Safe for Stucco? | West Pacific",
+      "beforeDescription": "Is power washing safe for stucco? Learn safe PSI thresholds, nozzle standoff distances, water intrusion risks, and soft-wash prep in San Diego County.",
+      "canonical": "https://wppaint.com/faq/is-power-washing-always-safe-before-painting-stucco/",
+      "primaryIntent": "is power washing safe for stucco",
+      "secondaryIntent": "controlled PSI washing vs water intrusion",
+      "beforePhotos": [
+        "plaster",
+        "cracks",
+        "eaves"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/when-does-a-painting-job-require-two-finish-coats-vs-one/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "When does repainting require two full finish coats instead of one?",
+      "beforeTitle": "One Coat vs Two Coats Painting Guide | West Pacific",
+      "beforeDescription": "Compare one coat vs two coats painting for uniform sheen, color hide, film build, and coating durability on California interiors and stucco exteriors.",
+      "canonical": "https://wppaint.com/faq/when-does-a-painting-job-require-two-finish-coats-vs-one/",
+      "primaryIntent": "one coat vs two coats painting",
+      "secondaryIntent": "uniform sheen hide and warranty durability",
+      "beforePhotos": [
+        "brush",
+        "whitework",
+        "sleeve"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/what-should-you-check-during-a-final-painting-walkthrough/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "What should you inspect during a final painting walkthrough?",
+      "beforeTitle": "Final Painting Walkthrough Checklist | West Pacific",
+      "beforeDescription": "Use our final painting walkthrough inspection checklist for raking light, cut lines, hardware, and cleanup before signing off in North County San Diego.",
+      "canonical": "https://wppaint.com/faq/what-should-you-check-during-a-final-painting-walkthrough/",
+      "primaryIntent": "final painting walkthrough inspection checklist",
+      "secondaryIntent": "raking light cut lines hardware and cleanup",
+      "beforePhotos": [
+        "trim",
+        "whitework",
+        "corridor"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-does-california-sb-216-affect-painting-contractor-workers-comp/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How does California SB 216 and SB 1455 affect painting contractors?",
+      "beforeTitle": "California SB 216 Painting Workers Comp | West Pacific",
+      "beforeDescription": "Learn how California SB 216 and SB 1455 affect C-33 painting contractor workers comp exemptions through 2028 and how to verify CSLB coverage on your job.",
+      "canonical": "https://wppaint.com/faq/how-does-california-sb-216-affect-painting-contractor-workers-comp/",
+      "primaryIntent": "California SB 216 painting workers comp",
+      "secondaryIntent": "C-33 workers compensation deadline 2028",
+      "beforePhotos": [
+        "plans",
+        "lounge",
+        "teal"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/why-do-two-painting-estimates-for-the-same-house-differ-widely/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "Why can two painting estimates for the same house differ by thousands?",
+      "beforeTitle": "Why Two Painting Estimates Differ Widely | West Pacific",
+      "beforeDescription": "Understand why two painting estimates for the same house differ widely by comparing prep hours, primer coats, resin grades, and written scope exclusions.",
+      "canonical": "https://wppaint.com/faq/why-do-two-painting-estimates-for-the-same-house-differ-widely/",
+      "primaryIntent": "why two painting estimates differ widely",
+      "secondaryIntent": "prep hours primer coats and exclusions",
+      "beforePhotos": [
+        "drywall",
+        "plaster",
+        "cracks"
+      ],
+      "representative": false
+    },
+    {
+      "path": "/faq/how-should-homeowners-store-leftover-touch-up-paint-properly/",
+      "group": "faq",
+      "status": "draft",
+      "tier": "organic-search",
+      "indexableWhenPublic": true,
+      "beforeH1": "How should homeowners store leftover touch-up paint in SoCal?",
+      "beforeTitle": "Store Leftover Touch-Up Paint Properly | West Pacific",
+      "beforeDescription": "Learn how to store leftover touch-up paint properly in SoCal garages using airtight cans, climate-controlled storage, and complete color-batch labels.",
+      "canonical": "https://wppaint.com/faq/how-should-homeowners-store-leftover-touch-up-paint-properly/",
+      "primaryIntent": "store leftover touch-up paint properly",
+      "secondaryIntent": "climate controlled storage and labeling",
+      "beforePhotos": [
+        "brush",
+        "sleeve",
+        "teal"
+      ],
+      "representative": true
+    }
+  ],
+  "specialStates": [
+    {
+      "state": "404",
+      "path": "/missing/",
+      "expectedStatus": 404,
+      "robots": "noindex,nofollow"
+    },
+    {
+      "state": "503-api",
+      "path": "/api/estimates",
+      "expectedStatus": 503,
+      "robots": "noindex,nofollow"
+    },
+    {
+      "state": "estimate-planner-prefill",
+      "path": "/free-estimate/?from=planner",
+      "expectedStatus": 200
+    },
+    {
+      "state": "home-budget-anchor",
+      "path": "/#budget",
+      "expectedStatus": 200
+    },
+    {
+      "state": "legacy-redirect-about",
+      "path": "/about-us/",
+      "expectedStatus": 301,
+      "destination": "/about/"
+    },
+    {
+      "state": "legacy-redirect-gallery",
+      "path": "/gallery/",
+      "expectedStatus": 301,
+      "destination": "/projects/"
+    },
+    {
+      "state": "faq-slug-redirect",
+      "path": "/faq/how-to-paint-exterior-walls-in-95-degree-inland-heat/",
+      "expectedStatus": 301,
+      "destination": "/faq/can-you-paint-exterior-walls-in-95-degree-inland-heat/"
+    }
+  ]
+}

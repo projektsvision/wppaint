@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 process.env.WP_DATA = "tmp/check-" + randomUUID();
-process.env.PLAYWRIGHT_BROWSERS_PATH ??= "0";
+if (existsSync("node_modules/playwright-core/.local-browsers"))
+  process.env.PLAYWRIGHT_BROWSERS_PATH ??= "0";
 const { server } = await import("../dist/server.js");
 const { db } = await import("../dist/store.js");
 const { chromium } = await import("playwright");
@@ -38,11 +39,11 @@ try {
     downloadThroughput: -1,
     uploadThroughput: -1,
   });
-  await p.route("**/assets/*.webp", (r) => r.abort());
+  await p.route("**/assets/derived/*.{avif,webp}", (r) => r.abort());
   await p.reload();
-  await p.locator(".missing").first().waitFor();
+  await p.locator(".img-failed").first().waitFor();
   await shot("photo-error");
-  await p.unroute("**/assets/*.webp");
+  await p.unroute("**/assets/derived/*.{avif,webp}");
   assert.equal((await p.goto(base + "/missing/")).status(), 404);
   await shot("404");
   await p.exposeFunction("metric", (event) => events.push(event));
@@ -50,46 +51,18 @@ try {
     window.westPacificMetrics = { consent: false, send: window.metric };
   });
   await p.goto(base + "/free-estimate/?utm_term=test%40example.com");
-  await p.click("#next");
+  await p.click("#submit");
   assert.equal(events.length, 0);
   await p.evaluate(() => (window.westPacificMetrics.consent = true));
-  await p.click("#next");
-  await p.click("[value=home]");
-  await p.click("[value=Exterior]");
-  await p.click("#next");
-  await p.fill("[name=scope]", "Synthetic scope");
-  let release;
-  const hold = new Promise((resolve) => {
-    release = resolve;
-  });
-  await p.route(
-    "**/api/photos",
-    async (route) => {
-      await hold;
-      await route.continue();
-    },
-    { times: 1 },
-  );
-  await p.setInputFiles("#photos", "assets/room.webp");
-  await p.getByText("Cancel", { exact: true }).waitFor();
-  await p.locator("#uploads").scrollIntoViewIfNeeded();
-  await shot("uploading");
-  await p.getByText("Cancel", { exact: true }).click();
-  release();
-  await p.setInputFiles("#photos", "assets/room.webp");
-  await p.getByText(/Attached/).waitFor();
-  await p.getByText("Remove", { exact: true }).click();
-  await p.click("#next");
-  await p.fill("[name=city]", "Vista");
-  await p.fill("[name=zip]", "92083");
-  await p.click("#next");
-  await p.fill("[name=name]", "Fixture");
-  await p.fill("[name=phone]", "7605550111");
-  await p.click("[name=consent]");
-  await p.click("#next");
+  await p.click("#submit");
+  await p.click('[name="work"][value="Exterior"]');
+  await p.fill('[name="name"]', "Fixture");
+  await p.fill('[name="phone"]', "7605550111");
+  await p.fill('[name="location"]', "Vista 92083");
+  await p.click('[name="consent"]');
   db.exec("PRAGMA query_only=ON");
-  await p.click("#next");
-  await p.getByText(/Unable to save/).waitFor();
+  await p.click("#submit");
+  await p.getByText(/couldn't confirm|Unable to save/i).waitFor();
   await shot("storage-error");
   db.exec("PRAGMA query_only=OFF");
   let resume;
@@ -104,18 +77,21 @@ try {
     },
     { times: 1 },
   );
-  await p.click("#next");
-  await p.getByText("Sending…").waitFor();
+  await p.click("#submit");
+  await p.locator("#notice").getByText("Sending…").waitFor();
   await shot("sending");
   resume();
-  await p.getByText("Request saved").waitFor();
+  await p.getByText("Thanks, we received your request.").waitFor();
   assert.equal(db.prepare("SELECT count(*) AS n FROM outbox").get().n, 1);
   assert(events.some((e) => e.event === "estimate_validation_error"));
+  assert(events.some((e) => e.event === "estimate_accepted"));
   assert(
     events.every(
       (e) =>
         e.path === "/free-estimate/" &&
-        Object.keys(e).every((k) => ["path", "event", "step"].includes(k)),
+        Object.keys(e).every((k) =>
+          ["path", "event", "step", "category"].includes(k),
+        ),
     ),
   );
   const backup = process.env.WP_DATA + "/restore.sqlite";

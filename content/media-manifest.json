@@ -1,0 +1,2416 @@
+{
+  "generatedAt": "2027-01-01T20:27:29.097Z",
+  "budgets": {
+    "mobileHeroBytes": 184320,
+    "desktopHeroBytes": 327680,
+    "cardBytes": 81920
+  },
+  "assets": {
+    "home": {
+      "width": 1632,
+      "height": 1088,
+      "alt": "Sunlit white Spanish-style stucco home with terracotta clay tile roof, turquoise window trim, and arched doorway",
+      "focalDesktop": "62% 52%",
+      "focalMobile": "58% 54%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 320,
+          "avif": "/assets/derived/home-480.avif",
+          "webp": "/assets/derived/home-480.webp",
+          "avifBytes": 19175,
+          "webpBytes": 31162
+        },
+        {
+          "w": 768,
+          "h": 512,
+          "avif": "/assets/derived/home-768.avif",
+          "webp": "/assets/derived/home-768.webp",
+          "avifBytes": 39330,
+          "webpBytes": 64612
+        },
+        {
+          "w": 1024,
+          "h": 683,
+          "avif": "/assets/derived/home-1024.avif",
+          "webp": "/assets/derived/home-1024.webp",
+          "avifBytes": 59637,
+          "webpBytes": 97050
+        },
+        {
+          "w": 1440,
+          "h": 960,
+          "avif": "/assets/derived/home-1440.avif",
+          "webp": "/assets/derived/home-1440.webp",
+          "avifBytes": 88408,
+          "webpBytes": 145340
+        },
+        {
+          "w": 1632,
+          "h": 1088,
+          "avif": "/assets/derived/home-1632.avif",
+          "webp": "/assets/derived/home-1632.webp",
+          "avifBytes": 122585,
+          "webpBytes": 163586
+        }
+      ]
+    },
+    "office": {
+      "width": 1920,
+      "height": 1281,
+      "alt": "Commercial office reception with matte teal accent wall, glass conference partitions, and warm wood flooring",
+      "focalDesktop": "54% 48%",
+      "focalMobile": "52% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 320,
+          "avif": "/assets/derived/office-480.avif",
+          "webp": "/assets/derived/office-480.webp",
+          "avifBytes": 9047,
+          "webpBytes": 12078
+        },
+        {
+          "w": 768,
+          "h": 512,
+          "avif": "/assets/derived/office-768.avif",
+          "webp": "/assets/derived/office-768.webp",
+          "avifBytes": 16991,
+          "webpBytes": 22318
+        },
+        {
+          "w": 1024,
+          "h": 683,
+          "avif": "/assets/derived/office-1024.avif",
+          "webp": "/assets/derived/office-1024.webp",
+          "avifBytes": 25109,
+          "webpBytes": 32560
+        },
+        {
+          "w": 1440,
+          "h": 961,
+          "avif": "/assets/derived/office-1440.avif",
+          "webp": "/assets/derived/office-1440.webp",
+          "avifBytes": 38340,
+          "webpBytes": 48964
+        },
+        {
+          "w": 1920,
+          "h": 1281,
+          "avif": "/assets/derived/office-1920.avif",
+          "webp": "/assets/derived/office-1920.webp",
+          "avifBytes": 59624,
+          "webpBytes": 78590
+        }
+      ]
+    },
+    "community": {
+      "width": 1632,
+      "height": 1088,
+      "alt": "White stepped multi-unit building balconies framed by palm trees in bright coastal daylight",
+      "focalDesktop": "44% 42%",
+      "focalMobile": "44% 44%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 320,
+          "avif": "/assets/derived/community-480.avif",
+          "webp": "/assets/derived/community-480.webp",
+          "avifBytes": 15061,
+          "webpBytes": 23836
+        },
+        {
+          "w": 768,
+          "h": 512,
+          "avif": "/assets/derived/community-768.avif",
+          "webp": "/assets/derived/community-768.webp",
+          "avifBytes": 30480,
+          "webpBytes": 49052
+        },
+        {
+          "w": 1024,
+          "h": 683,
+          "avif": "/assets/derived/community-1024.avif",
+          "webp": "/assets/derived/community-1024.webp",
+          "avifBytes": 47773,
+          "webpBytes": 75118
+        },
+        {
+          "w": 1440,
+          "h": 960,
+          "avif": "/assets/derived/community-1440.avif",
+          "webp": "/assets/derived/community-1440.webp",
+          "avifBytes": 73018,
+          "webpBytes": 112710
+        },
+        {
+          "w": 1632,
+          "h": 1088,
+          "avif": "/assets/derived/community-1632.avif",
+          "webp": "/assets/derived/community-1632.webp",
+          "avifBytes": 99158,
+          "webpBytes": 129906
+        }
+      ]
+    },
+    "coast": {
+      "width": 1920,
+      "height": 2880,
+      "alt": "Modern light stucco coastal residence with glass railings and tall palm tree against a clear blue sky",
+      "focalDesktop": "48% 56%",
+      "focalMobile": "48% 58%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 720,
+          "avif": "/assets/derived/coast-480.avif",
+          "webp": "/assets/derived/coast-480.webp",
+          "avifBytes": 27813,
+          "webpBytes": 41640
+        },
+        {
+          "w": 768,
+          "h": 1152,
+          "avif": "/assets/derived/coast-768.avif",
+          "webp": "/assets/derived/coast-768.webp",
+          "avifBytes": 64200,
+          "webpBytes": 81280
+        },
+        {
+          "w": 1024,
+          "h": 1536,
+          "avif": "/assets/derived/coast-1024.avif",
+          "webp": "/assets/derived/coast-1024.webp",
+          "avifBytes": 106361,
+          "webpBytes": 167100
+        },
+        {
+          "w": 1440,
+          "h": 2160,
+          "avif": "/assets/derived/coast-1440.avif",
+          "webp": "/assets/derived/coast-1440.webp",
+          "avifBytes": 179722,
+          "webpBytes": 291350
+        },
+        {
+          "w": 1920,
+          "h": 2880,
+          "avif": "/assets/derived/coast-1920.avif",
+          "webp": "/assets/derived/coast-1920.webp",
+          "avifBytes": 323290,
+          "webpBytes": 327078
+        }
+      ]
+    },
+    "kitchen": {
+      "width": 1200,
+      "height": 900,
+      "alt": "Bright kitchen with smooth white painted cabinets, dark butcher-block countertops, and exposed ceiling beams",
+      "focalDesktop": "50% 52%",
+      "focalMobile": "50% 52%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/kitchen-480.avif",
+          "webp": "/assets/derived/kitchen-480.webp",
+          "avifBytes": 9349,
+          "webpBytes": 13090
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/kitchen-768.avif",
+          "webp": "/assets/derived/kitchen-768.webp",
+          "avifBytes": 17919,
+          "webpBytes": 24944
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/kitchen-1024.avif",
+          "webp": "/assets/derived/kitchen-1024.webp",
+          "avifBytes": 25509,
+          "webpBytes": 35618
+        },
+        {
+          "w": 1200,
+          "h": 900,
+          "avif": "/assets/derived/kitchen-1200.avif",
+          "webp": "/assets/derived/kitchen-1200.webp",
+          "avifBytes": 36860,
+          "webpBytes": 54006
+        }
+      ]
+    },
+    "room": {
+      "width": 600,
+      "height": 900,
+      "alt": "Sunlit living room with smooth warm white plaster wall, framed artwork, slim console table, and potted plant",
+      "focalDesktop": "48% 44%",
+      "focalMobile": "48% 44%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 720,
+          "avif": "/assets/derived/room-480.avif",
+          "webp": "/assets/derived/room-480.webp",
+          "avifBytes": 15057,
+          "webpBytes": 23656
+        },
+        {
+          "w": 600,
+          "h": 900,
+          "avif": "/assets/derived/room-600.avif",
+          "webp": "/assets/derived/room-600.webp",
+          "avifBytes": 23971,
+          "webpBytes": 40058
+        }
+      ]
+    },
+    "wood": {
+      "width": 1200,
+      "height": 798,
+      "alt": "Warm stained cedar exterior siding and matching timber deck boards beneath a shaded patio sail",
+      "focalDesktop": "42% 56%",
+      "focalMobile": "40% 56%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 319,
+          "avif": "/assets/derived/wood-480.avif",
+          "webp": "/assets/derived/wood-480.webp",
+          "avifBytes": 14780,
+          "webpBytes": 24138
+        },
+        {
+          "w": 768,
+          "h": 511,
+          "avif": "/assets/derived/wood-768.avif",
+          "webp": "/assets/derived/wood-768.webp",
+          "avifBytes": 32059,
+          "webpBytes": 52718
+        },
+        {
+          "w": 1024,
+          "h": 681,
+          "avif": "/assets/derived/wood-1024.avif",
+          "webp": "/assets/derived/wood-1024.webp",
+          "avifBytes": 49861,
+          "webpBytes": 82928
+        },
+        {
+          "w": 1200,
+          "h": 798,
+          "avif": "/assets/derived/wood-1200.avif",
+          "webp": "/assets/derived/wood-1200.webp",
+          "avifBytes": 74359,
+          "webpBytes": 131474
+        }
+      ]
+    },
+    "warehouse": {
+      "width": 665,
+      "height": 900,
+      "alt": "High-bay industrial warehouse interior showing exposed steel beams, corrugated wall panels, and clerestory windows",
+      "focalDesktop": "50% 48%",
+      "focalMobile": "50% 48%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 650,
+          "avif": "/assets/derived/warehouse-480.avif",
+          "webp": "/assets/derived/warehouse-480.webp",
+          "avifBytes": 24109,
+          "webpBytes": 38178
+        },
+        {
+          "w": 665,
+          "h": 900,
+          "avif": "/assets/derived/warehouse-665.avif",
+          "webp": "/assets/derived/warehouse-665.webp",
+          "avifBytes": 45369,
+          "webpBytes": 74394
+        }
+      ]
+    },
+    "roller": {
+      "width": 1200,
+      "height": 800,
+      "alt": "Paint roller resting inside a tray of white architectural paint on a protected drop table",
+      "focalDesktop": "48% 52%",
+      "focalMobile": "48% 52%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 320,
+          "avif": "/assets/derived/roller-480.avif",
+          "webp": "/assets/derived/roller-480.webp",
+          "avifBytes": 6681,
+          "webpBytes": 9942
+        },
+        {
+          "w": 768,
+          "h": 512,
+          "avif": "/assets/derived/roller-768.avif",
+          "webp": "/assets/derived/roller-768.webp",
+          "avifBytes": 12199,
+          "webpBytes": 17406
+        },
+        {
+          "w": 1024,
+          "h": 683,
+          "avif": "/assets/derived/roller-1024.avif",
+          "webp": "/assets/derived/roller-1024.webp",
+          "avifBytes": 17051,
+          "webpBytes": 23514
+        },
+        {
+          "w": 1200,
+          "h": 800,
+          "avif": "/assets/derived/roller-1200.avif",
+          "webp": "/assets/derived/roller-1200.webp",
+          "avifBytes": 22166,
+          "webpBytes": 31422
+        }
+      ]
+    },
+    "door": {
+      "width": 1200,
+      "height": 800,
+      "alt": "Tall ribbed white interior architectural wall framing a recessed doorway opening",
+      "focalDesktop": "42% 84%",
+      "focalMobile": "42% 84%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 320,
+          "avif": "/assets/derived/door-480.avif",
+          "webp": "/assets/derived/door-480.webp",
+          "avifBytes": 2076,
+          "webpBytes": 3034
+        },
+        {
+          "w": 768,
+          "h": 512,
+          "avif": "/assets/derived/door-768.avif",
+          "webp": "/assets/derived/door-768.webp",
+          "avifBytes": 3969,
+          "webpBytes": 6752
+        },
+        {
+          "w": 1024,
+          "h": 683,
+          "avif": "/assets/derived/door-1024.avif",
+          "webp": "/assets/derived/door-1024.webp",
+          "avifBytes": 6568,
+          "webpBytes": 10368
+        },
+        {
+          "w": 1200,
+          "h": 800,
+          "avif": "/assets/derived/door-1200.avif",
+          "webp": "/assets/derived/door-1200.webp",
+          "avifBytes": 8935,
+          "webpBytes": 15020
+        }
+      ]
+    },
+    "adobe": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Sunlit white stucco exterior staircase, tiled roofline, and terracotta-framed multi-pane windows",
+      "focalDesktop": "54% 48%",
+      "focalMobile": "52% 45%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/adobe-480.avif",
+          "webp": "/assets/derived/adobe-480.webp",
+          "avifBytes": 12124,
+          "webpBytes": 17976
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/adobe-768.avif",
+          "webp": "/assets/derived/adobe-768.webp",
+          "avifBytes": 26828,
+          "webpBytes": 38000
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/adobe-1024.avif",
+          "webp": "/assets/derived/adobe-1024.webp",
+          "avifBytes": 40864,
+          "webpBytes": 56852
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/adobe-1280.avif",
+          "webp": "/assets/derived/adobe-1280.webp",
+          "avifBytes": 68546,
+          "webpBytes": 109200
+        }
+      ]
+    },
+    "eaves": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Painted porch columns and shaded timber eaves rising above a white stucco courtyard wall",
+      "focalDesktop": "48% 36%",
+      "focalMobile": "48% 38%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/eaves-480.avif",
+          "webp": "/assets/derived/eaves-480.webp",
+          "avifBytes": 20580,
+          "webpBytes": 32578
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/eaves-768.avif",
+          "webp": "/assets/derived/eaves-768.webp",
+          "avifBytes": 46821,
+          "webpBytes": 73838
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/eaves-1024.avif",
+          "webp": "/assets/derived/eaves-1024.webp",
+          "avifBytes": 71967,
+          "webpBytes": 114772
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/eaves-1280.avif",
+          "webp": "/assets/derived/eaves-1280.webp",
+          "avifBytes": 124775,
+          "webpBytes": 166556
+        }
+      ]
+    },
+    "plans": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Tape measure and carpenter pencil laid across architectural floor plans for scope measurement",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/plans-480.avif",
+          "webp": "/assets/derived/plans-480.webp",
+          "avifBytes": 7465,
+          "webpBytes": 10548
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/plans-768.avif",
+          "webp": "/assets/derived/plans-768.webp",
+          "avifBytes": 13430,
+          "webpBytes": 18866
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/plans-1024.avif",
+          "webp": "/assets/derived/plans-1024.webp",
+          "avifBytes": 18492,
+          "webpBytes": 26458
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/plans-1280.avif",
+          "webp": "/assets/derived/plans-1280.webp",
+          "avifBytes": 25668,
+          "webpBytes": 38940
+        }
+      ]
+    },
+    "brush": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Painter climbing a stepladder with an angled brush beside masked interior trim",
+      "focalDesktop": "50% 48%",
+      "focalMobile": "50% 48%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/brush-480.avif",
+          "webp": "/assets/derived/brush-480.webp",
+          "avifBytes": 7860,
+          "webpBytes": 11030
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/brush-768.avif",
+          "webp": "/assets/derived/brush-768.webp",
+          "avifBytes": 14717,
+          "webpBytes": 19784
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/brush-1024.avif",
+          "webp": "/assets/derived/brush-1024.webp",
+          "avifBytes": 20344,
+          "webpBytes": 26632
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/brush-1280.avif",
+          "webp": "/assets/derived/brush-1280.webp",
+          "avifBytes": 29040,
+          "webpBytes": 41776
+        }
+      ]
+    },
+    "bench": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Wide bristle stain brush resting across weathered timber boards before refinishing",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/bench-480.avif",
+          "webp": "/assets/derived/bench-480.webp",
+          "avifBytes": 14169,
+          "webpBytes": 23674
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/bench-768.avif",
+          "webp": "/assets/derived/bench-768.webp",
+          "avifBytes": 30511,
+          "webpBytes": 47722
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/bench-1024.avif",
+          "webp": "/assets/derived/bench-1024.webp",
+          "avifBytes": 46579,
+          "webpBytes": 67316
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/bench-1280.avif",
+          "webp": "/assets/derived/bench-1280.webp",
+          "avifBytes": 75127,
+          "webpBytes": 101486
+        }
+      ]
+    },
+    "meeting": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Glass-walled commercial meeting room with painted neutral partitions and accent seating",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/meeting-480.avif",
+          "webp": "/assets/derived/meeting-480.webp",
+          "avifBytes": 14280,
+          "webpBytes": 25734
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/meeting-768.avif",
+          "webp": "/assets/derived/meeting-768.webp",
+          "avifBytes": 35504,
+          "webpBytes": 59968
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/meeting-1024.avif",
+          "webp": "/assets/derived/meeting-1024.webp",
+          "avifBytes": 58362,
+          "webpBytes": 94852
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/meeting-1280.avif",
+          "webp": "/assets/derived/meeting-1280.webp",
+          "avifBytes": 111201,
+          "webpBytes": 147672
+        }
+      ]
+    },
+    "sleeve": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Fine-nap paint roller laying an even warm cream finish coat over a primed white wall",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/sleeve-480.avif",
+          "webp": "/assets/derived/sleeve-480.webp",
+          "avifBytes": 4259,
+          "webpBytes": 5410
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/sleeve-768.avif",
+          "webp": "/assets/derived/sleeve-768.webp",
+          "avifBytes": 8364,
+          "webpBytes": 11552
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/sleeve-1024.avif",
+          "webp": "/assets/derived/sleeve-1024.webp",
+          "avifBytes": 12216,
+          "webpBytes": 16952
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/sleeve-1280.avif",
+          "webp": "/assets/derived/sleeve-1280.webp",
+          "avifBytes": 19346,
+          "webpBytes": 30078
+        }
+      ]
+    },
+    "plaster": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Gloved hand feathering joint compound across a wall repair with a wide steel finishing trowel",
+      "focalDesktop": "56% 52%",
+      "focalMobile": "55% 52%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/plaster-480.avif",
+          "webp": "/assets/derived/plaster-480.webp",
+          "avifBytes": 5006,
+          "webpBytes": 7516
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/plaster-768.avif",
+          "webp": "/assets/derived/plaster-768.webp",
+          "avifBytes": 11137,
+          "webpBytes": 16672
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/plaster-1024.avif",
+          "webp": "/assets/derived/plaster-1024.webp",
+          "avifBytes": 17041,
+          "webpBytes": 25898
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/plaster-1280.avif",
+          "webp": "/assets/derived/plaster-1280.webp",
+          "avifBytes": 28222,
+          "webpBytes": 47576
+        }
+      ]
+    },
+    "hall": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Sunlit residential corridor with smooth white painted walls and parquet flooring",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/hall-480.avif",
+          "webp": "/assets/derived/hall-480.webp",
+          "avifBytes": 5081,
+          "webpBytes": 6476
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/hall-768.avif",
+          "webp": "/assets/derived/hall-768.webp",
+          "avifBytes": 10407,
+          "webpBytes": 12050
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/hall-1024.avif",
+          "webp": "/assets/derived/hall-1024.webp",
+          "avifBytes": 15082,
+          "webpBytes": 17110
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/hall-1280.avif",
+          "webp": "/assets/derived/hall-1280.webp",
+          "avifBytes": 22289,
+          "webpBytes": 28478
+        }
+      ]
+    },
+    "corridor": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Multi-unit building hallway with crisp white painted walls and contrasting dark unit entry doors",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/corridor-480.avif",
+          "webp": "/assets/derived/corridor-480.webp",
+          "avifBytes": 5956,
+          "webpBytes": 8582
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/corridor-768.avif",
+          "webp": "/assets/derived/corridor-768.webp",
+          "avifBytes": 12400,
+          "webpBytes": 17206
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/corridor-1024.avif",
+          "webp": "/assets/derived/corridor-1024.webp",
+          "avifBytes": 18541,
+          "webpBytes": 23832
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/corridor-1280.avif",
+          "webp": "/assets/derived/corridor-1280.webp",
+          "avifBytes": 29483,
+          "webpBytes": 41092
+        }
+      ]
+    },
+    "drywall": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Taping compound smoothed cleanly along interior drywall seams before sanding and priming",
+      "focalDesktop": "50% 48%",
+      "focalMobile": "50% 48%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/drywall-480.avif",
+          "webp": "/assets/derived/drywall-480.webp",
+          "avifBytes": 4005,
+          "webpBytes": 4240
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/drywall-768.avif",
+          "webp": "/assets/derived/drywall-768.webp",
+          "avifBytes": 7469,
+          "webpBytes": 7748
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/drywall-1024.avif",
+          "webp": "/assets/derived/drywall-1024.webp",
+          "avifBytes": 10093,
+          "webpBytes": 11004
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/drywall-1280.avif",
+          "webp": "/assets/derived/drywall-1280.webp",
+          "avifBytes": 15052,
+          "webpBytes": 17928
+        }
+      ]
+    },
+    "garage": {
+      "width": 1088,
+      "height": 816,
+      "alt": "Painted garage doors and exterior gable trim facing a residential driveway",
+      "focalDesktop": "50% 46%",
+      "focalMobile": "50% 46%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/garage-480.avif",
+          "webp": "/assets/derived/garage-480.webp",
+          "avifBytes": 19597,
+          "webpBytes": 32248
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/garage-768.avif",
+          "webp": "/assets/derived/garage-768.webp",
+          "avifBytes": 44788,
+          "webpBytes": 73418
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/garage-1024.avif",
+          "webp": "/assets/derived/garage-1024.webp",
+          "avifBytes": 67523,
+          "webpBytes": 115708
+        }
+      ]
+    },
+    "suite": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Commercial office corridor lined with glazed office fronts, dark trim frames, and smooth painted drywall",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/suite-480.avif",
+          "webp": "/assets/derived/suite-480.webp",
+          "avifBytes": 11359,
+          "webpBytes": 15740
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/suite-768.avif",
+          "webp": "/assets/derived/suite-768.webp",
+          "avifBytes": 23353,
+          "webpBytes": 31938
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/suite-1024.avif",
+          "webp": "/assets/derived/suite-1024.webp",
+          "avifBytes": 34548,
+          "webpBytes": 44760
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/suite-1280.avif",
+          "webp": "/assets/derived/suite-1280.webp",
+          "avifBytes": 52049,
+          "webpBytes": 76302
+        }
+      ]
+    },
+    "shop": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Corner retail storefront exterior with awning and painted wood entry doors",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/shop-480.avif",
+          "webp": "/assets/derived/shop-480.webp",
+          "avifBytes": 16215,
+          "webpBytes": 27442
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/shop-768.avif",
+          "webp": "/assets/derived/shop-768.webp",
+          "avifBytes": 33864,
+          "webpBytes": 58730
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/shop-1024.avif",
+          "webp": "/assets/derived/shop-1024.webp",
+          "avifBytes": 55591,
+          "webpBytes": 83712
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/shop-1280.avif",
+          "webp": "/assets/derived/shop-1280.webp",
+          "avifBytes": 97844,
+          "webpBytes": 128546
+        }
+      ]
+    },
+    "shutter": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Weathered wood shutter set against a textured beige exterior stucco wall and crisp white window reveal",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/shutter-480.avif",
+          "webp": "/assets/derived/shutter-480.webp",
+          "avifBytes": 8581,
+          "webpBytes": 12670
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/shutter-768.avif",
+          "webp": "/assets/derived/shutter-768.webp",
+          "avifBytes": 24053,
+          "webpBytes": 33004
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/shutter-1024.avif",
+          "webp": "/assets/derived/shutter-1024.webp",
+          "avifBytes": 40610,
+          "webpBytes": 50274
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/shutter-1280.avif",
+          "webp": "/assets/derived/shutter-1280.webp",
+          "avifBytes": 70717,
+          "webpBytes": 103270
+        }
+      ]
+    },
+    "whitework": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Bright kitchen featuring satin white painted cabinet doors, matching island paneling, and warm wood floors",
+      "focalDesktop": "50% 52%",
+      "focalMobile": "50% 52%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/whitework-480.avif",
+          "webp": "/assets/derived/whitework-480.webp",
+          "avifBytes": 8244,
+          "webpBytes": 10960
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/whitework-768.avif",
+          "webp": "/assets/derived/whitework-768.webp",
+          "avifBytes": 16225,
+          "webpBytes": 21658
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/whitework-1024.avif",
+          "webp": "/assets/derived/whitework-1024.webp",
+          "avifBytes": 23064,
+          "webpBytes": 28648
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/whitework-1280.avif",
+          "webp": "/assets/derived/whitework-1280.webp",
+          "avifBytes": 35417,
+          "webpBytes": 49146
+        }
+      ]
+    },
+    "cracks": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Close-up of hairline cracking and weathered texture across an exterior plaster wall needing prep",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/cracks-480.avif",
+          "webp": "/assets/derived/cracks-480.webp",
+          "avifBytes": 17804,
+          "webpBytes": 23580
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/cracks-768.avif",
+          "webp": "/assets/derived/cracks-768.webp",
+          "avifBytes": 44606,
+          "webpBytes": 59776
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/cracks-1024.avif",
+          "webp": "/assets/derived/cracks-1024.webp",
+          "avifBytes": 73682,
+          "webpBytes": 94728
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/cracks-1280.avif",
+          "webp": "/assets/derived/cracks-1280.webp",
+          "avifBytes": 137198,
+          "webpBytes": 144248
+        }
+      ]
+    },
+    "racks": {
+      "width": 1088,
+      "height": 816,
+      "alt": "Commercial warehouse storage racks lining a bright concrete aisle under painted open-deck ceilings",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/racks-480.avif",
+          "webp": "/assets/derived/racks-480.webp",
+          "avifBytes": 26644,
+          "webpBytes": 47266
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/racks-768.avif",
+          "webp": "/assets/derived/racks-768.webp",
+          "avifBytes": 50349,
+          "webpBytes": 80486
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/racks-1024.avif",
+          "webp": "/assets/derived/racks-1024.webp",
+          "avifBytes": 70811,
+          "webpBytes": 127424
+        }
+      ]
+    },
+    "rack": {
+      "width": 1088,
+      "height": 816,
+      "alt": "Modern retail boutique interior with even matte painted display walls and overhead track lighting",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/rack-480.avif",
+          "webp": "/assets/derived/rack-480.webp",
+          "avifBytes": 19724,
+          "webpBytes": 37744
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/rack-768.avif",
+          "webp": "/assets/derived/rack-768.webp",
+          "avifBytes": 45553,
+          "webpBytes": 80362
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/rack-1024.avif",
+          "webp": "/assets/derived/rack-1024.webp",
+          "avifBytes": 74007,
+          "webpBytes": 125342
+        }
+      ]
+    },
+    "studio": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Daylit commercial office studio with smooth white painted walls and tall window bays",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/studio-480.avif",
+          "webp": "/assets/derived/studio-480.webp",
+          "avifBytes": 10420,
+          "webpBytes": 17146
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/studio-768.avif",
+          "webp": "/assets/derived/studio-768.webp",
+          "avifBytes": 20064,
+          "webpBytes": 32378
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/studio-1024.avif",
+          "webp": "/assets/derived/studio-1024.webp",
+          "avifBytes": 29044,
+          "webpBytes": 44134
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/studio-1280.avif",
+          "webp": "/assets/derived/studio-1280.webp",
+          "avifBytes": 44159,
+          "webpBytes": 71130
+        }
+      ]
+    },
+    "flake": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Close-up of flaking exterior coating exposing raw masonry underneath before scraping and priming",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/flake-480.avif",
+          "webp": "/assets/derived/flake-480.webp",
+          "avifBytes": 17289,
+          "webpBytes": 25410
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/flake-768.avif",
+          "webp": "/assets/derived/flake-768.webp",
+          "avifBytes": 42599,
+          "webpBytes": 63012
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/flake-1024.avif",
+          "webp": "/assets/derived/flake-1024.webp",
+          "avifBytes": 70555,
+          "webpBytes": 96828
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/flake-1280.avif",
+          "webp": "/assets/derived/flake-1280.webp",
+          "avifBytes": 127252,
+          "webpBytes": 147768
+        }
+      ]
+    },
+    "island": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Contemporary kitchen pairing a dark painted island base with crisp light perimeter walls",
+      "focalDesktop": "50% 52%",
+      "focalMobile": "50% 52%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/island-480.avif",
+          "webp": "/assets/derived/island-480.webp",
+          "avifBytes": 8468,
+          "webpBytes": 12862
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/island-768.avif",
+          "webp": "/assets/derived/island-768.webp",
+          "avifBytes": 16899,
+          "webpBytes": 24864
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/island-1024.avif",
+          "webp": "/assets/derived/island-1024.webp",
+          "avifBytes": 24829,
+          "webpBytes": 35444
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/island-1280.avif",
+          "webp": "/assets/derived/island-1280.webp",
+          "avifBytes": 37568,
+          "webpBytes": 58676
+        }
+      ]
+    },
+    "navy": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Two-tone kitchen with satin navy lower cabinets beneath bright white upper cabinet doors",
+      "focalDesktop": "50% 52%",
+      "focalMobile": "50% 52%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/navy-480.avif",
+          "webp": "/assets/derived/navy-480.webp",
+          "avifBytes": 7703,
+          "webpBytes": 11096
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/navy-768.avif",
+          "webp": "/assets/derived/navy-768.webp",
+          "avifBytes": 13758,
+          "webpBytes": 19882
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/navy-1024.avif",
+          "webp": "/assets/derived/navy-1024.webp",
+          "avifBytes": 19152,
+          "webpBytes": 26020
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/navy-1280.avif",
+          "webp": "/assets/derived/navy-1280.webp",
+          "avifBytes": 27459,
+          "webpBytes": 39806
+        }
+      ]
+    },
+    "lime": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Bold painted interior entry door framed by crisp white casing and staircase trim",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/lime-480.avif",
+          "webp": "/assets/derived/lime-480.webp",
+          "avifBytes": 9094,
+          "webpBytes": 12986
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/lime-768.avif",
+          "webp": "/assets/derived/lime-768.webp",
+          "avifBytes": 16679,
+          "webpBytes": 24620
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/lime-1024.avif",
+          "webp": "/assets/derived/lime-1024.webp",
+          "avifBytes": 24365,
+          "webpBytes": 35044
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/lime-1280.avif",
+          "webp": "/assets/derived/lime-1280.webp",
+          "avifBytes": 37738,
+          "webpBytes": 57998
+        }
+      ]
+    },
+    "teal": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Close-up of a mini roller applying a smooth coastal teal test stripe over a white wall",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/teal-480.avif",
+          "webp": "/assets/derived/teal-480.webp",
+          "avifBytes": 10965,
+          "webpBytes": 16436
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/teal-768.avif",
+          "webp": "/assets/derived/teal-768.webp",
+          "avifBytes": 31127,
+          "webpBytes": 50636
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/teal-1024.avif",
+          "webp": "/assets/derived/teal-1024.webp",
+          "avifBytes": 64317,
+          "webpBytes": 89328
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/teal-1280.avif",
+          "webp": "/assets/derived/teal-1280.webp",
+          "avifBytes": 135984,
+          "webpBytes": 145662
+        }
+      ]
+    },
+    "veranda": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Stained wooden porch boards and overhead timber beams shaded under a deep patio overhang",
+      "focalDesktop": "50% 52%",
+      "focalMobile": "50% 52%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/veranda-480.avif",
+          "webp": "/assets/derived/veranda-480.webp",
+          "avifBytes": 20071,
+          "webpBytes": 41138
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/veranda-768.avif",
+          "webp": "/assets/derived/veranda-768.webp",
+          "avifBytes": 43713,
+          "webpBytes": 75050
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/veranda-1024.avif",
+          "webp": "/assets/derived/veranda-1024.webp",
+          "avifBytes": 66628,
+          "webpBytes": 120404
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/veranda-1280.avif",
+          "webp": "/assets/derived/veranda-1280.webp",
+          "avifBytes": 114585,
+          "webpBytes": 161562
+        }
+      ]
+    },
+    "balcony": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Repeated multi-family balconies and railings along a freshly painted stucco building exterior",
+      "focalDesktop": "50% 48%",
+      "focalMobile": "50% 48%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/balcony-480.avif",
+          "webp": "/assets/derived/balcony-480.webp",
+          "avifBytes": 19007,
+          "webpBytes": 32148
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/balcony-768.avif",
+          "webp": "/assets/derived/balcony-768.webp",
+          "avifBytes": 38359,
+          "webpBytes": 65504
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/balcony-1024.avif",
+          "webp": "/assets/derived/balcony-1024.webp",
+          "avifBytes": 57597,
+          "webpBytes": 96486
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/balcony-1280.avif",
+          "webp": "/assets/derived/balcony-1280.webp",
+          "avifBytes": 92587,
+          "webpBytes": 145888
+        }
+      ]
+    },
+    "blue": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Smooth satin blue painted kitchen cabinets paired with a natural wood countertop and black hardware",
+      "focalDesktop": "64% 52%",
+      "focalMobile": "62% 52%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/blue-480.avif",
+          "webp": "/assets/derived/blue-480.webp",
+          "avifBytes": 10232,
+          "webpBytes": 15452
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/blue-768.avif",
+          "webp": "/assets/derived/blue-768.webp",
+          "avifBytes": 22530,
+          "webpBytes": 31960
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/blue-1024.avif",
+          "webp": "/assets/derived/blue-1024.webp",
+          "avifBytes": 34170,
+          "webpBytes": 46758
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/blue-1280.avif",
+          "webp": "/assets/derived/blue-1280.webp",
+          "avifBytes": 56312,
+          "webpBytes": 85808
+        }
+      ]
+    },
+    "pool": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Light painted multi-family apartment facades surrounding a shared community courtyard pool",
+      "focalDesktop": "50% 48%",
+      "focalMobile": "50% 48%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/pool-480.avif",
+          "webp": "/assets/derived/pool-480.webp",
+          "avifBytes": 16075,
+          "webpBytes": 25524
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/pool-768.avif",
+          "webp": "/assets/derived/pool-768.webp",
+          "avifBytes": 35446,
+          "webpBytes": 56870
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/pool-1024.avif",
+          "webp": "/assets/derived/pool-1024.webp",
+          "avifBytes": 55224,
+          "webpBytes": 88050
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/pool-1280.avif",
+          "webp": "/assets/derived/pool-1280.webp",
+          "avifBytes": 91504,
+          "webpBytes": 137148
+        }
+      ]
+    },
+    "shade": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Diagonal afternoon shadows cast across painted blue window shutters and a warm stucco exterior wall",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/shade-480.avif",
+          "webp": "/assets/derived/shade-480.webp",
+          "avifBytes": 8804,
+          "webpBytes": 14174
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/shade-768.avif",
+          "webp": "/assets/derived/shade-768.webp",
+          "avifBytes": 16379,
+          "webpBytes": 26100
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/shade-1024.avif",
+          "webp": "/assets/derived/shade-1024.webp",
+          "avifBytes": 23264,
+          "webpBytes": 36446
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/shade-1280.avif",
+          "webp": "/assets/derived/shade-1280.webp",
+          "avifBytes": 33100,
+          "webpBytes": 53376
+        }
+      ]
+    },
+    "green": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Deep matte green painted paneling and trim surrounding a bright bedroom window",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/green-480.avif",
+          "webp": "/assets/derived/green-480.webp",
+          "avifBytes": 13272,
+          "webpBytes": 21288
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/green-768.avif",
+          "webp": "/assets/derived/green-768.webp",
+          "avifBytes": 28112,
+          "webpBytes": 44368
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/green-1024.avif",
+          "webp": "/assets/derived/green-1024.webp",
+          "avifBytes": 42557,
+          "webpBytes": 64654
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/green-1280.avif",
+          "webp": "/assets/derived/green-1280.webp",
+          "avifBytes": 68784,
+          "webpBytes": 118278
+        }
+      ]
+    },
+    "palms": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Palm fronds and sunlit warm cream Spanish-revival stucco stairways under a clear California sky",
+      "focalDesktop": "38% 32%",
+      "focalMobile": "36% 30%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/palms-480.avif",
+          "webp": "/assets/derived/palms-480.webp",
+          "avifBytes": 16373,
+          "webpBytes": 23940
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/palms-768.avif",
+          "webp": "/assets/derived/palms-768.webp",
+          "avifBytes": 36600,
+          "webpBytes": 53864
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/palms-1024.avif",
+          "webp": "/assets/derived/palms-1024.webp",
+          "avifBytes": 55552,
+          "webpBytes": 83508
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/palms-1280.avif",
+          "webp": "/assets/derived/palms-1280.webp",
+          "avifBytes": 95960,
+          "webpBytes": 134280
+        }
+      ]
+    },
+    "stain": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Wide stain brush loaded with warm amber semi-transparent wood finish over exterior fence boards",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/stain-480.avif",
+          "webp": "/assets/derived/stain-480.webp",
+          "avifBytes": 12250,
+          "webpBytes": 17890
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/stain-768.avif",
+          "webp": "/assets/derived/stain-768.webp",
+          "avifBytes": 27584,
+          "webpBytes": 39112
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/stain-1024.avif",
+          "webp": "/assets/derived/stain-1024.webp",
+          "avifBytes": 48982,
+          "webpBytes": 64320
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/stain-1280.avif",
+          "webp": "/assets/derived/stain-1280.webp",
+          "avifBytes": 104108,
+          "webpBytes": 115884
+        }
+      ]
+    },
+    "fence": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Hand brushing penetrating exterior wood stain vertically along natural cedar fence pickets",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/fence-480.avif",
+          "webp": "/assets/derived/fence-480.webp",
+          "avifBytes": 9529,
+          "webpBytes": 14360
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/fence-768.avif",
+          "webp": "/assets/derived/fence-768.webp",
+          "avifBytes": 20319,
+          "webpBytes": 29060
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/fence-1024.avif",
+          "webp": "/assets/derived/fence-1024.webp",
+          "avifBytes": 33182,
+          "webpBytes": 45254
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/fence-1280.avif",
+          "webp": "/assets/derived/fence-1280.webp",
+          "avifBytes": 79931,
+          "webpBytes": 119288
+        }
+      ]
+    },
+    "garden": {
+      "width": 1088,
+      "height": 816,
+      "alt": "Sunlit white stucco residential wall beside palms and a clean landscaped courtyard walkway",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/garden-480.avif",
+          "webp": "/assets/derived/garden-480.webp",
+          "avifBytes": 21139,
+          "webpBytes": 35276
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/garden-768.avif",
+          "webp": "/assets/derived/garden-768.webp",
+          "avifBytes": 46037,
+          "webpBytes": 74762
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/garden-1024.avif",
+          "webp": "/assets/derived/garden-1024.webp",
+          "avifBytes": 67871,
+          "webpBytes": 110158
+        }
+      ]
+    },
+    "decking": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Natural wood deck boards and matching perimeter privacy fence surrounded by evergreen trees",
+      "focalDesktop": "50% 52%",
+      "focalMobile": "50% 52%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/decking-480.avif",
+          "webp": "/assets/derived/decking-480.webp",
+          "avifBytes": 33065,
+          "webpBytes": 62072
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/decking-768.avif",
+          "webp": "/assets/derived/decking-768.webp",
+          "avifBytes": 72416,
+          "webpBytes": 80488
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/decking-1024.avif",
+          "webp": "/assets/derived/decking-1024.webp",
+          "avifBytes": 137347,
+          "webpBytes": 252952
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/decking-1280.avif",
+          "webp": "/assets/derived/decking-1280.webp",
+          "avifBytes": 268657,
+          "webpBytes": 339028
+        }
+      ]
+    },
+    "trim": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Crisp white exterior fascia and window trim outlining a two-story California home facade",
+      "focalDesktop": "50% 48%",
+      "focalMobile": "50% 48%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/trim-480.avif",
+          "webp": "/assets/derived/trim-480.webp",
+          "avifBytes": 10981,
+          "webpBytes": 18134
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/trim-768.avif",
+          "webp": "/assets/derived/trim-768.webp",
+          "avifBytes": 21724,
+          "webpBytes": 33546
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/trim-1024.avif",
+          "webp": "/assets/derived/trim-1024.webp",
+          "avifBytes": 32047,
+          "webpBytes": 45662
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/trim-1280.avif",
+          "webp": "/assets/derived/trim-1280.webp",
+          "avifBytes": 47833,
+          "webpBytes": 73140
+        }
+      ]
+    },
+    "rails": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Curved concrete balcony slab and railing edge on a multi-story apartment exterior",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/rails-480.avif",
+          "webp": "/assets/derived/rails-480.webp",
+          "avifBytes": 8408,
+          "webpBytes": 12252
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/rails-768.avif",
+          "webp": "/assets/derived/rails-768.webp",
+          "avifBytes": 17087,
+          "webpBytes": 24056
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/rails-1024.avif",
+          "webp": "/assets/derived/rails-1024.webp",
+          "avifBytes": 24615,
+          "webpBytes": 33080
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/rails-1280.avif",
+          "webp": "/assets/derived/rails-1280.webp",
+          "avifBytes": 36209,
+          "webpBytes": 51466
+        }
+      ]
+    },
+    "boardroom": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Daylit commercial conference room with a long smooth painted neutral wall and clean trim lines",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/boardroom-480.avif",
+          "webp": "/assets/derived/boardroom-480.webp",
+          "avifBytes": 10914,
+          "webpBytes": 17394
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/boardroom-768.avif",
+          "webp": "/assets/derived/boardroom-768.webp",
+          "avifBytes": 21932,
+          "webpBytes": 34366
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/boardroom-1024.avif",
+          "webp": "/assets/derived/boardroom-1024.webp",
+          "avifBytes": 32734,
+          "webpBytes": 49950
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/boardroom-1280.avif",
+          "webp": "/assets/derived/boardroom-1280.webp",
+          "avifBytes": 52070,
+          "webpBytes": 87402
+        }
+      ]
+    },
+    "commons": {
+      "width": 1088,
+      "height": 816,
+      "alt": "Multi-building residential apartment complex organized around landscaped walkways and shared courtyard gardens",
+      "focalDesktop": "50% 42%",
+      "focalMobile": "50% 42%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/commons-480.avif",
+          "webp": "/assets/derived/commons-480.webp",
+          "avifBytes": 18619,
+          "webpBytes": 33028
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/commons-768.avif",
+          "webp": "/assets/derived/commons-768.webp",
+          "avifBytes": 41027,
+          "webpBytes": 68320
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/commons-1024.avif",
+          "webp": "/assets/derived/commons-1024.webp",
+          "avifBytes": 59991,
+          "webpBytes": 100858
+        }
+      ]
+    },
+    "bedroom": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Calm bedroom showing a deep green painted accent wall cut cleanly against white ceiling trim",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/bedroom-480.avif",
+          "webp": "/assets/derived/bedroom-480.webp",
+          "avifBytes": 11334,
+          "webpBytes": 17100
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/bedroom-768.avif",
+          "webp": "/assets/derived/bedroom-768.webp",
+          "avifBytes": 22409,
+          "webpBytes": 32928
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/bedroom-1024.avif",
+          "webp": "/assets/derived/bedroom-1024.webp",
+          "avifBytes": 32872,
+          "webpBytes": 45552
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/bedroom-1280.avif",
+          "webp": "/assets/derived/bedroom-1280.webp",
+          "avifBytes": 48510,
+          "webpBytes": 74244
+        }
+      ]
+    },
+    "lounge": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Living room interior with bright warm-white painted walls, smooth ceiling finish, and wood flooring",
+      "focalDesktop": "50% 52%",
+      "focalMobile": "50% 52%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/lounge-480.avif",
+          "webp": "/assets/derived/lounge-480.webp",
+          "avifBytes": 13933,
+          "webpBytes": 23098
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/lounge-768.avif",
+          "webp": "/assets/derived/lounge-768.webp",
+          "avifBytes": 28754,
+          "webpBytes": 47806
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/lounge-1024.avif",
+          "webp": "/assets/derived/lounge-1024.webp",
+          "avifBytes": 43932,
+          "webpBytes": 69526
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/lounge-1280.avif",
+          "webp": "/assets/derived/lounge-1280.webp",
+          "avifBytes": 69866,
+          "webpBytes": 120492
+        }
+      ]
+    },
+    "entry": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Natural stained timber front entry door framed by crisp white painted exterior casing and molding",
+      "focalDesktop": "50% 48%",
+      "focalMobile": "50% 48%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/entry-480.avif",
+          "webp": "/assets/derived/entry-480.webp",
+          "avifBytes": 12713,
+          "webpBytes": 20582
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/entry-768.avif",
+          "webp": "/assets/derived/entry-768.webp",
+          "avifBytes": 27526,
+          "webpBytes": 43310
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/entry-1024.avif",
+          "webp": "/assets/derived/entry-1024.webp",
+          "avifBytes": 42779,
+          "webpBytes": 61008
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/entry-1280.avif",
+          "webp": "/assets/derived/entry-1280.webp",
+          "avifBytes": 65399,
+          "webpBytes": 102674
+        }
+      ]
+    },
+    "stock": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Working industrial facility aisle with steel racking and painted high-bay warehouse walls",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/stock-480.avif",
+          "webp": "/assets/derived/stock-480.webp",
+          "avifBytes": 21217,
+          "webpBytes": 36716
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/stock-768.avif",
+          "webp": "/assets/derived/stock-768.webp",
+          "avifBytes": 47703,
+          "webpBytes": 79112
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/stock-1024.avif",
+          "webp": "/assets/derived/stock-1024.webp",
+          "avifBytes": 72725,
+          "webpBytes": 116796
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/stock-1280.avif",
+          "webp": "/assets/derived/stock-1280.webp",
+          "avifBytes": 123700,
+          "webpBytes": 162506
+        }
+      ]
+    },
+    "patio": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Finished timber outdoor deck and patio seating overlooking a sunlit landscaped garden",
+      "focalDesktop": "50% 52%",
+      "focalMobile": "50% 52%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/patio-480.avif",
+          "webp": "/assets/derived/patio-480.webp",
+          "avifBytes": 24476,
+          "webpBytes": 42284
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/patio-768.avif",
+          "webp": "/assets/derived/patio-768.webp",
+          "avifBytes": 50896,
+          "webpBytes": 77332
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/patio-1024.avif",
+          "webp": "/assets/derived/patio-1024.webp",
+          "avifBytes": 75876,
+          "webpBytes": 127858
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/patio-1280.avif",
+          "webp": "/assets/derived/patio-1280.webp",
+          "avifBytes": 132457,
+          "webpBytes": 165872
+        }
+      ]
+    },
+    "block": {
+      "width": 1280,
+      "height": 960,
+      "alt": "Repeating painted stucco balconies and window bays along a sunlit multi-family residential facade",
+      "focalDesktop": "50% 48%",
+      "focalMobile": "50% 48%",
+      "variants": [
+        {
+          "w": 480,
+          "h": 360,
+          "avif": "/assets/derived/block-480.avif",
+          "webp": "/assets/derived/block-480.webp",
+          "avifBytes": 13198,
+          "webpBytes": 21310
+        },
+        {
+          "w": 768,
+          "h": 576,
+          "avif": "/assets/derived/block-768.avif",
+          "webp": "/assets/derived/block-768.webp",
+          "avifBytes": 27275,
+          "webpBytes": 43548
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "avif": "/assets/derived/block-1024.avif",
+          "webp": "/assets/derived/block-1024.webp",
+          "avifBytes": 40778,
+          "webpBytes": 62990
+        },
+        {
+          "w": 1280,
+          "h": 960,
+          "avif": "/assets/derived/block-1280.avif",
+          "webp": "/assets/derived/block-1280.webp",
+          "avifBytes": 63449,
+          "webpBytes": 106760
+        }
+      ]
+    }
+  },
+  "heroMobile": {
+    "id": "home-mobile",
+    "source": "home",
+    "width": 768,
+    "height": 480,
+    "aspect": "16:10",
+    "alt": "Sunlit white Spanish-style stucco home with terracotta clay tile roof, turquoise window trim, and arched doorway",
+    "focalDesktop": "58% 52%",
+    "focalMobile": "58% 52%",
+    "variants": [
+      {
+        "w": 480,
+        "h": 300,
+        "avif": "/assets/derived/home-mobile-480.avif",
+        "webp": "/assets/derived/home-mobile-480.webp",
+        "avifBytes": 17762,
+        "webpBytes": 28902
+      },
+      {
+        "w": 768,
+        "h": 480,
+        "avif": "/assets/derived/home-mobile-768.avif",
+        "webp": "/assets/derived/home-mobile-768.webp",
+        "avifBytes": 35673,
+        "webpBytes": 58106
+      }
+    ]
+  },
+  "daylightPreviews": {
+    "original": {
+      "id": "daylight-original",
+      "label": "Original",
+      "colorName": "Original",
+      "hex": null,
+      "width": 1024,
+      "height": 640,
+      "aspect": "16:10",
+      "alt": "Sunlit living room interior with original warm white wall, framed artwork, slim console table, and potted plant",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 640,
+          "h": 400,
+          "avif": "/assets/derived/daylight-original-640.avif",
+          "webp": "/assets/derived/daylight-original-640.webp",
+          "avifBytes": 9935,
+          "webpBytes": 15288
+        },
+        {
+          "w": 1024,
+          "h": 640,
+          "avif": "/assets/derived/daylight-original-1024.avif",
+          "webp": "/assets/derived/daylight-original-1024.webp",
+          "avifBytes": 16306,
+          "webpBytes": 24328
+        }
+      ]
+    },
+    "sea-glass": {
+      "id": "daylight-sea-glass",
+      "label": "Sea glass",
+      "colorName": "Sea glass",
+      "hex": "#87ADA6",
+      "width": 1024,
+      "height": 640,
+      "aspect": "16:10",
+      "alt": "Sunlit living room wall previewed in Sea glass soft coastal blue-green while keeping artwork, console table, and plant unchanged",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 640,
+          "h": 400,
+          "avif": "/assets/derived/daylight-sea-glass-640.avif",
+          "webp": "/assets/derived/daylight-sea-glass-640.webp",
+          "avifBytes": 9338,
+          "webpBytes": 14432
+        },
+        {
+          "w": 1024,
+          "h": 640,
+          "avif": "/assets/derived/daylight-sea-glass-1024.avif",
+          "webp": "/assets/derived/daylight-sea-glass-1024.webp",
+          "avifBytes": 15927,
+          "webpBytes": 23544
+        }
+      ]
+    },
+    "warm-shell": {
+      "id": "daylight-warm-shell",
+      "label": "Warm shell",
+      "colorName": "Warm shell",
+      "hex": "#EFE3CF",
+      "width": 1024,
+      "height": 640,
+      "aspect": "16:10",
+      "alt": "Sunlit living room wall previewed in Warm shell soft coastal cream while keeping artwork, console table, and plant unchanged",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 640,
+          "h": 400,
+          "avif": "/assets/derived/daylight-warm-shell-640.avif",
+          "webp": "/assets/derived/daylight-warm-shell-640.webp",
+          "avifBytes": 9815,
+          "webpBytes": 15266
+        },
+        {
+          "w": 1024,
+          "h": 640,
+          "avif": "/assets/derived/daylight-warm-shell-1024.avif",
+          "webp": "/assets/derived/daylight-warm-shell-1024.webp",
+          "avifBytes": 16170,
+          "webpBytes": 24694
+        }
+      ]
+    },
+    "clay": {
+      "id": "daylight-clay",
+      "label": "Clay",
+      "colorName": "Clay",
+      "hex": "#AC6552",
+      "width": 1024,
+      "height": 640,
+      "aspect": "16:10",
+      "alt": "Sunlit living room wall previewed in Clay warm terracotta while keeping artwork, console table, and plant unchanged",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "w": 640,
+          "h": 400,
+          "avif": "/assets/derived/daylight-clay-640.avif",
+          "webp": "/assets/derived/daylight-clay-640.webp",
+          "avifBytes": 10435,
+          "webpBytes": 15416
+        },
+        {
+          "w": 1024,
+          "h": 640,
+          "avif": "/assets/derived/daylight-clay-1024.avif",
+          "webp": "/assets/derived/daylight-clay-1024.webp",
+          "avifBytes": 17656,
+          "webpBytes": 25824
+        }
+      ]
+    }
+  }
+}

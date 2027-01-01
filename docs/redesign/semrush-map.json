@@ -1,0 +1,1274 @@
+{
+  "generatedAt": "2027-01-01T20:44:22.573Z",
+  "sourceCsv": "c:\\Users\\imzee\\Downloads\\WEST_PACIFIC_100_KEYWORDS.csv",
+  "totalKeywords": 100,
+  "mappedKeywords": 100,
+  "patchedRouteCount": 32,
+  "patchedRoutes": [
+    "/resources/best-kitchen-cabinet-paint-colors-san-diego/",
+    "/resources/drywall-repair-and-texture-matching-cost/",
+    "/resources/exterior-paint-for-southern-california/",
+    "/resources/how-north-south-coastal-light-changes-paint-color/",
+    "/resources/kitchen-cabinet-painting-cost-per-door/",
+    "/service-areas/",
+    "/service-areas/carlsbad/",
+    "/service-areas/del-mar/",
+    "/service-areas/encinitas/",
+    "/service-areas/escondido/",
+    "/service-areas/fallbrook/",
+    "/service-areas/lake-san-marcos/",
+    "/service-areas/oceanside/",
+    "/service-areas/poway/",
+    "/service-areas/rancho-penasquitos/",
+    "/service-areas/rancho-santa-fe/",
+    "/service-areas/san-marcos/",
+    "/service-areas/vista/",
+    "/services/cabinet-refinishing/",
+    "/services/commercial-hoa-painting/",
+    "/services/commercial-painting/",
+    "/services/condominium-painting/",
+    "/services/deck-fence-staining/",
+    "/services/drywall-repair/",
+    "/services/exterior-painting/",
+    "/services/hoa-painting/",
+    "/services/interior-painting/",
+    "/services/multifamily-painting/",
+    "/services/office-painting/",
+    "/services/popcorn-ceiling-removal/",
+    "/services/residential-painting/",
+    "/services/stucco-painting/"
+  ],
+  "clusters": {
+    "cluster-1": 26,
+    "cluster-2": 20,
+    "cluster-3": 16,
+    "cluster-4": 38
+  },
+  "assignments": [
+    {
+      "keyword": "interior painting services oceanside",
+      "route": "/service-areas/oceanside/",
+      "cluster": "cluster-1",
+      "placements": [
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painters oceanside ca",
+      "route": "/service-areas/oceanside/",
+      "cluster": "cluster-1",
+      "placements": [
+        "title",
+        "description",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painting contractor oceanside",
+      "route": "/service-areas/oceanside/",
+      "cluster": "cluster-1",
+      "placements": [
+        "body",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "exterior painting oceanside",
+      "route": "/service-areas/oceanside/",
+      "cluster": "cluster-1",
+      "placements": [
+        "body",
+        "section"
+      ]
+    },
+    {
+      "keyword": "exterior house painter san marcos",
+      "route": "/service-areas/san-marcos/",
+      "cluster": "cluster-2",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painter san marcos",
+      "route": "/service-areas/san-marcos/",
+      "cluster": "cluster-2",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painters carlsbad",
+      "route": "/service-areas/carlsbad/",
+      "cluster": "cluster-1",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "carlsbad painters",
+      "route": "/service-areas/carlsbad/",
+      "cluster": "cluster-1",
+      "placements": [
+        "title",
+        "summary",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "carlsbad house painters",
+      "route": "/service-areas/carlsbad/",
+      "cluster": "cluster-1",
+      "placements": [
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "cabinet refinishing poway",
+      "route": "/service-areas/poway/",
+      "cluster": "cluster-2",
+      "placements": [
+        "title",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "commercial painting poway ca",
+      "route": "/service-areas/poway/",
+      "cluster": "cluster-2",
+      "placements": [
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "exterior house painters poway ca",
+      "route": "/service-areas/poway/",
+      "cluster": "cluster-2",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "residential painters poway ca",
+      "route": "/service-areas/poway/",
+      "cluster": "cluster-2",
+      "placements": [
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painters encinitas",
+      "route": "/service-areas/encinitas/",
+      "cluster": "cluster-1",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painting contractor encinitas",
+      "route": "/service-areas/encinitas/",
+      "cluster": "cluster-1",
+      "placements": [
+        "body",
+        "section"
+      ]
+    },
+    {
+      "keyword": "kitchen cabinet painting encinitas ca",
+      "route": "/service-areas/encinitas/",
+      "cluster": "cluster-1",
+      "placements": [
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "commercial exterior painting",
+      "route": "/services/commercial-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "description",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "commercial exterior painters",
+      "route": "/services/commercial-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "hoa painting contractor",
+      "route": "/services/hoa-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "hoa painters",
+      "route": "/services/hoa-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "condo painters",
+      "route": "/services/condominium-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "description",
+        "summary",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "multifamily painting contractors",
+      "route": "/services/multifamily-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "cabinet refinishing near me",
+      "route": "/services/cabinet-refinishing/",
+      "cluster": "cluster-4",
+      "placements": [
+        "faq"
+      ]
+    },
+    {
+      "keyword": "cabinet painting service",
+      "route": "/services/cabinet-refinishing/",
+      "cluster": "cluster-4",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section"
+      ]
+    },
+    {
+      "keyword": "cabinet painting contractor",
+      "route": "/services/cabinet-refinishing/",
+      "cluster": "cluster-4",
+      "placements": [
+        "description",
+        "summary",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "drywall repair and painting",
+      "route": "/services/drywall-repair/",
+      "cluster": "cluster-4",
+      "placements": [
+        "description",
+        "summary",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painting and drywall repair near me",
+      "route": "/services/drywall-repair/",
+      "cluster": "cluster-4",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "interior painters",
+      "route": "/services/interior-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "description",
+        "summary",
+        "section"
+      ]
+    },
+    {
+      "keyword": "interior house painters near me",
+      "route": "/services/interior-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "faq"
+      ]
+    },
+    {
+      "keyword": "residential painting",
+      "route": "/services/residential-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "description",
+        "summary",
+        "section"
+      ]
+    },
+    {
+      "keyword": "cabinet refinishing rancho santa fe",
+      "route": "/service-areas/rancho-santa-fe/",
+      "cluster": "cluster-2",
+      "placements": [
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painting contractor rancho santa fe",
+      "route": "/service-areas/rancho-santa-fe/",
+      "cluster": "cluster-2",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section"
+      ]
+    },
+    {
+      "keyword": "commercial painting del mar ca",
+      "route": "/service-areas/del-mar/",
+      "cluster": "cluster-1",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painters del mar",
+      "route": "/service-areas/del-mar/",
+      "cluster": "cluster-1",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painters in escondido",
+      "route": "/service-areas/escondido/",
+      "cluster": "cluster-2",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "cabinet refinishing escondido",
+      "route": "/service-areas/escondido/",
+      "cluster": "cluster-2",
+      "placements": [
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "house painting services in fallbrook",
+      "route": "/service-areas/fallbrook/",
+      "cluster": "cluster-2",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painter lake san marcos",
+      "route": "/service-areas/lake-san-marcos/",
+      "cluster": "cluster-2",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painter vista",
+      "route": "/service-areas/vista/",
+      "cluster": "cluster-2",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "north san diego painters",
+      "route": "/service-areas/",
+      "cluster": "cluster-2",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "oceanside painting",
+      "route": "/service-areas/oceanside/",
+      "cluster": "cluster-1",
+      "placements": [
+        "summary",
+        "section"
+      ]
+    },
+    {
+      "keyword": "painters in oceanside",
+      "route": "/service-areas/oceanside/",
+      "cluster": "cluster-1",
+      "placements": [
+        "summary",
+        "body",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painting company oceanside",
+      "route": "/service-areas/oceanside/",
+      "cluster": "cluster-1",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "commercial painting oceanside ca",
+      "route": "/service-areas/oceanside/",
+      "cluster": "cluster-1",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "cabinet refinishing oceanside",
+      "route": "/service-areas/oceanside/",
+      "cluster": "cluster-1",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "stucco paint oceanside",
+      "route": "/service-areas/oceanside/",
+      "cluster": "cluster-1",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painters in carlsbad ca",
+      "route": "/service-areas/carlsbad/",
+      "cluster": "cluster-1",
+      "placements": [
+        "description",
+        "body"
+      ]
+    },
+    {
+      "keyword": "painting contractor carlsbad",
+      "route": "/service-areas/carlsbad/",
+      "cluster": "cluster-1",
+      "placements": [
+        "body",
+        "section"
+      ]
+    },
+    {
+      "keyword": "painter carlsbad",
+      "route": "/service-areas/carlsbad/",
+      "cluster": "cluster-1",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "commercial painting carlsbad ca",
+      "route": "/service-areas/carlsbad/",
+      "cluster": "cluster-1",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "commercial painting la costa carlsbad ca",
+      "route": "/service-areas/carlsbad/",
+      "cluster": "cluster-1",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "commercial painting san marcos ca",
+      "route": "/service-areas/san-marcos/",
+      "cluster": "cluster-2",
+      "placements": [
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painting contractor poway",
+      "route": "/service-areas/poway/",
+      "cluster": "cluster-2",
+      "placements": [
+        "description",
+        "summary",
+        "section"
+      ]
+    },
+    {
+      "keyword": "cabinet painters poway ca",
+      "route": "/service-areas/poway/",
+      "cluster": "cluster-2",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "interior house painters poway ca",
+      "route": "/service-areas/poway/",
+      "cluster": "cluster-2",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "commercial painting leucadia ca",
+      "route": "/service-areas/encinitas/",
+      "cluster": "cluster-1",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "commercial painting olivenhain ca",
+      "route": "/service-areas/encinitas/",
+      "cluster": "cluster-1",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "commercial painting rancho santa fe ca",
+      "route": "/service-areas/rancho-santa-fe/",
+      "cluster": "cluster-2",
+      "placements": [
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "commercial painting rancho penasquitos ca",
+      "route": "/service-areas/rancho-penasquitos/",
+      "cluster": "cluster-2",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "painting contractor del mar",
+      "route": "/service-areas/del-mar/",
+      "cluster": "cluster-1",
+      "placements": [
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "commercial painting san diego county ca",
+      "route": "/services/commercial-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "title",
+        "body",
+        "section"
+      ]
+    },
+    {
+      "keyword": "hoa / multi-unit residential painting san diego",
+      "route": "/services/commercial-hoa-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "apartment & condo painting san diego",
+      "route": "/services/condominium-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "title",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "property management painters",
+      "route": "/services/commercial-hoa-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "commercial interior paint contractor",
+      "route": "/services/office-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "commercial repaints",
+      "route": "/services/commercial-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "description",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "professional commercial painters",
+      "route": "/services/commercial-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "body",
+        "section"
+      ]
+    },
+    {
+      "keyword": "professional commercial painting",
+      "route": "/services/commercial-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "summary",
+        "section"
+      ]
+    },
+    {
+      "keyword": "commercial paint services",
+      "route": "/services/commercial-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "summary",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "condo painting services",
+      "route": "/services/condominium-painting/",
+      "cluster": "cluster-3",
+      "placements": [
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "cabinet refinishers near me",
+      "route": "/services/cabinet-refinishing/",
+      "cluster": "cluster-4",
+      "placements": [
+        "faq"
+      ]
+    },
+    {
+      "keyword": "cabinet refinishing contractors",
+      "route": "/services/cabinet-refinishing/",
+      "cluster": "cluster-4",
+      "placements": [
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "kitchen cabinet refinishing contractors",
+      "route": "/services/cabinet-refinishing/",
+      "cluster": "cluster-4",
+      "placements": [
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "professional kitchen cabinet painting near me",
+      "route": "/services/cabinet-refinishing/",
+      "cluster": "cluster-4",
+      "placements": [
+        "faq"
+      ]
+    },
+    {
+      "keyword": "refinish kitchen cabinets near me",
+      "route": "/services/cabinet-refinishing/",
+      "cluster": "cluster-4",
+      "placements": [
+        "faq"
+      ]
+    },
+    {
+      "keyword": "who paints kitchen cabinets near me",
+      "route": "/services/cabinet-refinishing/",
+      "cluster": "cluster-4",
+      "placements": [
+        "faq"
+      ]
+    },
+    {
+      "keyword": "kitchen cabinet painting san diego county ca",
+      "route": "/services/cabinet-refinishing/",
+      "cluster": "cluster-4",
+      "placements": [
+        "section"
+      ]
+    },
+    {
+      "keyword": "professional kitchen cabinet painting cost",
+      "route": "/resources/kitchen-cabinet-painting-cost-per-door/",
+      "cluster": "cluster-4",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "what is the most popular kitchen cabinet color",
+      "route": "/resources/best-kitchen-cabinet-paint-colors-san-diego/",
+      "cluster": "cluster-4",
+      "placements": [
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "exterior painting services near me",
+      "route": "/services/exterior-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "local house painters",
+      "route": "/services/residential-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "interior painting service",
+      "route": "/services/interior-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "interior house painting services",
+      "route": "/services/interior-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "body",
+        "section"
+      ]
+    },
+    {
+      "keyword": "interior and exterior painting",
+      "route": "/services/residential-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "residential interior painting services",
+      "route": "/services/interior-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "description",
+        "summary",
+        "body",
+        "section"
+      ]
+    },
+    {
+      "keyword": "residential house painting",
+      "route": "/services/residential-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "title",
+        "summary",
+        "body",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "house painting near me",
+      "route": "/services/residential-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "house painting quotes near me",
+      "route": "/services/residential-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "faq"
+      ]
+    },
+    {
+      "keyword": "drywall repair services",
+      "route": "/services/drywall-repair/",
+      "cluster": "cluster-4",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "drywall repair and paint",
+      "route": "/services/drywall-repair/",
+      "cluster": "cluster-4",
+      "placements": [
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "do painters fix drywall",
+      "route": "/services/drywall-repair/",
+      "cluster": "cluster-4",
+      "placements": [
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "stucco repair and painting",
+      "route": "/services/stucco-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "stucco painter near me",
+      "route": "/services/stucco-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "faq"
+      ]
+    },
+    {
+      "keyword": "exterior stucco painters near me",
+      "route": "/services/stucco-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "popcorn ceiling removal near me",
+      "route": "/services/popcorn-ceiling-removal/",
+      "cluster": "cluster-4",
+      "placements": [
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "exterior repainting",
+      "route": "/services/exterior-painting/",
+      "cluster": "cluster-4",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "how to paint a stucco exterior",
+      "route": "/resources/exterior-paint-for-southern-california/",
+      "cluster": "cluster-4",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "choosing interior paint colors for your house",
+      "route": "/resources/how-north-south-coastal-light-changes-paint-color/",
+      "cluster": "cluster-4",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "drywall texture cost",
+      "route": "/resources/drywall-repair-and-texture-matching-cost/",
+      "cluster": "cluster-4",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    },
+    {
+      "keyword": "deck staining san diego",
+      "route": "/services/deck-fence-staining/",
+      "cluster": "cluster-4",
+      "placements": [
+        "title",
+        "description",
+        "summary",
+        "body",
+        "section",
+        "faq"
+      ]
+    }
+  ],
+  "byRoute": {
+    "/service-areas/oceanside/": [
+      "interior painting services oceanside",
+      "painters oceanside ca",
+      "painting contractor oceanside",
+      "exterior painting oceanside",
+      "oceanside painting",
+      "painters in oceanside",
+      "painting company oceanside",
+      "commercial painting oceanside ca",
+      "cabinet refinishing oceanside",
+      "stucco paint oceanside"
+    ],
+    "/service-areas/san-marcos/": [
+      "exterior house painter san marcos",
+      "painter san marcos",
+      "commercial painting san marcos ca"
+    ],
+    "/service-areas/carlsbad/": [
+      "painters carlsbad",
+      "carlsbad painters",
+      "carlsbad house painters",
+      "painters in carlsbad ca",
+      "painting contractor carlsbad",
+      "painter carlsbad",
+      "commercial painting carlsbad ca",
+      "commercial painting la costa carlsbad ca"
+    ],
+    "/service-areas/poway/": [
+      "cabinet refinishing poway",
+      "commercial painting poway ca",
+      "exterior house painters poway ca",
+      "residential painters poway ca",
+      "painting contractor poway",
+      "cabinet painters poway ca",
+      "interior house painters poway ca"
+    ],
+    "/service-areas/encinitas/": [
+      "painters encinitas",
+      "painting contractor encinitas",
+      "kitchen cabinet painting encinitas ca",
+      "commercial painting leucadia ca",
+      "commercial painting olivenhain ca"
+    ],
+    "/services/commercial-painting/": [
+      "commercial exterior painting",
+      "commercial exterior painters",
+      "commercial painting san diego county ca",
+      "commercial repaints",
+      "professional commercial painters",
+      "professional commercial painting",
+      "commercial paint services"
+    ],
+    "/services/hoa-painting/": [
+      "hoa painting contractor",
+      "hoa painters"
+    ],
+    "/services/condominium-painting/": [
+      "condo painters",
+      "apartment & condo painting san diego",
+      "condo painting services"
+    ],
+    "/services/multifamily-painting/": [
+      "multifamily painting contractors"
+    ],
+    "/services/cabinet-refinishing/": [
+      "cabinet refinishing near me",
+      "cabinet painting service",
+      "cabinet painting contractor",
+      "cabinet refinishers near me",
+      "cabinet refinishing contractors",
+      "kitchen cabinet refinishing contractors",
+      "professional kitchen cabinet painting near me",
+      "refinish kitchen cabinets near me",
+      "who paints kitchen cabinets near me",
+      "kitchen cabinet painting san diego county ca"
+    ],
+    "/services/drywall-repair/": [
+      "drywall repair and painting",
+      "painting and drywall repair near me",
+      "drywall repair services",
+      "drywall repair and paint",
+      "do painters fix drywall"
+    ],
+    "/services/interior-painting/": [
+      "interior painters",
+      "interior house painters near me",
+      "interior painting service",
+      "interior house painting services",
+      "residential interior painting services"
+    ],
+    "/services/residential-painting/": [
+      "residential painting",
+      "local house painters",
+      "interior and exterior painting",
+      "residential house painting",
+      "house painting near me",
+      "house painting quotes near me"
+    ],
+    "/service-areas/rancho-santa-fe/": [
+      "cabinet refinishing rancho santa fe",
+      "painting contractor rancho santa fe",
+      "commercial painting rancho santa fe ca"
+    ],
+    "/service-areas/del-mar/": [
+      "commercial painting del mar ca",
+      "painters del mar",
+      "painting contractor del mar"
+    ],
+    "/service-areas/escondido/": [
+      "painters in escondido",
+      "cabinet refinishing escondido"
+    ],
+    "/service-areas/fallbrook/": [
+      "house painting services in fallbrook"
+    ],
+    "/service-areas/lake-san-marcos/": [
+      "painter lake san marcos"
+    ],
+    "/service-areas/vista/": [
+      "painter vista"
+    ],
+    "/service-areas/": [
+      "north san diego painters"
+    ],
+    "/service-areas/rancho-penasquitos/": [
+      "commercial painting rancho penasquitos ca"
+    ],
+    "/services/commercial-hoa-painting/": [
+      "hoa / multi-unit residential painting san diego",
+      "property management painters"
+    ],
+    "/services/office-painting/": [
+      "commercial interior paint contractor"
+    ],
+    "/resources/kitchen-cabinet-painting-cost-per-door/": [
+      "professional kitchen cabinet painting cost"
+    ],
+    "/resources/best-kitchen-cabinet-paint-colors-san-diego/": [
+      "what is the most popular kitchen cabinet color"
+    ],
+    "/services/exterior-painting/": [
+      "exterior painting services near me",
+      "exterior repainting"
+    ],
+    "/services/stucco-painting/": [
+      "stucco repair and painting",
+      "stucco painter near me",
+      "exterior stucco painters near me"
+    ],
+    "/services/popcorn-ceiling-removal/": [
+      "popcorn ceiling removal near me"
+    ],
+    "/resources/exterior-paint-for-southern-california/": [
+      "how to paint a stucco exterior"
+    ],
+    "/resources/how-north-south-coastal-light-changes-paint-color/": [
+      "choosing interior paint colors for your house"
+    ],
+    "/resources/drywall-repair-and-texture-matching-cost/": [
+      "drywall texture cost"
+    ],
+    "/services/deck-fence-staining/": [
+      "deck staining san diego"
+    ]
+  }
+}

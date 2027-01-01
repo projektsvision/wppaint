@@ -13,7 +13,7 @@ export interface Storage {
     photos: string[],
   ): Promise<Receipt> | Receipt;
 }
-type Receipt = { leadId?: string; replay?: boolean; error?: string };
+export type Receipt = { leadId?: string; replay?: boolean; error?: string };
 
 const paths = new Set<string>(
   JSON.parse(readFileSync("content/routes.json", "utf8")).map(
@@ -64,61 +64,98 @@ export function coverage(zip: string) {
   };
 }
 
+const isValidPhone = (p: string) =>
+  p.length > 0 &&
+  /^(?:1)?\d{10}$/.test(p.replace(/\D/g, "")) &&
+  /^[+\d() .-]+$/.test(p);
+
+const emailCheck = z.email().max(254);
+
+const serviceOption = z.enum([
+  "Interior",
+  "Exterior",
+  "Cabinets",
+  "Staining",
+  "Repairs",
+  "Other / not sure",
+  "Other or unsure",
+]);
+
 const lead = z
   .strictObject({
     idempotencyKey: z.uuid(),
+    kind: z.enum(["estimate", "callback"]).optional(),
     name: clean(100).refine((s) => s.length >= 1),
-    email: z.union([z.email().max(254), z.literal("")]),
-    phone: clean(35).refine(
-      (p) =>
-        !p ||
-        (/^(?:1)?\d{10}$/.test(p.replace(/\D/g, "")) &&
-          /^[+\d() .-]+$/.test(p)),
-    ),
-    preference: z.enum(["email", "phone"]),
-    property: z.enum(["home", "condo", "office", "community", "unsure"]),
-    services: z
-      .array(
-        z.enum([
-          "Interior",
-          "Exterior",
-          "Cabinets",
-          "Staining",
-          "Repairs",
-          "Other or unsure",
-        ]),
-      )
-      .min(1)
-      .max(6),
-    scope: clean(250),
-    notes: clean(2000),
-    timeline: clean(90),
-    city: clean(100),
-    zip: z.union([z.string().regex(/^\d{5}$/), z.literal("")]),
-    street: clean(180),
-    request: z.enum(["callback", "visit", "coverage"]),
-    preferredTime: clean(100),
-    photos: z.array(z.uuid()).max(8),
+    contactMethod: z.enum(["phone", "email"]).optional(),
+    preference: z.enum(["phone", "email"]).optional(),
+    phone: clean(35).optional().default(""),
+    email: clean(254).optional().default(""),
+    property: z
+      .enum(["home", "condo", "office", "community", "unsure"])
+      .optional()
+      .default("unsure"),
+    services: z.array(serviceOption).max(6).optional().default([]),
+    location: clean(120).optional().default(""),
+    scope: clean(250).optional().default(""),
+    notes: clean(2000).optional().default(""),
+    timeline: clean(90).optional().default(""),
+    city: clean(100).optional().default(""),
+    zip: z
+      .union([z.string().regex(/^\d{5}$/), z.literal("")])
+      .optional()
+      .default(""),
+    street: clean(180).optional().default(""),
+    request: z
+      .enum(["callback", "visit", "coverage"])
+      .optional()
+      .default("callback"),
+    preferredTime: clean(100).optional().default(""),
+    photos: z.array(z.uuid()).max(8).optional().default([]),
     source: z.string().refine((s) => paths.has(s)),
     website: z.literal(""),
-    service: clean(65).refine((s) => !s || paths.has("/services/" + s + "/")),
+    service: clean(65)
+      .refine((s) => !s || paths.has("/services/" + s + "/"))
+      .optional()
+      .default(""),
     consent: z.literal(true),
-    quick: z.boolean(),
+    quick: z.boolean().optional(),
     plan: z
       .strictObject({
         kind: clean(30),
-        inputs: z.record(clean(60), clean(60)),
+        inputs: z
+          .record(clean(60), clean(60))
+          .refine((obj) => Object.keys(obj).length <= 20),
         version: clean(50).optional(),
       })
       .optional(),
   })
-  .refine((v) => (v.preference === "email" ? !!v.email : !!v.phone))
-  .refine((v) =>
-    v.quick
-      ? v.request === "callback"
-      : !!v.zip && !!v.city && !!v.scope && v.property !== "unsure",
-  )
-  .refine((v) => v.request !== "visit" || !!v.street);
+  .superRefine((v, ctx) => {
+    if (v.contactMethod && v.preference && v.contactMethod !== v.preference) {
+      ctx.addIssue({ code: "custom", path: ["contactMethod"] });
+      return;
+    }
+    const kind = v.kind ?? (v.quick ? "callback" : "estimate");
+    const method =
+      v.contactMethod ??
+      v.preference ??
+      (kind === "callback" ? "phone" : v.phone ? "phone" : "email");
+
+    if (method === "phone") {
+      if (!isValidPhone(v.phone)) {
+        ctx.addIssue({ code: "custom", path: ["phone"] });
+      }
+    } else if (!emailCheck.safeParse(v.email).success) {
+      ctx.addIssue({ code: "custom", path: ["email"] });
+    }
+
+    if (kind === "estimate" && v.services.length < 1) {
+      ctx.addIssue({ code: "custom", path: ["services"] });
+    }
+
+    if (v.request === "visit" && !v.street) {
+      ctx.addIssue({ code: "custom", path: ["street"] });
+    }
+  });
 
 // shortcut: in-memory per-process limiter, configure Vercel WAF rate limiting before production scale
 const limits = new Map<string, { count: number; until: number }>();
@@ -171,24 +208,36 @@ export async function api(
   storage?: Storage,
   clientIp?: string,
 ) {
-  const respond = (status: number, data: unknown) => {
+  const respond = (
+    status: number,
+    data: unknown,
+    extra?: Record<string, string>,
+  ) => {
     res
-      .writeHead(status, { "Content-Type": "application/json" })
+      .writeHead(status, { "Content-Type": "application/json", ...extra })
       .end(JSON.stringify(data));
   };
-  const fail = (code: number, error: string) => respond(code, { error });
+  const fail = (code: number, error: string, extra?: Record<string, string>) =>
+    respond(code, { error }, extra);
+
   const path = url.pathname;
+  const ip = clientIp || req.socket.remoteAddress || "unknown";
+
   if (req.method === "HEAD") {
+    if (limited(ip, 180)) {
+      return res.writeHead(429, { "Retry-After": "60" }).end();
+    }
     return res
       .writeHead(
         path === "/api/pricing" || path === "/api/coverage" ? 200 : 405,
       )
       .end();
   }
-  const ip = clientIp || req.socket.remoteAddress || "unknown";
   if (req.method === "GET") {
     if (limited(ip, 180))
-      return fail(429, "Too many attempts. Wait one minute and try again.");
+      return fail(429, "Too many attempts. Wait one minute and try again.", {
+        "Retry-After": "60",
+      });
     if (path === "/api/pricing")
       return respond(200, readBook() || { status: "unavailable" });
     if (path === "/api/coverage") {
@@ -204,7 +253,10 @@ export async function api(
   if (!storage)
     return fail(503, "Please email info@wppaint.com or call (760) 421-3216.");
   if (limited(ip))
-    return fail(429, "Too many attempts. Wait one minute and try again.");
+    return fail(429, "Too many attempts. Wait one minute and try again.", {
+      "Retry-After": "60",
+    });
+
   try {
     if (req.method === "POST" && path === "/api/photos") {
       const kind = mediaType(req.headers["content-type"]);
@@ -251,23 +303,56 @@ export async function api(
         400,
         "Check the required fields and use a valid US phone number or email.",
       );
-    const { idempotencyKey, website, ...payload } = result.data;
-    payload.phone = payload.phone
-      ? "+1" + payload.phone.replace(/\D/g, "").slice(-10)
-      : "";
+    const {
+      idempotencyKey,
+      website: _website,
+      preference,
+      contactMethod,
+      ...rest
+    } = result.data;
+    const kind = rest.kind ?? (rest.quick ? "callback" : "estimate");
+    const method =
+      contactMethod ??
+      preference ??
+      (kind === "callback" ? "phone" : rest.phone ? "phone" : "email");
+
+    const normalizedPhone =
+      method === "phone" ? "+1" + rest.phone.replace(/\D/g, "").slice(-10) : "";
+    const normalizedEmail = method === "email" ? rest.email.toLowerCase() : "";
+
+    const normalizedServices = [
+      ...new Set(
+        rest.services.map((s) =>
+          s === "Other or unsure" ? "Other / not sure" : s,
+        ),
+      ),
+    ];
+
+    let city = rest.city;
+    let zip = rest.zip;
+    let location = rest.location;
+    if (location && (!zip || !city)) {
+      const zipMatch = location.match(/\b(\d{5})\b/);
+      if (!zip && zipMatch) zip = zipMatch[1];
+      if (!city) {
+        const stripped = location
+          .replace(/\b\d{5}\b/, "")
+          .replace(/[,]+$/g, "")
+          .trim();
+        if (stripped) city = stripped.slice(0, 100);
+      }
+    } else if (!location && (city || zip)) {
+      location = [city, zip].filter(Boolean).join(" ").slice(0, 120);
+    }
+
     let calculation;
-    if (payload.plan) {
+    if (rest.plan) {
       const book = readBook();
-      const { kind, inputs, version } = payload.plan;
-      if (
-        payload.quick ||
-        (["office", "community"].includes(payload.property) &&
-          ["Interior", "Exterior", "Cabinets"].includes(kind))
-      )
-        return fail(400, "Review the property and project type.");
+      const { kind: planKind, inputs, version } = rest.plan;
+      if (kind === "callback") return fail(400, "Review the request details.");
       try {
         calculation = calculate(
-          kind,
+          planKind,
           inputs,
           version && version === book?.version ? book : undefined,
         );
@@ -275,6 +360,20 @@ export async function api(
         return fail(400, "Recheck your planning selections.");
       }
     }
+
+    const payload = {
+      ...rest,
+      kind,
+      quick: kind === "callback",
+      contactMethod: method,
+      phone: normalizedPhone,
+      email: normalizedEmail,
+      services: normalizedServices,
+      location,
+      city,
+      zip,
+    };
+
     const record = await storage.receive(
       idempotencyKey,
       {

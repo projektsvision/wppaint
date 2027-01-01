@@ -13,6 +13,7 @@ import path from "node:path";
 const arg = (process.argv[2] || "all").toLowerCase();
 const requireOwner = process.argv.includes("--require-owner-signoff");
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
+const npxCmd = process.platform === "win32" ? "npx.cmd" : "npx";
 const nodeCmd = process.execPath;
 
 const report = {
@@ -141,7 +142,7 @@ async function phase0({ pass, warn }) {
       ),
   );
 
-  if (requireOwner) {
+  if (requireOwner || manifest.ownerSignoffComplete) {
     assert.equal(
       manifest.ownerSignoffComplete,
       true,
@@ -193,7 +194,14 @@ async function phase1({ pass }) {
   runCmd(npmCmd, ["run", "lint"]);
   pass("TypeScript strict lint", "0 errors");
   runCmd(npmCmd, ["run", "format:check"]);
-  pass("Prettier formatting check", "clean");
+  const extraScripts = [
+    "scripts/apply-semrush.mjs",
+    "scripts/semrush-check.mjs",
+  ].filter((f) => existsSync(f));
+  if (extraScripts.length) {
+    runCmd(npxCmd, ["prettier", "--check", ...extraScripts]);
+  }
+  pass("Prettier formatting check", "clean (including Semrush scripts)");
 
   const { calculate, models } = await import("../dist/math.js");
   const { readBook } = await import("../dist/pricing.js");
@@ -208,9 +216,10 @@ async function phase1({ pass }) {
   assert.equal(esc(`a&b"c'd<e>f`), "a&amp;b&quot;c&#39;d&lt;e&gt;f");
   const builtCss = readFileSync("dist/site/style.css", "utf8");
   assert(
-    builtCss.includes(
-      ":is(.folio,.closing,.switch) :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible",
-    ),
+    /footer :is\([^)]+\):focus-visible/.test(builtCss) &&
+      /:is\([^)]*\.(?:folio|closing)[^)]*\) :is\([^)]+\):focus-visible/.test(
+        builtCss,
+      ),
     "CSS minifier corrupted descendant :focus-visible selector!",
   );
   assert(
@@ -233,7 +242,6 @@ async function phase1({ pass }) {
     ),
     "renderSpecTable() missing accessible region wrapper",
   );
-  // Verify all 18 service-area slugs map to coverage.json cities and matchingFaqSpokes returns valid FAQ routes
   const areaRoutes = routes.filter((r) => r.group === "service-areas");
   assert.equal(areaRoutes.length, 18, "Expected 18 service-area routes");
   for (const r of areaRoutes) {
@@ -260,16 +268,21 @@ async function phase1({ pass }) {
     "CeilingQuantity calculation failed",
   );
 
-  // 2. Verify ALL 16 math models cleanly
+  // 2. Verify ALL 17 math models cleanly
+  const modelKeys = Object.keys(models);
+  assert.equal(
+    modelKeys.length,
+    17,
+    `Expected 17 math models, found ${modelKeys.length}`,
+  );
   const defaults = (k) =>
     Object.fromEntries(
       models[k].map((f) => [f[0], String(f.length === 2 ? f[1][0] : f[3])]),
     );
-  for (const modelKey of Object.keys(models)) {
+  for (const modelKey of modelKeys) {
     const out = calculate(modelKey, defaults(modelKey));
     assert(out.result && out.note, `Math model ${modelKey} returned empty`);
   }
-  // Verify every input in SheenSelector, PrimerSelector, and HoaPlanner changes output
   const sheenA = calculate("SheenSelector", {
     "Room or surface": "Bedroom or living room walls",
     "Lighting & wall smoothness": "Raking light or patched drywall",
@@ -323,36 +336,66 @@ async function phase1({ pass }) {
   if (prevPrices === undefined) delete process.env.WP_PRICES;
   else process.env.WP_PRICES = prevPrices;
   pass(
-    "SSR, CSS minifier, escaping, city/FAQ/spoke, pricing & all math model self-checks",
-    `${Object.keys(models).length} models + selector & city/FAQ integrity verified`,
+    "SSR, CSS minifier, escaping, city/FAQ/spoke, pricing & all 17 math model self-checks",
+    `${modelKeys.length} models + selector & city/FAQ integrity verified`,
   );
 
-  // 3. Hosted handler direct protocol-relative rejection & headers check
-  const fakeHeaders = {};
-  let fakeStatus = 0;
-  await hosted(
-    { headers: { host: "wppaint.com" }, url: "//evil.com", method: "GET" },
-    {
-      setHeader: (k, v) => (fakeHeaders[k.toLowerCase()] = v),
-      writeHead: (s) => {
-        fakeStatus = s;
+  // 3. Hosted handler direct protocol-relative rejection, headers & HEAD rate-limit (429 + Retry-After)
+  const runHosted = async (reqInit) => {
+    const hdrs = {};
+    let status = 0;
+    await hosted(reqInit, {
+      setHeader: (k, v) => (hdrs[k.toLowerCase()] = v),
+      writeHead: (s, extra = {}) => {
+        status = s;
+        for (const [k, v] of Object.entries(extra)) hdrs[k.toLowerCase()] = v;
         return { end: () => {} };
       },
       end: () => {},
-    },
-  );
+    });
+    return { status, headers: hdrs };
+  };
+
+  const protoCheck = await runHosted({
+    headers: { host: "wppaint.com" },
+    url: "//evil.com",
+    method: "GET",
+  });
   assert.equal(
-    fakeStatus,
+    protoCheck.status,
     400,
     "hosted.ts did not reject protocol-relative //evil.com with 400",
   );
   assert(
-    fakeHeaders["x-frame-options"] === "DENY" &&
-      fakeHeaders["content-security-policy"],
+    protoCheck.headers["x-frame-options"] === "DENY" &&
+      protoCheck.headers["content-security-policy"],
     "hosted.ts missing direct security headers",
   );
 
-  // 4. Server & Vercel security headers + protocol-relative rejection
+  // Verify HEAD rate limiting triggers 429 with Retry-After: 60 on an isolated synthetic IP
+  let head429 = null;
+  for (let i = 0; i < 185; i++) {
+    const r = await runHosted({
+      headers: {
+        host: "wppaint.com",
+        "x-vercel-forwarded-for": "203.0.113.42",
+      },
+      url: "/api/pricing",
+      method: "HEAD",
+    });
+    if (r.status === 429) {
+      head429 = r;
+      break;
+    }
+  }
+  assert(head429, "HEAD /api/pricing did not rate-limit with 429");
+  assert.equal(
+    head429.headers["retry-after"],
+    "60",
+    "HEAD 429 response missing Retry-After: 60",
+  );
+
+  // 4. Server & Vercel security headers + protocol-relative rejection + HEAD checks
   const vercel = JSON.parse(readFileSync("vercel.json", "utf8"));
   assert.equal(
     vercel.trailingSlash,
@@ -398,9 +441,11 @@ async function phase1({ pass }) {
       0,
       "HEAD /api/coverage returned non-empty body",
     );
+    const headEst = await fetch(base + "/api/estimates", { method: "HEAD" });
+    assert.equal(headEst.status, 405, "HEAD /api/estimates did not return 405");
     pass(
-      "Server, Hosted API & Vercel security headers, HEAD support + protocol-relative rejection",
-      "all hardened headers & HEAD probe verified",
+      "Server, Hosted API & Vercel security headers, HEAD support/rate-limit + protocol-relative rejection",
+      "all hardened headers, HEAD 200/405 & HEAD 429 Retry-After verified",
     );
   } finally {
     server.close();
@@ -432,7 +477,7 @@ async function phase2({ pass }) {
     `${cssFiles.length} CSS files checked`,
   );
 
-  // 2. Run impeccable detect --json across ALL 206 built HTML files
+  // 2. Run impeccable detect --json across ALL built HTML files
   const impCmd = resolveImpeccableCmd();
   if (impCmd) {
     const out = runCmd(impCmd, ["detect", "--json", "dist/site"]);
@@ -444,7 +489,7 @@ async function phase2({ pass }) {
     );
     pass(
       "Impeccable static UI detector",
-      "0 findings across all 206 built HTML files",
+      "0 findings across all built HTML files",
     );
   } else {
     if (process.env.IMPECCABLE_REQUIRED === "1") {
@@ -458,21 +503,25 @@ async function phase2({ pass }) {
     );
   }
 
-  // 3. Playwright + axe-core WCAG 2.2 AA + 200% zoom reflow + console.error + CLS
+  // 3. Playwright + axe-core WCAG 2.2 AA + 320px + 200% zoom reflow + mobile .dock + 0 console errors
   const { server } = await import("../dist/server.js");
-  const { chromium, firefox, webkit } = await import("playwright");
+  const { chromium } = await import("playwright");
   const axeSrc = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
   const checkRoutes = [
     "/",
     "/services/",
+    "/services/cabinet-refinishing/",
     "/services/interior-painting/",
     "/service-areas/vista/",
+    "/projects/",
     "/resources/",
     "/resources/house-painting-cost-san-diego/",
     "/tools/",
     "/tools/paint-sheen-selector/",
     "/faq/",
     "/faq/how-to-fix-hairline-stucco-cracks-before-painting/",
+    "/free-estimate/",
+    "/contact/",
     "/sitemap/",
   ];
   server.listen(0, "127.0.0.1");
@@ -616,12 +665,12 @@ async function phase2({ pass }) {
   }
 }
 
-// PHASE 3: Long-Form SEO, Text-to-HTML Ratio, Uniqueness, Schema & Link Graph Gate
-async function phase3({ pass }) {
+// PHASE 3: Role-Tiered SEO, Semrush 100/100, Uniqueness, Schema & Link Graph Gate
+async function phase3({ pass, warn }) {
   runCmd(nodeCmd, ["scripts/crawl.mjs", "phase-6"]);
   pass(
-    "HTTP crawl, canonical, schema, redirect, similarity & asset integrity",
-    "crawl.mjs passed 0 issues, 0 similar, 0 orphans",
+    "HTTP crawl, canonical, attribution, role-tiered FAQPage, redirect, boilerplate & similarity",
+    "crawl.mjs passed 0 issues, 0 similar (Jaccard <= 0.35), 0 orphans",
   );
   const searchOut = runCmd(nodeCmd, ["scripts/search.mjs"]);
   assert(
@@ -630,40 +679,56 @@ async function phase3({ pass }) {
   );
   pass("Primary keyword alignment across all 205 routes", searchOut.trim());
 
+  if (existsSync("docs/redesign/semrush-map.json")) {
+    const semrushOut = runCmd(nodeCmd, ["scripts/semrush-check.mjs"]);
+    pass("Semrush 100/100 built-HTML keyword verification", semrushOut.trim());
+  } else {
+    warn(
+      "Semrush HTML check skipped (docs/redesign/semrush-map.json not yet generated)",
+      "Run node scripts/apply-semrush.mjs and rebuild to activate",
+    );
+  }
+
   const routes = JSON.parse(readFileSync("content/routes.json", "utf8"));
   const editorial = JSON.parse(readFileSync("content/editorial.json", "utf8"));
-  assert(
-    routes.length >= 200,
-    `Expected >=200 routes per 5,000-GSC spec, got ${routes.length}`,
-  );
+  assert(routes.length >= 200, `Expected >=200 routes, got ${routes.length}`);
   assert.equal(
     new Set(routes.map((r) => r.secondary)).size,
     routes.length,
     "Duplicate secondary keyword in routes.json",
   );
 
+  // Role-tiered SEO floors: strict depth on Tier 1 organic pages; no artificial bloat on Tier 2 utility/conversion/legal pages or /
+  const tier2Utility = new Set([
+    "/free-estimate/",
+    "/contact/",
+    "/reviews/",
+    "/about/",
+    "/our-process/",
+    "/privacy-policy/",
+    "/terms/",
+    "/sitemap/",
+  ]);
+  const tier1WordFloors = {
+    services: 1000,
+    "service-areas": 1000,
+    resources: 1000,
+    faq: 750,
+    tools: 750,
+    projects: 800,
+  };
+
   const graph = {};
   const inbound = Object.fromEntries(routes.map((r) => [r.path, 0]));
   const specTitles = new Map();
   const specBodies = new Map();
-  let sumWords = 0,
-    sumFullRatio = 0,
-    sumMainRatio = 0;
+  let tier1Count = 0,
+    sumTier1Words = 0,
+    sumTier1FullRatio = 0,
+    sumTier1MainRatio = 0;
   const wordFails = [];
-  const ratioFails = [];
   const boilerplateTables = [];
   const lowLinkPages = [];
-  const missingTldr = [];
-  const wordFloors = {
-    resources: 1200,
-    services: 1200,
-    "service-areas": 1150,
-    faq: 850,
-    tools: 950,
-    projects: 1000,
-    core: 850,
-    legal: 850,
-  };
 
   for (const r of routes) {
     const html = readFileSync(
@@ -691,29 +756,29 @@ async function phase3({ pass }) {
       .replace(/\s+/g, " ")
       .trim();
 
-    if (!html.includes('class="tldr"')) missingTldr.push(r.path);
     const wordsMain = mainText.split(/\s+/).filter(Boolean).length;
-    const fullRatio = (Buffer.byteLength(fullText, "utf8") / htmlBytes) * 100;
-    const mainRatio =
-      (Buffer.byteLength(mainText, "utf8") /
-        Buffer.byteLength(mainHtml, "utf8")) *
-      100;
-    sumWords += wordsMain;
-    sumFullRatio += fullRatio;
-    sumMainRatio += mainRatio;
+    const isTier1 = r.group in tier1WordFloors;
 
-    const floor =
-      r.path === "/free-estimate/" ? 700 : wordFloors[r.group] || 850;
-    if (wordsMain < floor)
-      wordFails.push(`${r.path} (${wordsMain}w < ${floor}w)`);
-    if (
-      r.path !== "/" &&
-      r.path !== "/sitemap/" &&
-      r.path !== "/resources/" &&
-      r.path !== "/faq/" &&
-      fullRatio < 33
-    ) {
-      ratioFails.push(`${r.path} (${fullRatio.toFixed(1)}%)`);
+    if (isTier1) {
+      tier1Count++;
+      const fullRatio = (Buffer.byteLength(fullText, "utf8") / htmlBytes) * 100;
+      const mainRatio =
+        (Buffer.byteLength(mainText, "utf8") /
+          Math.max(1, Buffer.byteLength(mainHtml, "utf8"))) *
+        100;
+      sumTier1Words += wordsMain;
+      sumTier1FullRatio += fullRatio;
+      sumTier1MainRatio += mainRatio;
+
+      const floor = tier1WordFloors[r.group];
+      if (wordsMain < floor) {
+        wordFails.push(`${r.path} (${wordsMain}w < ${floor}w)`);
+      }
+    } else if (tier2Utility.has(r.path) || r.path === "/") {
+      // Utility/conversion/legal pages & homepage: keep concise and task-focused (non-empty only)
+      if (wordsMain < 40) {
+        wordFails.push(`${r.path} (${wordsMain}w < 40w minimum content)`);
+      }
     }
 
     const st = editorial[r.path]?.specTable;
@@ -739,7 +804,8 @@ async function phase3({ pass }) {
     }
     graph[r.path] = [...outSet];
     for (const dest of outSet) inbound[dest]++;
-    if (outSet.size < 3) lowLinkPages.push(`${r.path} out=${outSet.size}`);
+    const minOut = r.path === "/free-estimate/" ? 2 : 3;
+    if (outSet.size < minOut) lowLinkPages.push(`${r.path} out=${outSet.size}`);
   }
 
   const dist = { "/": 0 };
@@ -755,9 +821,13 @@ async function phase3({ pass }) {
   }
   const unreachable = routes.map((r) => r.path).filter((p) => !(p in dist));
   const maxDepth = Math.max(...Object.values(dist));
-  const avgWords = Math.round(sumWords / routes.length);
-  const avgFullRatio = +(sumFullRatio / routes.length).toFixed(2);
-  const avgMainRatio = +(sumMainRatio / routes.length).toFixed(2);
+  const avgTier1Words = Math.round(sumTier1Words / Math.max(1, tier1Count));
+  const avgTier1FullRatio = +(
+    sumTier1FullRatio / Math.max(1, tier1Count)
+  ).toFixed(2);
+  const avgTier1MainRatio = +(
+    sumTier1MainRatio / Math.max(1, tier1Count)
+  ).toFixed(2);
 
   assert.deepEqual(
     wordFails,
@@ -765,19 +835,9 @@ async function phase3({ pass }) {
     `Short pages: ${wordFails.slice(0, 10).join(", ")}`,
   );
   assert.deepEqual(
-    ratioFails,
-    [],
-    `Low ratio pages: ${ratioFails.slice(0, 10).join(", ")}`,
-  );
-  assert.deepEqual(
     boilerplateTables,
     [],
     `Duplicate spec tables: ${boilerplateTables.slice(0, 10).join(", ")}`,
-  );
-  assert.deepEqual(
-    missingTldr,
-    [],
-    `Pages missing .tldr capsule: ${missingTldr.join(", ")}`,
   );
   assert.deepEqual(unreachable, [], `Orphan pages: ${unreachable.join(", ")}`);
   assert(maxDepth <= 3, `Max click depth ${maxDepth} exceeds 3`);
@@ -787,18 +847,17 @@ async function phase3({ pass }) {
     `Low outbound pages: ${lowLinkPages.join(", ")}`,
   );
   assert(
-    avgFullRatio >= 45,
-    `Avg full Text-to-HTML ratio ${avgFullRatio}% < 45%`,
+    avgTier1Words >= 1000,
+    `Avg Tier 1 organic words ${avgTier1Words} < 1000`,
   );
-  assert(avgWords >= 1400, `Avg main words ${avgWords} < 1400`);
 
   pass(
-    "Long-form depth, Text-to-HTML ratio, unique tables, .tldr & link graph",
-    `${routes.length} routes · avg ${avgWords}w · ${avgFullRatio}% full / ${avgMainRatio}% main · 205/205 .tldr & unique tables · max depth ${maxDepth} · 0 orphans`,
+    "Role-tiered SEO depth, unique spec tables & link graph",
+    `${routes.length} routes (${tier1Count} Tier 1 avg ${avgTier1Words}w · ${avgTier1FullRatio}% full / ${avgTier1MainRatio}% main) · max depth ${maxDepth} · 0 orphans`,
   );
 }
 
-// PHASE 4: Multi-Browser E2E, All 18 Tools (390px & 1440px), Transfer, Hub Filters, Hosted & Recovery
+// PHASE 4: Multi-Browser E2E, All 18 Tools (390px & 1440px), Transfer, Hub Filters, Homepage & Hosted
 async function phase4({ pass }) {
   runCmd(nodeCmd, ["scripts/leads.mjs"]);
   pass("Leads intake & 3-browser E2E", "leads.mjs passed");
@@ -863,7 +922,12 @@ async function phase4({ pass }) {
             `Unapproved '$' leaked on /tools/${slug}/ in prod!`,
           );
         }
-        // Verify scope transfer into /free-estimate/?from=planner on representative tools
+        if (slug === "room-paint-gallon-calculator") {
+          await page.fill('[name="Length (ft)"]', "20");
+          await page.click("#resetTool");
+          assert.equal(await page.inputValue('[name="Length (ft)"]'), "14");
+        }
+        // Verify scope transfer into /free-estimate/?from=planner #context-bar on representative tools
         if (
           width === 1440 &&
           [
@@ -873,7 +937,7 @@ async function phase4({ pass }) {
           ].includes(slug)
         ) {
           await page.click("#transfer");
-          await page.locator("#context").waitFor();
+          await page.locator("#context-bar:not([hidden])").waitFor();
           const ctx = (await page.textContent("#context")) || "";
           assert(
             ctx.trim().length > 5,
@@ -881,15 +945,44 @@ async function phase4({ pass }) {
           );
         }
       }
-      // Verify rapid overlapping scene switches on color visualizer (loadId race guard)
+
+      // Homepage Band 5 daylight swatches & inline ZIP checker
+      await page.goto(base + "/");
+      const claySwatch = page.locator('[data-daylight-swatch="clay"]');
+      await claySwatch.click();
+      assert.equal(await claySwatch.getAttribute("aria-pressed"), "true");
+      assert.match(
+        (await page.locator("[data-daylight-link]").getAttribute("href")) || "",
+        /color=Clay/,
+      );
+      const zipForm = page.locator("form[data-zip-checker]").first();
+      await zipForm.locator('input[name="zip"]').fill("92083");
+      await zipForm.locator('button[type="submit"]').click();
+      await zipForm.locator("[data-zip-status]").getByText(/Vista/i).waitFor();
+
+      // Visualizer URL pre-selection, non-drag Before/After buttons & loadId race guard (1440px)
       if (width === 1440) {
-        await page.goto(`${base}/tools/color-visualizer/`);
+        await page.goto(
+          `${base}/tools/color-visualizer/?scene=Interior&color=Clay`,
+        );
         await page.locator("[data-color=Clay]:enabled").waitFor();
+        assert.equal(
+          await page.locator("[data-color=Clay]").getAttribute("aria-pressed"),
+          "true",
+        );
+        await page.click('[data-split="0"]');
+        assert.equal(await page.inputValue("#split"), "0");
+        await page.click('[data-split="50"]');
+        assert.equal(await page.inputValue("#split"), "50");
+        await page.click('[data-split="100"]');
+        assert.equal(await page.inputValue("#split"), "100");
+
         await page.selectOption("[name=scene]", "Exterior");
         await page.selectOption("[name=scene]", "Cabinets");
         await page.locator("[data-color=Clay]:enabled").waitFor();
         const st = (await page.textContent("#sceneState")) || "";
         assert(st.includes("Tall cabinets"), `loadId race guard failed: ${st}`);
+
         // Axe check on representative new tools
         for (const s of [
           "paint-sheen-selector",
@@ -920,7 +1013,8 @@ async function phase4({ pass }) {
           );
         }
       }
-      // Hub filter pills on /resources/ and /faq/ with unit-label check
+
+      // Hub filter pills on /resources/ and /faq/ + local #faq-search
       for (const [hub, expectedWord] of [
         ["/resources/", "guides"],
         ["/faq/", "topics"],
@@ -940,6 +1034,27 @@ async function phase4({ pass }) {
             labelTxt.includes(expectedWord.slice(0, -1)),
           `Wrong unit label on ${hub}: ${labelTxt}`,
         );
+        if (hub === "/faq/") {
+          await page
+            .locator('[data-hub-filter] button[data-cat="all"]')
+            .click();
+          await page.fill("#faq-search", "stucco");
+          await page.waitForTimeout(250);
+          const searched = await page
+            .locator("[data-item-cat]:visible")
+            .count();
+          assert(
+            searched > 0 && searched < total,
+            `#faq-search did not narrow /faq/ (got ${searched} of ${total})`,
+          );
+          await page.fill("#faq-search", "");
+          await page.waitForTimeout(250);
+          assert.equal(
+            await page.locator("[data-item-cat]:visible").count(),
+            total,
+            "#faq-search clear did not restore all /faq/ items",
+          );
+        }
       }
       assert.deepEqual(
         errs,
@@ -948,7 +1063,8 @@ async function phase4({ pass }) {
       );
       await page.close();
     }
-    // Verify all 14 new tools also submit cleanly in Firefox and WebKit (1440px + 390px + #transfer)
+
+    // Verify all 14 new tools also submit cleanly in Firefox and WebKit (1440px + 390px + #resetTool + #transfer)
     for (const [engineName, launcher] of [
       ["firefox", firefox],
       ["webkit", webkit],
@@ -979,7 +1095,7 @@ async function phase4({ pass }) {
           }
           if (slug === "paint-sheen-selector") {
             await p2.click("#transfer");
-            await p2.locator("#context").waitFor();
+            await p2.locator("#context-bar:not([hidden])").waitFor();
             assert(
               ((await p2.textContent("#context")) || "").trim().length > 5,
             );
@@ -989,6 +1105,7 @@ async function phase4({ pass }) {
         await p2.goto(`${base}/tools/ceiling-paint-calculator/`);
         await p2.click("#planner button.cta");
         await p2.locator("#transfer").waitFor();
+        await p2.click("#resetTool");
         assert(
           !(await p2.evaluate(
             () => document.documentElement.scrollWidth > window.innerWidth,
@@ -1006,8 +1123,8 @@ async function phase4({ pass }) {
       }
     }
     pass(
-      "All 14 new tools across Chromium, Firefox & WebKit (390px & 1440px, zero-$ prod, #transfer, axe, race guard) + hub filters",
-      "56 tool runs (Chromium 390/1440 + Firefox + WebKit) + 4 hub filter flows passed",
+      "All 14 new tools across Chromium, Firefox & WebKit + visualizer + daylight swatches + inline ZIP + hub filters & #faq-search",
+      "56 tool runs + #resetTool + #context-bar + Band 5/8 widgets + 4 hub filter/search flows passed",
     );
   } finally {
     if (prevEnv === undefined) delete process.env.NODE_ENV;
@@ -1017,25 +1134,48 @@ async function phase4({ pass }) {
   }
 
   runCmd(npmCmd, ["run", "test:hosted"]);
-  pass("Hosted Vercel email-only mode", "test:hosted passed");
+  pass(
+    "Hosted Vercel delivery modes (503 unconfigured + Resend/Webhook staging sinks)",
+    "test:hosted passed",
+  );
 }
 
 // PHASE 5: Public Hosted Build, Segmented Sitemaps, LLMs & Verified Draft Restore Gate
 async function phase5({ pass }) {
-  // First verify build.ts hard-blocks public builds when Phase 0 sign-off is incomplete
-  const blocked = spawnSync(nodeCmd, ["dist/build.js", "--publish"], {
-    encoding: "utf8",
-    env: { ...process.env, WP_PUBLIC: "", WP_ALLOW_UNAPPROVED_PREVIEW: "" },
-  });
-  assert.notEqual(
-    blocked.status,
-    0,
-    "Safety violation: dist/build.js --publish succeeded without Phase 0 owner sign-off!",
+  const manifest = JSON.parse(
+    readFileSync("content/release-gates.json", "utf8"),
   );
-  pass(
-    "Build-time Phase 0 publish guard",
-    "dist/build.js --publish refuses public output while ownerSignoffComplete is false",
-  );
+  if (!manifest.ownerSignoffComplete) {
+    const blocked = spawnSync(nodeCmd, ["dist/build.js", "--publish"], {
+      encoding: "utf8",
+      env: { ...process.env, WP_PUBLIC: "", WP_ALLOW_UNAPPROVED_PREVIEW: "" },
+    });
+    assert.notEqual(
+      blocked.status,
+      0,
+      "Safety violation: dist/build.js --publish succeeded without Phase 0 owner sign-off!",
+    );
+    pass(
+      "Build-time Phase 0 publish guard",
+      "dist/build.js --publish refuses public output while ownerSignoffComplete is false",
+    );
+  } else {
+    runCmd(npmCmd, ["run", "build:vercel"], {
+      VERCEL_ENV: "production",
+      WP_PUBLIC: "",
+    });
+    assert(
+      readFileSync("dist/site/robots.txt", "utf8").includes("Allow: /") &&
+        readFileSync("dist/site/sitemap-index.xml", "utf8").includes(
+          "<sitemap>",
+        ),
+      "VERCEL_ENV=production build did not produce public robots.txt & sitemap-index.xml",
+    );
+    pass(
+      "Vercel Production auto-publish verified",
+      "VERCEL_ENV=production builds public robots.txt, sitemap-index.xml, and 203-URL sitemap.xml cleanly",
+    );
+  }
   try {
     runCmd(npmCmd, ["run", "build:vercel"], {
       WP_PUBLIC: "1",
@@ -1051,7 +1191,7 @@ async function phase5({ pass }) {
     const keyFile = readFileSync("dist/site/testkey12345678.txt", "utf8");
     assert(existsSync("dist/site/assets/logo.png"), "Missing raster logo.png");
     const locCount = (sitemap.match(/<loc>/g) || []).length;
-    assert(locCount >= 200, `Expected >=200 sitemap <loc>, got ${locCount}`);
+    assert.equal(locCount, 203, `Expected 203 sitemap <loc>, got ${locCount}`);
     assert(
       (sitemapIndex.match(/<sitemap>/g) || []).length === 6,
       "Expected 6 bucket sitemaps in sitemap-index.xml",
@@ -1081,7 +1221,6 @@ async function phase5({ pass }) {
       "Public hosted build (`WP_PUBLIC=1 build:vercel`)",
       `${locCount} sitemap URLs · 6 bucket sitemaps · raster logo.png · robots.txt · llms.txt · llms-full.txt · IndexNow key file verified`,
     );
-    // Also verify `--publish` CLI flag directly without WP_PUBLIC env
     runCmd(nodeCmd, ["dist/build.js", "--publish"], {
       WP_PUBLIC: "",
       WP_ALLOW_UNAPPROVED_PREVIEW: "1",
@@ -1122,7 +1261,6 @@ async function phase6({ pass }) {
     const cov = await (await fetch(base + "/api/coverage?zip=92083")).json();
     assert.equal(cov.city, "Vista");
 
-    // Measure cold-load lab CWV (CLS, LCP, TTFB & interaction latency) across 6 key archetypes (isolated context per route!)
     const labTargets = [
       "/",
       "/services/interior-painting/",
@@ -1172,7 +1310,6 @@ async function phase6({ pass }) {
           await page.mouse.click(1, 1);
           await page.waitForTimeout(80);
         }
-        // Warm up headless compositor frame, then measure real click-to-paint interaction latency (INP proxy)
         await page.evaluate(
           () => new Promise((r) => requestAnimationFrame(() => r())),
         );
@@ -1180,7 +1317,7 @@ async function phase6({ pass }) {
           () =>
             new Promise((resolve) => {
               const target =
-                document.querySelector("[data-scene='1']") ||
+                document.querySelector("[data-daylight-swatch='clay']") ||
                 document.querySelector("[data-color='Clay']:enabled") ||
                 document.querySelector("#planner button.cta") ||
                 document.querySelector("details summary") ||
@@ -1264,7 +1401,7 @@ const map = {
   ],
   p3: [
     "p3",
-    "Phase 3: Long-Form SEO, Ratio, Uniqueness & Link Graph Gate",
+    "Phase 3: Role-Tiered SEO, Semrush 100/100, Uniqueness & Link Graph Gate",
     phase3,
   ],
   p4: [

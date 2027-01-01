@@ -1,7 +1,9 @@
-import { book, renderParagraphs, shot, tldrBox } from "./editorial.js";
+import { heroPicture, mediaManifest, picture } from "./editorial.js";
 
 export const isPublic =
-  process.argv.includes("--publish") || process.env.WP_PUBLIC === "1";
+  process.argv.includes("--publish") ||
+  process.env.WP_PUBLIC === "1" ||
+  (process.env.VERCEL_ENV === "production" && process.env.WP_PUBLIC !== "0");
 
 export const esc = (v: string) =>
   v
@@ -48,80 +50,38 @@ export const homeFaqs: { q: string; a: string; id: string; extra?: string }[] =
     {
       id: "budget",
       q: "What affects painting cost in Vista and North County San Diego?",
-      a: "Start with the number of rooms or buildings, wall height, surface condition, and the prep required before primer. Stucco patching, coastal salt-air washing, high two-story access, and multi-coat color changes affect labor time more than floor area alone.",
-      extra: `<a class="cta" href="/tools/painting-cost-calculator/">Estimate project scope ${icon("arrow")}</a>`,
-    },
-    {
-      id: "projects",
-      q: "Can I see examples of similar North County painting projects?",
-      a: "The photographs on this site illustrate property types and surface details. Tell us your city, property type, and substrate so we can share relevant references and comparable project examples.",
-      extra: `<a href="mailto:info@wppaint.com?subject=Project%20examples">Ask for project examples ${icon("arrow")}</a>`,
+      a: "Wall height, surface condition, and prep work drive project cost more than floor area alone. Stucco crack repairs, coastal salt washing, cabinet degreasing, two-story access, and major color changes all affect labor time and primer coats.",
+      extra: `<a class="overview" href="/tools/painting-cost-calculator/">Estimate project scope ${icon("arrow")}</a>`,
     },
     {
       id: "areas",
-      q: "Is my property in West Pacific Painting's service area?",
-      a: "We are based in Vista, CA and work across coastal and inland North County San Diego — including Oceanside, Carlsbad, San Marcos, Escondido, Encinitas, Poway, Rancho Bernardo, and nearby communities. Check your ZIP code or call to confirm.",
-      extra: `<a href="/tools/service-area-checker/">Check your ZIP code ${icon("arrow")}</a>`,
+      q: "Which North County cities does West Pacific Painting serve?",
+      a: "We are based in Vista, CA and paint across 18 coastal and inland North County communities, including Oceanside, Carlsbad, San Marcos, Escondido, Encinitas, Poway, Rancho Bernardo, Solana Beach, and Del Mar.",
+      extra: `<a class="overview" href="/tools/service-area-checker/">Check your ZIP code ${icon("arrow")}</a>`,
     },
     {
       id: "checklist",
-      q: "What should I have ready before requesting a painting estimate?",
-      a: "List the rooms, exterior elevations, or buildings in scope, plus any peeling paint, hairline stucco cracks, or drywall patches you want addressed. Note HOA approval deadlines, business operating hours, or target dates. Photos are optional.",
-    },
-    {
-      id: "samples",
-      q: "How should I compare paint colors in Southern California light?",
-      a: "Coastal marine-layer light in the morning shifts dramatically under bright afternoon sun. View physical brushed samples beside your existing trim, counters, or roof tile in morning, midday, and evening indoor light before finalizing colors.",
-    },
-    {
-      id: "about",
-      q: "Who is West Pacific Painting Inc. and what license do you hold?",
-      a: "West Pacific Painting Inc. is a Vista-based residential, commercial, and HOA painting contractor licensed in California under CSLB #1134028. Call or text (760) 421-3216 Monday–Friday 8 am–6 pm or Saturday 9 am–5 pm Pacific.",
+      q: "What should I have ready before requesting an estimate?",
+      a: "List the rooms, exterior walls, cabinets, or buildings you want painted and note any peeling paint, hairline stucco cracks, or HOA deadlines. You do not need final paint colors chosen before a walkthrough.",
     },
     {
       id: "voc",
-      q: "Do you use California low-VOC coatings compliant with San Diego air rules?",
-      a: "Yes. Architectural coatings applied across San Diego County follow SDAPCD Rule 67.0.1 VOC limits. Low- and zero-VOC acrylics and waterborne enamels keep indoor odor low for occupied homes, offices, retail spaces, and condominium hallways.",
+      q: "Do you use California low-VOC coatings for occupied homes and workplaces?",
+      a: "Yes. Every interior and exterior coating follows San Diego County SDAPCD Rule 67.0.1 VOC limits, keeping odor low for occupied homes, offices, retail spaces, and condominium hallways.",
     },
     {
-      id: "coastal-inland",
-      q: "How does coastal painting in Carlsbad or Encinitas differ from inland Vista or Escondido?",
-      a: "Properties west of Interstate 5 deal with salt-mist residue, marine-layer morning moisture, and osmotic blistering risks, requiring salt-neutralizing washes and midday recoat windows. Inland Vista, San Marcos, Escondido, and Poway face intense UV radiation and daily thermal stucco expansion, prioritizing alkali-resistant priming and UV-stable pigments.",
+      id: "references",
+      q: "How can I verify licensing and ask for comparable references?",
+      a: "West Pacific Painting Inc. holds active California CSLB C-33 License #1134028. Call (760) 421-3216 or reach us through our contact page with your property type so we can share relevant references.",
+      extra: `<a class="overview" href="/contact/">Request project references ${icon("arrow")}</a>`,
     },
   ];
 
-const properties = [
-  [
-    "home",
-    "Homes",
-    "White stucco home with a tiled roof and turquoise trim",
-    "Residential painting",
-    "Interior walls, ceilings, cabinets, trim, and sun- or salt-exposed stucco exteriors planned room by room.",
-  ],
-  [
-    "office",
-    "Businesses",
-    "Office reception with teal walls and glass partitions",
-    "Commercial painting",
-    "Offices, retail storefronts, and warehouses phased around operating hours with low-VOC coatings and clean handoffs.",
-  ],
-  [
-    "community",
-    "HOAs",
-    "Palms alongside white apartment balconies",
-    "HOA painting",
-    "Multi-building exteriors, shared corridors, and unit turnovers backed by clear scopes, color mock-ups, and resident notice schedules.",
-  ],
-];
-
-const photo = ([id, , alt]: string[], wide = false, idx = 0) =>
-  `<picture><source media="(max-width:799px)" srcset="/assets/${id}-760.webp"><img width="760" height="507" src="/assets/${id}-760.webp" srcset="/assets/${id}-760.webp 760w, /assets/${id}-1920.webp 1920w" sizes="${wide ? "(max-width:799px) 92vw, 50vw" : "34vw"}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'} alt="${esc(alt)}"></picture>`;
-
 const footerLinks = `<section class="wrap directory" aria-label="Site directory">
-<div><p class="dir-title">Painting services</p><a href="/services/">All 18 painting services</a><a href="/services/interior-painting/">Interior painting</a><a href="/services/exterior-painting/">Exterior painting</a><a href="/services/cabinet-refinishing/">Cabinet refinishing</a><a href="/services/stucco-painting/">Stucco painting</a><a href="/services/commercial-hoa-painting/">HOA &amp; commercial painting</a></div>
+<div><p class="dir-title">Painting services</p><a href="/services/">All 18 painting services</a><a href="/services/interior-painting/">Interior painting</a><a href="/services/exterior-painting/">Exterior painting</a><a href="/services/cabinet-refinishing/">Cabinet refinishing</a><a href="/services/stucco-painting/">Stucco painting</a><a href="/services/commercial-hoa-painting/">Commercial &amp; HOA painting</a></div>
 <div><p class="dir-title">North County areas</p><a href="/service-areas/">All 18 service areas</a><a href="/service-areas/vista/">Vista, CA (HQ)</a><a href="/service-areas/carlsbad/">Carlsbad, CA</a><a href="/service-areas/oceanside/">Oceanside, CA</a><a href="/service-areas/encinitas/">Encinitas, CA</a><a href="/service-areas/san-marcos/">San Marcos, CA</a></div>
-<div><p class="dir-title">Planning tools &amp; guides</p><a href="/tools/">All 18 planning tools</a><a href="/resources/">All 50 painting guides</a><a href="/faq/">80+ diagnostic Q&amp;As</a><a href="/tools/painting-cost-calculator/">Painting cost calculator</a><a href="/tools/paint-quantity-calculator/">Paint quantity calculator</a><a href="/tools/color-visualizer/">Color visualizer</a></div>
-<div><p class="dir-title">Company &amp; support</p><a href="/about/">About West Pacific</a><a href="/our-process/">Our process</a><a href="/projects/">Project scope studies</a><a href="/reviews/">Reviews &amp; references</a><a href="/contact/">Contact us</a><a href="/sitemap/">HTML sitemap</a></div></section>`;
+<div><p class="dir-title">Planning tools &amp; guides</p><a href="/tools/">All 18 painting tools</a><a href="/tools/painting-cost-calculator/">Painting cost calculator</a><a href="/tools/paint-quantity-calculator/">Paint quantity calculator</a><a href="/tools/color-visualizer/">Color visualizer</a><a href="/resources/">All 50 painting guides</a><a href="/faq/">Painting Q&amp;As</a></div>
+<div><p class="dir-title">Company &amp; support</p><a href="/about/">About West Pacific</a><a href="/our-process/">Our process</a><a href="/projects/">Painting ideas</a><a href="/reviews/">Reviews &amp; references</a><a href="/contact/">Contact us</a><a href="/sitemap/">Site directory</a></div></section>`;
 
 export function fullTitle(heading: string) {
   return heading.includes("West Pacific")
@@ -149,6 +109,7 @@ export function layout(
     return `<a href="${esc(href)}"${active ? ' aria-current="page"' : ""}>${esc(text)}</a>`;
   };
   const toolsActive = currentPath.startsWith("/tools/");
+  const hideDock = form || currentPath === "/contact/";
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -162,107 +123,300 @@ export function layout(
 ${
   form
     ? `${phone}<a class="exit" href="/">Exit ${icon("close")}</a>`
-    : `
-<button id="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu ${icon("menu")}</button>
-<nav id="navigation" aria-label="Main">${navLink("/services/", "Services")}${navLink("/service-areas/", "Areas")}${navLink("/resources/", "Guides")}${navLink("/projects/", "Projects")}${navLink("/about/", "About")}
-<details id="tools"><summary${toolsActive ? ' class="active"' : ""}>Tools ${icon("down")}</summary><div><a href="/tools/">All 18 painting tools</a><a href="/tools/painting-cost-calculator/">Painting cost calculator</a><a href="/tools/color-visualizer/">Color visualizer</a><a href="/tools/paint-quantity-calculator/">Paint quantity calculator</a><a href="/tools/paint-sheen-selector/">Paint sheen selector</a><a href="/tools/service-area-checker/">ZIP coverage checker</a></div></details>
-${phone}${start()}</nav>`
+    : `<button id="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu ${icon("menu")}</button>
+<nav id="navigation" aria-label="Main">${navLink("/services/", "Services")}${navLink("/service-areas/", "Areas")}${navLink("/projects/", "Painting ideas")}${navLink("/resources/", "Guides")}<div class="nav-drop" id="tools"><button id="tools-btn" type="button" aria-expanded="false" aria-controls="tools-panel"${toolsActive ? ' class="active"' : ""}>Tools ${icon("down")}</button><div id="tools-panel" class="drop-panel" hidden><a href="/tools/painting-cost-calculator/">Painting cost calculator</a><a href="/tools/paint-quantity-calculator/">Paint quantity calculator</a><a href="/tools/color-visualizer/">Color visualizer</a><a href="/tools/paint-sheen-selector/">Paint sheen selector</a><a href="/tools/service-area-checker/">ZIP coverage checker</a><a class="drop-all" href="/tools/">All painting tools</a></div></div>${navLink("/about/", "About")}${phone}${start()}</nav>`
 }
 </div></header>
 <main id="main" tabindex="-1">${body}</main>
-<footer>${form ? "" : footerLinks}<div class="wrap foot-bar"><strong>West Pacific Painting Inc.</strong>${phone}<a href="mailto:info@wppaint.com">info@wppaint.com</a><span>CSLB #1134028 · Vista, CA · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a></span></div></footer>
-${form ? "" : `<aside class="dock" aria-label="Quick contact" hidden>${phone}${start("Free estimate")}</aside>`}
+<footer>${form ? "" : footerLinks}<div class="wrap foot-bar"><strong>West Pacific Painting Inc.</strong>${phone}<a href="mailto:info@wppaint.com">info@wppaint.com</a><span>CSLB #1134028 · Vista, CA · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a></span><a href="https://projektsvision.com" rel="noopener">Powered by Projekts</a></div></footer>
+${hideDock ? "" : `<aside class="dock" aria-label="Quick contact" hidden>${phone}${start("Free estimate")}</aside>`}
 </body></html>`;
 }
 
-export function homepage(title: string) {
-  const media = `<div class="showcase">
- ${properties.map((p, i) => `<div class="scene" ${i ? "hidden" : ""}>${photo(p, true, i)}</div>`).join("")}
- <div class="switch" role="group" aria-label="View example photos">${properties.map(([, name], i) => `<button type="button" aria-pressed="${!i}" data-scene="${i}">${esc(name)}</button>`).join("")}</div></div>`;
+const daylightOrder = ["original", "sea-glass", "warm-shell", "clay"] as const;
+
+export function homepage(title: string, zipWidget = "") {
+  const orig = mediaManifest.daylightPreviews.original;
+  const orig640 = orig.variants.find((v) => v.w === 640) || orig.variants[0];
+  const orig1024 =
+    orig.variants.find((v) => v.w === 1024) ||
+    orig.variants[orig.variants.length - 1];
+
+  const swatchButtons = daylightOrder
+    .map((key) => {
+      const p = mediaManifest.daylightPreviews[key];
+      const v640 = p.variants.find((v) => v.w === 640) || p.variants[0];
+      const v1024 =
+        p.variants.find((v) => v.w === 1024) ||
+        p.variants[p.variants.length - 1];
+      return `<button type="button" class="swatch-btn" data-daylight-swatch="${esc(key)}" data-color="${esc(p.colorName)}" data-avif640="${v640.avif}" data-avif1024="${v1024.avif}" data-webp640="${v640.webp}" data-webp1024="${v1024.webp}" data-alt="${esc(p.alt)}" aria-pressed="${key === "original" ? "true" : "false"}"><span class="sw-chip sw-${esc(key)}" aria-hidden="true"></span><span class="swatch-name">${esc(p.label)}</span></button>`;
+    })
+    .join("");
+
   const faqMarkup = homeFaqs
     .map(
       (f) =>
         `<details id="${esc(f.id)}"><summary>${esc(f.q)}${icon("down")}</summary><div class="faq-body"><p>${esc(f.a)}</p>${f.extra || ""}</div></details>`,
     )
     .join("");
-  const homeToc = `<div class="wrap"><nav class="toc" aria-label="On this page"><span>On this page:</span><a href="#services">Services</a><a href="#process-band">Process</a><a href="#coastal-standards">Coastal vs. inland</a><a href="#technical-standards">Standards</a><a href="#north-county">Service areas</a><a href="#planning-faq">FAQs</a><a href="#home-tools">Tools &amp; guides</a></nav>${tldrBox("/")}</div>`;
-  const stdLinks: [string, string][] = [
-    [
-      "/resources/exterior-paint-for-southern-california/",
-      "Southern California exterior paint guide",
-    ],
-    ["/services/interior-painting/", "Interior & cabinet standards"],
-    ["/services/commercial-painting/", "Commercial painting & COI guide"],
-    [
-      "/resources/california-davis-stirling-hoa-painting-rules/",
-      "HOA Davis-Stirling & SB-326 guide",
-    ],
-  ];
-  return `
- <section class="hero">
- <div class="wrap opening"><div class="intro"><h1>${esc(title)}</h1>
- <div><p>Interior and exterior painting for homes, businesses, and HOA communities — built on thorough prep, written scopes, and California-compliant finishes.</p>
- <div class="actions">${start()}<a class="cost" href="#budget">${icon("calc")} What affects cost?</a></div></div></div>
- ${media}</div><p class="caption">Illustrative photos of property types</p></section>
- <div class="proof"><div class="wrap"><span>${icon("license")} CSLB #1134028 (C-33)</span><span>${icon("pin")} Based in Vista, CA</span><span>${icon("check")} Homes · Commercial · HOA</span><a href="sms:+17604213216">${icon("chat")} Text (760) 421-3216</a></div></div>
- ${homeToc}
- <section class="wrap services" id="services"><div class="section-head"><h2>What are you painting?</h2><p>Choose your property type to compare surface prep, scheduling constraints, California SDAPCD low-VOC coating systems, and written scope options.</p></div>
-<div class="service-list">${properties.map(([, , , label, copy], i) => `<div class="surface-card"><h3><a href="/services/${["residential", "commercial", "hoa"][i]}-painting/">${shot(["lounge", "studio", "commons"][i], false, true)}<span class="card-title">${esc(label)} ${icon("arrow")}</span></a></h3><p>${esc(copy)}</p></div>`).join("")}</div><div class="section-foot"><a class="overview" href="/services/">Explore all 18 painting services ${icon("arrow")}</a><a class="overview" href="/about/">About West Pacific Painting ${icon("arrow")}</a><a class="overview" href="/reviews/">Reviews &amp; references ${icon("arrow")}</a><a class="overview" href="/faq/">Browse 80+ painting Q&amp;As ${icon("arrow")}</a></div></section>
-<section id="process-band" class="folio"><div class="wrap duet">${shot("plaster")}<div><h2>Before the first coat</h2><p>In bright coastal or inland North County light, unprimed drywall patches and uneven stucco texture show through fresh paint immediately. Every residential, commercial, and HOA project starts with a surface-by-surface walkthrough before pricing or priming.</p>
-<ol><li>Document stucco cracks, drywall patches, wood rot, trim wear, and surfaces that stay untouched in a clear room-by-room or elevation scope.</li><li>Verify primers and topcoats for your micro-climate — coastal salt air and marine layer west of I-5 or high-UV inland heat across Vista, Escondido, and Poway.</li><li>Compare brushed color samples beside permanent trim, cabinetry, or roof tile in morning, midday, and evening Southern California light.</li><li>Confirm room order, operating-hour or HOA notice windows, and final raking-light walkthrough sign-off before opening a can.</li></ol>
-<a class="cta" href="/our-process/">See the full painting process ${icon("arrow")}</a></div></div></section>
-<section class="wrap indices"><div class="section-head"><h2>Where finish craft makes a difference</h2><p>Compare the high-visibility surfaces where preparation, primer chemistry, and application method determine how long a coating endures in San Diego County.</p></div>
-<div class="service-list">${[
-    [
-      "blue",
-      "Kitchen cabinets",
-      "cabinet-refinishing",
-      "Degreasing, bonding primer, numbered door cataloging, and fine-finish sprayed 2K polyurethane or waterborne enamels built for daily kitchen wear.",
-    ],
-    [
-      "adobe",
-      "Stucco exteriors",
-      "stucco-painting",
-      "Salt-neutralizing wash, hairline crack patching, alkali-resistant masonry priming, and breathable 100% acrylic systems matched to sand or lace texture.",
-    ],
-    [
-      "patio",
-      "Decks and fences",
-      "deck-fence-staining",
-      "Moisture verification below 15%, mill-glaze prep, and California low-VOC penetrating stains tailored for UV-exposed redwood and cedar.",
-    ],
-  ]
-    .map(
-      ([id, heading, slug, copy]) =>
-        `<div class="surface-card"><h3><a href="/services/${esc(slug)}/">${shot(id, false, true)}<span class="card-title">${esc(heading)} ${icon("arrow")}</span></a></h3><p>${esc(copy)}</p></div>`,
-    )
-    .join(
-      "",
-    )}</div><a class="overview" href="/projects/">Browse project types &amp; finish studies ${icon("arrow")}</a></section>
-<section id="coastal-standards" class="wrap spec-panel field"><h2>Coastal vs. inland North County painting standards</h2><p>Distance from the Pacific Ocean shifts morning dew points, salt deposits, and afternoon surface temperatures across our 18-city service corridor. Compare how we adapt prep and coatings between coastal and inland jobs.</p><p class="table-hint" aria-hidden="true">Swipe table horizontally on narrow screens to compare every column.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Coastal versus inland North County painting standards"><table><thead><tr><th scope="col">Technical factor</th><th scope="col">Coastal corridor (Oceanside to Del Mar)</th><th scope="col">Inland valleys (Vista, San Marcos, Escondido, Poway)</th></tr></thead><tbody>
-<tr><th scope="row">Primary weathering threat</th><td>Marine salt mist, morning fog humidity, and corroded fasteners</td><td>Intense UV radiation, warm west-facing stucco walls, and diurnal cracking</td></tr>
-<tr><th scope="row">Pre-paint wash &amp; prep</th><td>Salt-neutralizing wash, stainless fastener spot-priming, moisture check</td><td>Chalk-binding conditioner, elastomeric hairline crack filling, texture blending</td></tr>
-<tr><th scope="row">Application timing</th><td>Midday dry windows (typically 10 am–3 pm) after marine layer burns off</td><td>Follow the shade around south/west elevations to avoid flash-drying above 95°F</td></tr>
-<tr><th scope="row">Coating &amp; LRV guidance</th><td>Breathable 100% acrylic topcoats; avoid vapor-trapping films on damp walls</td><td>UV-stable pigments and balanced LRV (45–80 on stucco) to limit thermal expansion</td></tr>
-<tr><th scope="row">Compliance &amp; approvals</th><td>Coastal Commission, Del Mar DRB, and local HOA architectural committees</td><td>HOA ARC packets, Old Escondido Article 65 historic review, and WUI wood maintenance</td></tr>
-</tbody></table></div></section>
-<section id="technical-standards" class="wrap field"><h2>${esc(book["/"]?.heading || "How we specify and protect every project")}</h2><div class="longform-grid">${(
-    book["/"]?.sections || []
-  )
-    .slice(0, 4)
-    .map(
-      (s, idx) =>
-        `<div class="sec-block"><h3>${esc(s.title)}</h3>${renderParagraphs(s.text)}<a class="overview" href="${esc(stdLinks[idx]?.[0] || "/services/")}">${esc(stdLinks[idx]?.[1] || "Read full specification")} ${icon("arrow")}</a></div>`,
-    )
-    .join("")}</div></section>
-<section id="north-county" class="wrap local-nav"><div><h2>From Vista across North County San Diego</h2><p>From marine-layer coastal neighborhoods along Highway 101 to sun-exposed inland valleys and HOA communities, explore hyper-local planning guides and confirm coverage by ZIP code. Every estimate starts with an on-site substrate inspection, moisture reading, and itemized written specification naming exact primer and topcoat systems.</p><p>Whether you are coordinating a single-family interior repaint in Carlsbad, an elastomeric stucco restoration in Escondido, or a phased multi-building HOA reserve repaint in Rancho Bernardo, our Vista crew aligns daily staging, dust containment, and HOA architectural packets before brush one touches the wall. Every scope follows California SDAPCD Rule 67.0.1 VOC limits, GA-214 drywall finish standards, and CSLB C-33 licensing requirements so homeowners, facility managers, and community boards get predictable schedules, written warranty documentation, and clean final raking-light walkthroughs across all 18 North County cities.</p>
-<div class="linklist">${["Vista", "Oceanside", "Carlsbad", "San Marcos", "Escondido", "Encinitas", "Poway", "Rancho Bernardo", "Solana Beach", "Del Mar"].map((city) => `<a href="/service-areas/${esc(city.toLowerCase().replaceAll(" ", "-"))}/">Painters in ${esc(city)}, CA ${icon("arrow")}</a>`).join("")}</div>
-<a class="cta" href="/service-areas/">See all 18 service areas ${icon("arrow")}</a></div>${shot("eaves")}</section>
 
- <section id="planning-faq" class="planning"><div class="wrap">
- <img loading="lazy" decoding="async" src="/assets/coast-760.webp" width="760" height="1140" alt="Palm trees above a coastal Southern California building">
- <div><h2>Planning your painting project</h2>
- ${faqMarkup}
- </div></div></section>`;
+  const cities = [
+    "Vista",
+    "Oceanside",
+    "Carlsbad",
+    "San Marcos",
+    "Escondido",
+    "Encinitas",
+    "Poway",
+    "Rancho Bernardo",
+    "Solana Beach",
+    "Del Mar",
+  ];
+
+  return `
+<section class="hero-bleed">
+  <div class="hero-media">${heroPicture()}</div>
+  <div class="hero-panel">
+    <div class="hero-panel-inner">
+      <h1>${esc(title)}</h1>
+      <p class="hero-lead">From kitchen cabinets to entire HOA communities, we’ll walk through what needs painting and put the scope in writing.</p>
+      <div class="actions">${start()}${phone}</div>
+      <p class="hero-proof">CSLB #1134028 (C-33) · Vista, CA · <a href="#budget">What affects cost?</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="audience-band" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What are you painting?</h2>
+      <p>Choose your property type to see included surfaces, preparation standards, and written scope options.</p>
+    </div>
+    <div class="audience-grid">
+      <a class="audience-card audience-primary" href="/services/residential-painting/">
+        ${picture("lounge", { decorative: true, maxWidth: 1024, sizes: "(max-width: 799px) 92vw, (max-width: 1280px) 52vw, 680px" })}
+        <span class="audience-copy">
+          <span class="card-title">Residential painting ${icon("arrow")}</span>
+          <span class="audience-desc">Interior rooms, kitchen cabinets, trim, and stucco exteriors planned around your home.</span>
+        </span>
+      </a>
+      <a class="audience-card" href="/services/commercial-painting/">
+        ${picture("office", { decorative: true, maxWidth: 768, sizes: "(max-width: 799px) 92vw, 36vw" })}
+        <span class="audience-copy">
+          <span class="card-title">Commercial painting ${icon("arrow")}</span>
+          <span class="audience-desc">Offices, retail, and warehouses phased around operating hours with low-VOC coatings.</span>
+        </span>
+      </a>
+      <a class="audience-card" href="/services/hoa-painting/">
+        ${picture("commons", { decorative: true, maxWidth: 768, sizes: "(max-width: 799px) 92vw, 36vw" })}
+        <span class="audience-copy">
+          <span class="card-title">HOA painting ${icon("arrow")}</span>
+          <span class="audience-desc">Multi-building exteriors and shared spaces backed by clear scopes and resident notices.</span>
+        </span>
+      </a>
+    </div>
+    <div class="section-foot">
+      <a class="overview" href="/services/">Explore all 18 painting services ${icon("arrow")}</a>
+      <a class="overview" href="/about/">About West Pacific ${icon("arrow")}</a>
+      <a class="overview" href="/reviews/">Reviews &amp; references ${icon("arrow")}</a>
+      <a class="overview" href="/faq/">Browse painting Q&amp;As ${icon("arrow")}</a>
+    </div>
+  </div>
+</section>
+
+<section class="finish-story" id="finish-story">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Look closely at the finish</h2>
+      <p>Side light across a kitchen shows every shortcut in cabinet prep. Check door edges, shaker corners, and flat panels where daily wiping tests bonding primers and cured enamel.</p>
+    </div>
+    <div class="story-grid">
+      <div class="story-main">
+        ${picture("blue", { maxWidth: 1024, sizes: "(max-width: 799px) 92vw, 56vw" })}
+        <p class="story-note">Fine-finish sprayed 2K waterborne polyurethane levels evenly across panel profiles and cures far harder than brushed wall latex.</p>
+      </div>
+      <div class="story-details">
+        <div class="story-crop">
+          ${picture("whitework", { maxWidth: 768, sizes: "(max-width: 799px) 92vw, 34vw" })}
+          <p>Degreased wood, sealed grain, and uniform satin sheen reflect kitchen daylight cleanly without brush ridges.</p>
+        </div>
+        <div class="story-crop">
+          ${picture("navy", { maxWidth: 768, sizes: "(max-width: 799px) 92vw, 34vw" })}
+          <p>Sharp cut lines where deep base colors meet light countertops, tile backsplashes, and white uppers.</p>
+        </div>
+      </div>
+    </div>
+    <div class="section-foot">
+      <a class="overview" href="/services/cabinet-refinishing/">Explore kitchen cabinet refinishing ${icon("arrow")}</a>
+      <a class="overview" href="/projects/">Browse painting ideas &amp; finish guides ${icon("arrow")}</a>
+    </div>
+  </div>
+</section>
+
+<section id="process-band" class="folio">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Before the first coat</h2>
+      <p>Clean adhesion depends on what happens before any finish can opens. Every walkthrough, prep stage, and final check is put in writing.</p>
+    </div>
+    <ol class="prep-strip">
+      <li>
+        ${picture("brush", { maxWidth: 768, sizes: "(max-width: 799px) 92vw, 30vw" })}
+        <h3>Mask &amp; protect</h3>
+        <p>Cover floors, counters, hardware, and landscaping cleanly before washing or sanding begins.</p>
+      </li>
+      <li>
+        ${picture("plaster", { maxWidth: 768, sizes: "(max-width: 799px) 92vw, 30vw" })}
+        <h3>Repair &amp; prime</h3>
+        <p>Patch stucco cracks and drywall seams, check moisture, and match primers to each bare or chalked surface.</p>
+      </li>
+      <li>
+        ${picture("sleeve", { maxWidth: 768, sizes: "(max-width: 799px) 92vw, 30vw" })}
+        <h3>Sample &amp; finish</h3>
+        <p>Confirm physical samples in room light, apply uniform low-VOC coats, and inspect under side light.</p>
+      </li>
+    </ol>
+    <a class="cta" href="/our-process/">See our painting process ${icon("arrow")}</a>
+  </div>
+</section>
+
+<section class="daylight-band" id="daylight-preview" data-daylight>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Try a color in daylight</h2>
+      <p>See how soft coastal and warm earth shades hold shadows and trim lines on a sunlit wall, then test more scenes in the full visualizer.</p>
+    </div>
+    <div class="daylight-frame">
+      <picture data-daylight-picture>
+        <source type="image/avif" srcset="${orig640.avif} 640w, ${orig1024.avif} 1024w" sizes="(max-width: 799px) 92vw, (max-width: 1280px) 78vw, 1024px">
+        <source type="image/webp" srcset="${orig640.webp} 640w, ${orig1024.webp} 1024w" sizes="(max-width: 799px) 92vw, (max-width: 1280px) 78vw, 1024px">
+        <img src="${orig1024.webp}" width="${orig.width}" height="${orig.height}" class="focal-center" loading="lazy" decoding="async" alt="${esc(orig.alt)}">
+      </picture>
+    </div>
+    <div class="daylight-bar">
+      <div class="swatch-row" role="group" aria-label="Preview wall paint colors">${swatchButtons}</div>
+      <div class="daylight-meta">
+        <p class="daylight-status" role="status" data-daylight-status>Showing Original warm white wall. Always check a physical brushed sample in room light.</p>
+        <a class="overview" data-daylight-link href="/tools/color-visualizer/?scene=Interior">Open full color visualizer ${icon("arrow")}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="coastal-standards" class="climate-band">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What changes near the coast?</h2>
+      <p>Distance from the Pacific shifts morning dew points, salt deposits, and afternoon wall heat across North County.</p>
+    </div>
+    <div class="climate-grid">
+      <article class="climate-panel climate-coastal">
+        ${picture("coast", { maxWidth: 768, sizes: "(max-width: 799px) 92vw, 44vw" })}
+        <div class="climate-body">
+          <h3>Coastal corridor (Oceanside to Del Mar)</h3>
+          <p><strong>Concern:</strong> Marine salt mist and morning fog trap moisture beneath chalked paint and corrode exposed fasteners.</p>
+          <p><strong>How to assess it:</strong> Test for chalk rub-off, verify wall moisture, neutralize salt before priming, and coat in midday dry windows.</p>
+          <a class="overview" href="/resources/exterior-paint-for-southern-california/">Southern California exterior paint guide ${icon("arrow")}</a>
+        </div>
+      </article>
+      <article class="climate-panel climate-inland">
+        ${picture("adobe", { maxWidth: 768, sizes: "(max-width: 799px) 92vw, 44vw" })}
+        <div class="climate-body">
+          <h3>Inland valleys (Vista, San Marcos, Escondido, Poway)</h3>
+          <p><strong>Concern:</strong> Direct afternoon UV and thermal expansion fade dark colors and open hairline cracks on south and west stucco.</p>
+          <p><strong>How to assess it:</strong> Inspect cracking under raking light, check patch pH, and pair alkali-resistant primers with balanced LRV pigments.</p>
+          <a class="overview" href="/services/stucco-painting/">Stucco exterior painting details ${icon("arrow")}</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="technical-standards" class="surfaces-band">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Finishes built for daily light</h2>
+      <p>Where trim meets plaster, repairs blend into texture, and timber faces full sun, surface prep decides how long the finish holds.</p>
+    </div>
+    <div class="surface-trio">
+      <a class="surface-item" href="/services/trim-door-painting/">
+        ${picture("shutter", { decorative: true, maxWidth: 768, sizes: "(max-width: 799px) 92vw, 30vw" })}
+        <span class="card-title">Trim &amp; doors ${icon("arrow")}</span>
+        <span class="tile-desc">Sanded profiles, tight cut lines, and low-VOC enamels built for frequent touch.</span>
+      </a>
+      <a class="surface-item" href="/services/stucco-painting/">
+        ${picture("cracks", { decorative: true, maxWidth: 768, sizes: "(max-width: 799px) 92vw, 30vw" })}
+        <span class="card-title">Stucco &amp; masonry ${icon("arrow")}</span>
+        <span class="tile-desc">Hairline crack routing, texture-blended patching, and breathable 100% acrylic systems.</span>
+      </a>
+      <a class="surface-item" href="/services/deck-fence-staining/">
+        ${picture("stain", { decorative: true, maxWidth: 768, sizes: "(max-width: 799px) 92vw, 30vw" })}
+        <span class="card-title">Decks, fences &amp; wood ${icon("arrow")}</span>
+        <span class="tile-desc">Moisture checks below 15% and California-compliant stains for redwood and cedar.</span>
+      </a>
+    </div>
+    <div class="section-foot">
+      <a class="overview" href="/resources/how-to-compare-three-painting-quotes/">How to compare three painting quotes ${icon("arrow")}</a>
+      <a class="overview" href="/services/commercial-painting/">Commercial painting &amp; COI guide ${icon("arrow")}</a>
+      <a class="overview" href="/resources/california-davis-stirling-hoa-painting-rules/">HOA Davis-Stirling &amp; SB-326 guide ${icon("arrow")}</a>
+    </div>
+  </div>
+</section>
+
+<section id="north-county" class="local-band">
+  <div class="wrap local-grid">
+    <div class="local-copy">
+      <h2>From Vista across North County</h2>
+      <p>Based in Vista (CSLB #1134028), we serve residential, commercial, and HOA properties across coastal and inland North County San Diego.</p>
+      ${zipWidget}
+      <div class="linklist">${cities.map((city) => `<a href="/service-areas/${esc(city.toLowerCase().replaceAll(" ", "-"))}/">Painters in ${esc(city)}, CA ${icon("arrow")}</a>`).join("")}</div>
+      <a class="overview" href="/service-areas/">See all 18 service areas ${icon("arrow")}</a>
+    </div>
+    <div class="local-media">${picture("palms", { maxWidth: 1024, sizes: "(max-width: 799px) 92vw, 44vw" })}</div>
+  </div>
+</section>
+
+<section id="planning-faq" class="planning-band">
+  <div class="wrap planning-grid">
+    <div class="planning-faqs">
+      <h2>Planning your painting project</h2>
+      <div class="faq-list">${faqMarkup}</div>
+    </div>
+    <div id="home-tools" class="planning-guides">
+      <h3>Featured guides &amp; tools</h3>
+      <div class="guide-pair">
+        <a class="guide-card" href="/resources/house-painting-cost-san-diego/">
+          ${picture("plans", { decorative: true, maxWidth: 768, sizes: "(max-width: 799px) 92vw, 22vw" })}
+          <span class="card-title">What affects house painting cost? ${icon("arrow")}</span>
+        </a>
+        <a class="guide-card" href="/resources/hoa-painting-planning-guide/">
+          ${picture("entry", { decorative: true, maxWidth: 768, sizes: "(max-width: 799px) 92vw, 22vw" })}
+          <span class="card-title">HOA painting planning guide ${icon("arrow")}</span>
+        </a>
+      </div>
+      <div class="linklist compact-links">
+        <a href="/tools/painting-cost-calculator/">Painting cost calculator ${icon("arrow")}</a>
+        <a href="/tools/paint-quantity-calculator/">Paint quantity calculator ${icon("arrow")}</a>
+        <a href="/tools/paint-sheen-selector/">Paint sheen selector ${icon("arrow")}</a>
+      </div>
+      <div class="section-foot">
+        <a class="overview" href="/resources/">All 50 painting guides ${icon("arrow")}</a>
+        <a class="overview" href="/tools/">All 18 planning tools ${icon("arrow")}</a>
+        <a class="overview" href="/faq/">All painting Q&amp;As ${icon("arrow")}</a>
+        <a class="overview" href="/sitemap/">Site directory ${icon("arrow")}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing closing-photo">
+  <div class="wrap closing-grid">
+    <div class="closing-copy">
+      <h2>Ready to walk through your project?</h2>
+      <p>Tell us what needs painting and how to reach you. We’ll follow up to discuss surfaces, prep work, and timing.</p>
+      <div class="actions">${start()}${phone}</div>
+    </div>
+    <div class="closing-media">${picture("door", { maxWidth: 1024, sizes: "(max-width: 799px) 92vw, 44vw" })}</div>
+  </div>
+</section>`;
 }

@@ -1,0 +1,69 @@
+{
+  "capturedAt": "2027-01-01T21:50:17.421Z",
+  "routes": {
+    "/": {
+      "1440x900": {
+        "scrollHeight": 9223,
+        "overflow": false,
+        "ctaBottom": 532,
+        "toolTop": null,
+        "mainImageCount": 20
+      },
+      "390x844": {
+        "scrollHeight": 14989,
+        "overflow": false,
+        "ctaBottom": 608,
+        "toolTop": null,
+        "mainImageCount": 20
+      }
+    },
+    "/tools/color-visualizer/": {
+      "1440x900": {
+        "scrollHeight": 6582,
+        "overflow": false,
+        "ctaBottom": null,
+        "toolTop": 214,
+        "mainImageCount": 3
+      },
+      "390x844": {
+        "scrollHeight": 14353,
+        "overflow": false,
+        "ctaBottom": null,
+        "toolTop": 326,
+        "mainImageCount": 3
+      }
+    },
+    "/tools/painting-cost-calculator/": {
+      "1440x900": {
+        "scrollHeight": 6642,
+        "overflow": false,
+        "ctaBottom": null,
+        "toolTop": 238,
+        "mainImageCount": 3
+      },
+      "390x844": {
+        "scrollHeight": 14776,
+        "overflow": false,
+        "ctaBottom": null,
+        "toolTop": 326,
+        "mainImageCount": 3
+      }
+    },
+    "/free-estimate/": {
+      "1440x900": {
+        "scrollHeight": 1474,
+        "overflow": false,
+        "ctaBottom": null,
+        "toolTop": 311,
+        "mainImageCount": 0
+      },
+      "390x844": {
+        "scrollHeight": 2361,
+        "overflow": false,
+        "ctaBottom": null,
+        "toolTop": 242,
+        "mainImageCount": 0
+      }
+    }
+  }
+}

@@ -3,22 +3,54 @@ import { scenes, colors, models } from "./math.js";
 import { esc } from "./layout.js";
 
 const script = '<script type="module" src="/tools.js"></script>';
-const compare = `<div class="compare"><canvas id="view" role="img" aria-label="Paint sample preview" width="900" height="600"></canvas>
-<label><span class="endpoints"><span>Original</span><span>Color study</span></span>
-<input type="range" aria-label="Amount of color study visible" id="split" min="0" max="100" value="100"></label><p role="status" id="sceneState"></p></div>`;
+
+function compareMarkup(width: number, height: number, initialSplit: number) {
+  return `<div class="compare"><canvas id="view" role="img" aria-label="Paint sample preview" width="${width}" height="${height}"></canvas>
+<div class="split-controls"><label><span class="endpoints"><span>Original</span><span>Color preview</span></span>
+<input type="range" aria-label="Amount of color preview visible" id="split" min="0" max="100" value="${initialSplit}"></label>
+<div class="split-presets" role="group" aria-label="Comparison view presets"><button type="button" data-split="0" aria-pressed="${initialSplit === 0}">Original</button><button type="button" data-split="50" aria-pressed="${initialSplit === 50}">Split 50/50</button><button type="button" data-split="100" aria-pressed="${initialSplit === 100}">Color preview</button></div></div><p role="status" id="sceneState"></p></div>`;
+}
+
+const galleryCategories: [string, string][] = [
+  ["all", "All"],
+  ["exterior", "Exterior"],
+  ["interior", "Interior"],
+  ["cabinets", "Cabinets"],
+  ["hoa", "HOA"],
+  ["commercial", "Commercial"],
+  ["wood", "Wood"],
+];
+
+export function zipCheckerWidget(
+  heading = "Check your North County ZIP",
+  headingTag: "h2" | "h3" = "h3",
+) {
+  const title = heading ? `<${headingTag}>${esc(heading)}</${headingTag}>` : "";
+  return `<form class="zip-inline" data-zip-checker action="/tools/service-area-checker/" method="get" novalidate>
+<div class="zip-inline-head">${title}<p>Enter a 5-digit ZIP to check our North County service area list.</p></div>
+<div class="zip-inline-row"><label><span>Property ZIP code</span><input type="text" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="92081" required></label><button class="cta" type="submit">Check ZIP</button></div>
+<div class="zip-inline-out"><p role="status" data-zip-status></p><p role="alert" data-zip-alert></p><a class="zip-inline-link" data-zip-link href="/free-estimate/">Request a free estimate</a></div>
+</form>`;
+}
 
 export function gallery(list: string) {
+  const pills = galleryCategories
+    .map(
+      ([value, label]) =>
+        `<button type="button" data-gallery-filter="${value}" aria-pressed="${value === "all"}">${esc(label)}</button>`,
+    )
+    .join("");
   return `<h2>Explore project types</h2><div class="tool" id="gallery">
-<div hidden id="filters">${select("filter", "Work", ["All", "Interior", "Exterior", "Cabinet", "HOA", "Commercial", "Wood"])}${select("location", "Location", ["Any location", "Verified local jobs"])}</div>
-<p role="status" id="galleryCount" class="filter-status"></p><p role="status" id="empty" hidden>No verified jobs match. Choose any location to browse the planning guides.</p>${list}
-<h2>Compare a window trim color</h2><p>Slide between the original photograph and a digital finish study. This illustrates a color choice.</p>
-<div hidden id="comparison">${compare}</div><noscript><img src="/assets/home-760.webp" width="760" height="507" alt="Original turquoise trim"><img src="/assets/room.webp" width="900" height="1350" alt="Another example of a light, neutral palette"></noscript></div>${script}`;
+<div hidden id="filters" class="gallery-filters"><div class="gallery-filter-group" role="group" aria-label="Filter painting ideas by category">${pills}</div><button type="button" id="resetFilter" class="secondary-btn">Reset filter</button></div>
+<p role="status" id="galleryCount" class="filter-status" tabindex="-1"></p><p role="status" id="empty" hidden>No project guides match this category. Select Reset filter to view all project types.</p>${list}
+<h2>Compare a window trim color</h2><p>Use the slider or preset buttons to compare the original photograph with a clay trim preview. Always confirm physical paint samples in daylight.</p>
+<div hidden id="comparison">${compareMarkup(600, 400, 50)}</div><noscript><div class="noscript-compare"><figure><img src="/assets/home-760.webp" width="760" height="507" alt="Exterior stucco facade with blue-green window trim in daylight"><figcaption>Original exterior stucco and trim finish reference</figcaption></figure><figure><img src="/assets/room.webp" width="600" height="900" alt="Sunlit interior wall paired with crisp white baseboard trim"><figcaption>Neutral interior wall and trim reference — enable JavaScript to preview paint colors interactively</figcaption></figure></div></noscript></div>${script}`;
 }
 
 const transfer =
   '<a class="cta" id="transfer" href="/free-estimate/">Use in my estimate</a>';
 
-const studio = `<section class="tool studio" id="studio" hidden>${compare}
+const studio = `<section class="tool studio" id="studio" hidden>${compareMarkup(600, 900, 100)}
 <div><div class="pair">${select("scene", "Photograph", Object.keys(scenes))}<label>Surface<select id="surface"></select></label></div>
 <h2>Choose a color</h2><div id="swatches">${Object.entries(colors)
   .map(
@@ -26,7 +58,8 @@ const studio = `<section class="tool studio" id="studio" hidden>${compare}
       `<button type="button" data-hex="${esc(hex)}" data-color="${esc(name)}" aria-pressed="false"><i aria-hidden="true"></i><span>${esc(name)}<small>${esc(hex)}</small></span></button>`,
   )
   .join("")}</div>
-<div class="buttons"><button type="button" id="undo">Undo</button><button type="button" id="resetScene">Reset</button><button type="button" id="save">Save image</button></div>${transfer}</div></section>`;
+<p class="swatch-note">Screen colors vary by display. Always check physical brushed samples in daylight before painting.</p>
+<div class="buttons"><button type="button" id="undo" class="secondary-btn">Undo</button><button type="button" id="resetScene" class="secondary-btn">Reset</button><button type="button" id="save" class="secondary-btn">Save image</button></div>${transfer}</div></section>`;
 
 type ToolSpec = {
   model: string;
@@ -187,7 +220,7 @@ export function toolPage(slug: string) {
     ? field(
         "zip",
         "Property ZIP code",
-        'inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required',
+        'inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="92081" required',
       )
     : quantity || custom
       ? ""
@@ -200,9 +233,10 @@ export function toolPage(slug: string) {
         ]);
 
   const instantFixed = Boolean(custom && !custom.pricing);
-  const form = `<form class="tool bench" id="planner"${dataAttrs} hidden><div>${leadControl}
-<div class="pair" id="fields"></div><button class="cta">${esc(cta)}</button></div>
-<div class="result" tabindex="-1"><h2>${esc(heading)}</h2><div role="status"><strong id="answer"></strong><p id="note">${esc(note)}</p></div><p role="alert"></p><div id="use"${instantFixed ? "" : " hidden"}>${transfer}</div></div></form>`;
+  const formAttrs = zip ? " novalidate" : "";
+  const form = `<form class="tool bench" id="planner"${dataAttrs}${formAttrs} hidden><div>${leadControl}
+<div class="pair" id="fields"></div><div class="buttons tool-actions"><button class="cta" type="submit">${esc(cta)}</button><button type="button" id="resetTool" class="secondary-btn">Reset</button></div></div>
+<div class="result" tabindex="-1"><h2 id="resultHeading">${esc(heading)}</h2><div role="status"><strong id="answer"></strong><p id="note">${esc(note)}</p></div><p role="status" id="toolStatus" class="tool-status"></p><p role="alert"></p><div id="use"${instantFixed ? "" : " hidden"}>${transfer}</div></div></form>`;
 
   return (
     form +

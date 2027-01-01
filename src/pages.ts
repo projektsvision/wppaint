@@ -1,22 +1,26 @@
 import {
+  assetMeta,
   book,
-  feature,
-  closing,
-  file,
-  shot,
-  seoMeta,
-  coverageData,
-  pageFaqs,
   cityNameForSlug,
-  tldrBox,
+  closing,
+  coverageData,
+  faqBlock,
+  pageFaqs,
   photoIdSchema,
+  picture,
+  processTimeline,
+  renderExample,
   renderParagraphs,
+  renderSpecTable,
+  seoMeta,
+  shot,
+  tldrBox,
 } from "./editorial.js";
 import { readFileSync, statSync } from "node:fs";
 import { z } from "zod";
 import { esc, icon, phone, start, fullTitle, homeFaqs } from "./layout.js";
 import { quick } from "./forms.js";
-import { toolPage, gallery } from "./tool-page.js";
+import { toolPage, gallery, zipCheckerWidget } from "./tool-page.js";
 
 export const entry = z.object({
   path: z.string().regex(/^\/(?:[a-z0-9-]+\/)*$/),
@@ -91,22 +95,21 @@ export function label(path: string) {
   if (path === "/service-areas/") return "Service areas";
   if (path === "/contact/") return "Contact";
   if (path === "/free-estimate/") return "Free estimate";
-  if (path === "/projects/") return "Projects";
+  if (path === "/projects/") return "Painting ideas";
   if (path === "/resources/") return "Painting guides";
   if (path === "/tools/") return "Planning tools";
-  if (path === "/sitemap/") return "HTML sitemap";
+  if (path === "/sitemap/") return "Site directory";
   if (path === "/faq/") return "FAQs";
   const r = routeMap.get(path);
   if (!r) throw Error("Unknown destination " + path);
   if (r.group === "service-areas")
     return cityNameForSlug(path.split("/")[2] || "");
-  if (["services", "projects"].includes(r.group)) {
+  if (r.group === "services") {
     const seg = path.split("/")[2] || "";
     return titleCase(seg)
       .replace("Deck Fence", "Deck and Fence")
       .replace("Trim Door", "Trim and Door")
-      .replace("Commercial HOA", "Commercial and HOA")
-      .replace("Wood Restoration Staining", "Wood Restoration and Staining");
+      .replace("Commercial HOA", "Commercial and HOA");
   }
   return r.h1;
 }
@@ -126,7 +129,7 @@ function links(paths: string[]) {
 const categories: Record<string, string> = {
   services: "Painting services",
   "service-areas": "Service areas",
-  projects: "Projects",
+  projects: "Painting ideas",
   resources: "Painting guides",
   tools: "Planning tools",
   faq: "FAQs",
@@ -142,6 +145,7 @@ const allFaqRoutes = routes.filter((r) => r.group === "faq");
 const allServices = routes.filter((r) => r.group === "services");
 
 const origin = "https://wppaint.com";
+const homeOg = assetMeta("home", 1632);
 
 const orgNodeCompact = {
   "@type": ["HousePainter", "LocalBusiness"],
@@ -176,9 +180,9 @@ const orgNodeFull = {
   image: {
     "@type": "ImageObject",
     "@id": origin + "/#primaryimage",
-    url: origin + "/assets/home-1920.webp",
-    width: 1920,
-    height: 1280,
+    url: origin + homeOg.url,
+    width: homeOg.width,
+    height: homeOg.height,
   },
   geo: {
     "@type": "GeoCoordinates",
@@ -286,7 +290,7 @@ const contentMtimeMs = Math.max(
     (f) => statSync(`content/${f}.json`).mtimeMs,
   ),
 );
-const contentDate = new Date(contentMtimeMs).toISOString().slice(0, 10);
+export const contentDate = new Date(contentMtimeMs).toISOString().slice(0, 10);
 const contentMonthLabel = new Date(
   contentDate + "T00:00:00Z",
 ).toLocaleDateString("en-US", {
@@ -301,11 +305,8 @@ export function meta(r: (typeof routes)[number]) {
   const seo = seoMeta[path];
   const url = origin + path;
   const parent = categories[group];
-  const heroFile =
-    path === "/" ? "/assets/home-1920.webp" : file(book[path].photos[0]);
-  const image = origin + heroFile;
-  const imgW = path === "/" ? "1920" : "1280";
-  const imgH = path === "/" ? "1280" : "960";
+  const imgInfo = path === "/" ? homeOg : assetMeta(book[path].photos[0], 1280);
+  const image = origin + imgInfo.url;
   const rawTitle =
     seo?.title ||
     (path === "/"
@@ -335,6 +336,21 @@ export function meta(r: (typeof routes)[number]) {
   const isPrimaryOrgPage =
     path === "/" || path === "/about/" || path === "/contact/";
 
+  const mainEntityId =
+    group === "services" || group === "service-areas"
+      ? url + "#service"
+      : group === "resources" || group === "faq"
+        ? url + "#article"
+        : group === "tools"
+          ? url + "#app"
+          : group === "projects"
+            ? url + "#study"
+            : path === "/our-process/" && book[path]?.process?.length
+              ? url + "#howto"
+              : path in collectionHubMap
+                ? url + "#itemlist"
+                : "";
+
   const records: object[] = [
     isPrimaryOrgPage ? orgNodeFull : orgNodeCompact,
     {
@@ -354,15 +370,12 @@ export function meta(r: (typeof routes)[number]) {
       dateModified: contentDate,
       isPartOf: { "@id": origin + "/#website" },
       about: { "@id": origin + "/#organization" },
+      ...(mainEntityId ? { mainEntity: { "@id": mainEntityId } } : {}),
       primaryImageOfPage: {
         "@type": "ImageObject",
         url: image,
-        width: Number(imgW),
-        height: Number(imgH),
-      },
-      speakable: {
-        "@type": "SpeakableSpecification",
-        cssSelector: [".tldr", "h1"],
+        width: imgInfo.width,
+        height: imgInfo.height,
       },
       inLanguage: "en-US",
       ...(path === "/" ? {} : { breadcrumb: { "@id": url + "#breadcrumb" } }),
@@ -421,7 +434,6 @@ export function meta(r: (typeof routes)[number]) {
 
   if (group === "service-areas") {
     const city = cityNameForSlug(path.split("/")[2] || "");
-    const zips = coverageData.cities[city] || [];
     records.push({
       "@type": "Service",
       "@id": url + "#service",
@@ -431,23 +443,15 @@ export function meta(r: (typeof routes)[number]) {
       url,
       image,
       provider: { "@id": origin + "/#organization" },
-      areaServed: [
-        {
-          "@type": "City",
-          name: `${city}, CA`,
-          containedInPlace: {
-            "@type": "AdministrativeArea",
-            name: "San Diego County, CA",
-          },
-          ...(page.source ? { sameAs: page.source } : {}),
+      areaServed: {
+        "@type": "City",
+        name: `${city}, CA`,
+        containedInPlace: {
+          "@type": "AdministrativeArea",
+          name: "San Diego County, CA",
         },
-        ...zips.map((postalCode) => ({
-          "@type": "DefinedRegion",
-          addressRegion: "CA",
-          addressCountry: "US",
-          postalCode,
-        })),
-      ],
+        ...(page.source ? { sameAs: page.source } : {}),
+      },
       mainEntityOfPage: { "@id": url + "#webpage" },
     });
   }
@@ -521,8 +525,21 @@ export function meta(r: (typeof routes)[number]) {
     });
   }
 
-  const faqItems =
-    path === "/" ? homeFaqs.map(({ q, a }) => ({ q, a })) : pageFaqs(path);
+  const rendersFaqs =
+    path === "/" ||
+    group === "services" ||
+    group === "service-areas" ||
+    group === "resources" ||
+    group === "tools" ||
+    group === "projects" ||
+    group === "faq";
+
+  const faqItems = rendersFaqs
+    ? path === "/"
+      ? homeFaqs.map(({ q, a }) => ({ q, a }))
+      : pageFaqs(path)
+    : [];
+
   if (faqItems.length) {
     records.push({
       "@type": "FAQPage",
@@ -537,17 +554,15 @@ export function meta(r: (typeof routes)[number]) {
     });
   }
 
-  const preloadHero =
+  const heroPreload =
     path === "/"
-      ? '<link rel="preload" as="image" fetchpriority="high" href="/assets/home-760.webp" media="(max-width: 799px)"><link rel="preload" as="image" fetchpriority="high" imagesrcset="/assets/home-760.webp 760w, /assets/home-1920.webp 1920w" imagesizes="50vw" media="(min-width: 800px)">'
-      : group !== "tools" && path !== "/free-estimate/"
-        ? `<link rel="preload" as="image" fetchpriority="high" imagesrcset="${file(book[path].photos[0], 560)} 560w, ${file(book[path].photos[0])} 1280w" imagesizes="(max-width: 849px) 92vw, (max-width: 1390px) 45vw, 620px">`
-        : "";
+      ? '<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width:799px)" imagesrcset="/assets/derived/home-mobile-480.avif 480w, /assets/derived/home-mobile-768.avif 768w" imagesizes="100vw"><link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width:800px)" imagesrcset="/assets/derived/home-768.avif 768w, /assets/derived/home-1024.avif 1024w, /assets/derived/home-1440.avif 1440w, /assets/derived/home-1632.avif 1632w" imagesizes="100vw">'
+      : "";
 
-  const head = `<link rel="canonical" href="${url}"><meta name="description" content="${esc(description)}">
+  const head = `${heroPreload}<link rel="canonical" href="${url}"><meta name="description" content="${esc(description)}">
  <meta property="og:site_name" content="West Pacific Painting Inc."><meta property="og:locale" content="en_US">
- <meta property="og:title" content="${esc(full)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:width" content="${imgW}"><meta property="og:image:height" content="${imgH}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="${group === "resources" || group === "faq" ? "article" : "website"}">
- <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(full)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${image}">${preloadHero}
+ <meta property="og:title" content="${esc(full)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:width" content="${imgInfo.width}"><meta property="og:image:height" content="${imgInfo.height}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="${group === "resources" || group === "faq" ? "article" : "website"}">
+ <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(full)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${image}">
  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": records }).replaceAll("<", "\\u003c")}</script>`;
   return { title: rawTitle, head };
 }
@@ -558,6 +573,7 @@ function buildFilterHub(
   lead: string,
   singular = "guide",
   plural = "guides",
+  extraControls = "",
 ) {
   const items = routes.filter((r) => r.group === groupName);
   const cats = [...new Set(items.map((r) => r.category || "General"))];
@@ -568,14 +584,14 @@ function buildFilterHub(
     })
     .join(
       "",
-    )}</div><p class="filter-status" role="status" data-filter-count>Showing ${items.length} ${esc(plural)}</p>`;
+    )}</div><p class="filter-status" role="status" data-filter-count>Showing ${items.length} ${esc(plural)}</p><p class="filter-empty" role="status" data-filter-empty hidden>No matching ${esc(plural)} found. Clear the filter or search term to browse all ${items.length} ${esc(plural)}.</p>`;
   const cards = `<div class="hub-grid">${items
     .map(
       (r) =>
         `<div class="hub-card" data-item-cat="${esc(r.category || "General")}"><span class="hub-tag">${esc(r.category || "General")}</span><h3><a href="${r.path}">${esc(r.h1)}</a></h3><p>${esc(pages[r.path].summary)}</p></div>`,
     )
     .join("")}</div>`;
-  return `<section id="browse-${esc(groupName)}" tabindex="-1" class="indices"><h2>${esc(title)}</h2><p>${esc(lead)}</p>${pills}${cards}<p class="back-top"><a href="#browse-${esc(groupName)}">Back to category filters ${icon("arrow")}</a></p></section>`;
+  return `<section id="browse-${esc(groupName)}" tabindex="-1" class="indices"><h2>${esc(title)}</h2><p>${esc(lead)}</p>${extraControls}${pills}${cards}<p class="back-top"><a href="#browse-${esc(groupName)}">Back to category filters ${icon("arrow")}</a></p></section>`;
 }
 
 function buildToolsHub() {
@@ -583,7 +599,7 @@ function buildToolsHub() {
   const cats = [
     ...new Set(allTools.map((r) => r.category || "Planning Tools")),
   ];
-  return `<section id="all-tools" class="indices"><h2>All ${allTools.length} ungated painting calculators &amp; selectors</h2><p>Measure residential rooms, stucco exteriors, decks, cabinets, commercial/HOA multi-building scopes, paint sheen, primer chemistry, LRV heat load, and North County ZIP coverage without entering contact details first.</p>${cats
+  return `<section id="all-tools" class="indices"><h2>All ${allTools.length} ungated painting calculators &amp; selectors</h2><p>Plan rooms, stucco exteriors, decks, cabinets, multi-building HOA scopes, sheen, primer, LRV heat load, and North County ZIP coverage without entering contact details first.</p>${cats
     .map((cat) => {
       const subset = allTools.filter(
         (r) => (r.category || "Planning Tools") === cat,
@@ -610,14 +626,17 @@ function buildHtmlSitemap() {
       routes.filter((r) => r.group === "service-areas"),
     ],
     ["Interactive planning tools", routes.filter((r) => r.group === "tools")],
-    ["Project scope studies", routes.filter((r) => r.group === "projects")],
+    [
+      "Painting ideas & finish guides",
+      routes.filter((r) => r.group === "projects"),
+    ],
     [
       "Painting guides & comparisons",
       routes.filter((r) => r.group === "resources"),
     ],
-    ["Diagnostic painting Q&As", routes.filter((r) => r.group === "faq")],
+    ["Painting Q&As", routes.filter((r) => r.group === "faq")],
   ];
-  return `<section class="indices sitemap-hub">${sections
+  return `<section class="sitemap-hub">${sections
     .map(
       ([heading, list]) =>
         `<div class="sitemap-block"><h2>${esc(`${heading} (${list.length})`)}</h2><div class="linklist">${list
@@ -660,6 +679,43 @@ const projectByService: Record<string, string> = {
 for (const dest of Object.values(projectByService)) {
   if (!routeMap.has(dest))
     throw Error("Invalid projectByService route " + dest);
+}
+
+const visualFaqCategories = new Set([
+  "Stucco & Masonry",
+  "Coastal Salt Air & Climate",
+  "Drywall & Interior Finish",
+  "Kitchen Cabinets & Trim",
+  "Decks, Fences & Wood",
+]);
+
+function isVisualFaq(r: (typeof routes)[number]) {
+  if (r.category && visualFaqCategories.has(r.category)) return true;
+  return /crack|peel|blister|chalk|efflorescence|mildew|stain|rot|sag|lap|flash|texture|popcorn|grain|sheen|rust|salt|fade|bleed|stucco|drywall|cabinet|deck|fence|wood/.test(
+    r.path,
+  );
+}
+
+function serviceAudienceNote(service: string) {
+  if (/^(office|retail|warehouse|commercial)/.test(service)) {
+    return {
+      cls: "tone-commercial",
+      title: "Commercial access, hours & handoff",
+      copy: "Scopes are organized around occupied suites, off-hours shifts, low-VOC compliance, COI documentation, and clean daily return-to-service.",
+    };
+  }
+  if (/^(hoa|condominium|multifamily)/.test(service)) {
+    return {
+      cls: "tone-hoa",
+      title: "Board review, phasing & resident communication",
+      copy: "Multi-building programs include clear written specifications, color sample verification, staged building order, and shared-space protection.",
+    };
+  }
+  return {
+    cls: "tone-residential",
+    title: "Room protection, prep & daily livability",
+    copy: "Floors, furniture, hardware, and landscaping are masked cleanly, with California low-VOC coatings and a raking-light walkthrough before wrap-up.",
+  };
 }
 
 export function matchingFaqSpokes(path: string, group: string) {
@@ -710,50 +766,28 @@ export function matchingFaqSpokes(path: string, group: string) {
   return [...new Set([topical, sweep].filter(Boolean))];
 }
 
-export function content(r: (typeof routes)[number]) {
-  const { path, group, h1 } = r;
+function indexGroups(
+  title: string,
+  lists: [string, string, string[]][],
+  group: string,
+) {
+  return `<section class="indices"><h2>${esc(title)}</h2><div class="three">${lists.map(([heading, img, slugs]) => `<div class="group-col">${shot(img, false, true)}<h3>${esc(heading)}</h3>${links(slugs.map((s) => "/" + group + "/" + s + "/").filter((p) => routeMap.has(p)))}</div>`).join("")}</div></section>`;
+}
+
+function visualLinks(paths: string[]) {
+  return `<div class="visual-links">${paths.map((x) => `<a class="visual-card" href="${x}">${shot(book[x].photos[0], false, true, true)}<span class="card-title">${esc(label(x))} ${icon("arrow")}</span></a>`).join("")}</div>`;
+}
+
+function renderRelatedBlock(
+  path: string,
+  group: string,
+  service: string,
+  heading: string,
+  used: Set<string>,
+  withThumbs = true,
+) {
   const p = pages[path];
-  const parent = categories[group];
-  const slug = path.split("/")[2] || "";
-  const service = group === "services" ? slug : "";
-  const type = service.match(/^(office|retail|warehouse|commercial)/)
-    ? "office"
-    : service.match(/^(hoa|multifamily)/)
-      ? "community"
-      : service.startsWith("condominium")
-        ? "condo"
-        : "";
-  const query = new URLSearchParams();
-  if (service) query.set("service", service);
-  if (type) query.set("type", type);
-  if (group === "service-areas") query.set("area", slug);
-  const qs = query.size ? "?" + esc(query.toString()) : "";
-  const cta = start().replace("/free-estimate/", "/free-estimate/" + qs);
-  const src = p.source
-    ? `<p class="source"><a href="${esc(p.source)}">${group === "service-areas" ? "Local reference" : "Further reading"} · ${esc(new URL(p.source).hostname.replace("www.", ""))}</a></p>`
-    : "";
-  const area = group === "service-areas",
-    project = group === "projects" || path === "/projects/",
-    legal = group === "legal",
-    directory = [
-      "/services/",
-      "/service-areas/",
-      "/projects/",
-      "/resources/",
-      "/tools/",
-      "/sitemap/",
-      "/faq/",
-    ].includes(path);
-  const action = project
-    ? '<a class="cta" href="mailto:info@wppaint.com?subject=Project%20examples">Ask for project photos</a>'
-    : cta;
-  const trail = `<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> ${parent ? `<a href="/${group}/">${esc(parent)}</a> <span aria-hidden="true">/</span> ` : ""}<span>${esc(label(path))}</span></nav>`;
-
   const extra = book[path];
-  const used = new Set(extra.photos);
-  if (path === "/projects/")
-    for (const x of groups("projects")) used.add(book[x].photos[0]);
-
   const fallbackThumbPool = [
     "lounge",
     "adobe",
@@ -766,14 +800,14 @@ export function content(r: (typeof routes)[number]) {
     "bedroom",
     "garden",
   ];
-  const thumbnail = (x: string) => {
-    if (path === "/contact/" || path === "/sitemap/") return "";
+  const thumb = (x: string) => {
+    if (!withThumbs) return "";
     const id =
       book[x].photos.find((pid) => !used.has(pid)) ||
       fallbackThumbPool.find((pid) => !used.has(pid)) ||
       book[x].photos[0];
     used.add(id);
-    return shot(id, false, true);
+    return shot(id, false, true, true);
   };
 
   const nonFooterCities = allCities.filter(
@@ -835,7 +869,6 @@ export function content(r: (typeof routes)[number]) {
                   ? ["/sitemap/", "/tools/", "/faq/"]
                   : [];
 
-  // Keep core cluster links first alongside curated related links (up to 10 so spokes are never clipped)
   const crossPaths = [
     ...new Set([
       ...projLink,
@@ -850,64 +883,181 @@ export function content(r: (typeof routes)[number]) {
     ? `<div class="cross-links"><h3>More North County resources &amp; Q&amp;As</h3>${links(crossPaths)}</div>`
     : "";
 
-  const related = `<section id="related" class="related"><h2>${legal ? "More information" : area ? "Services and planning for this property" : "Explore related topics"}</h2><div class="next-page">${extra.next
+  return `<section id="related" class="related"><h2>${esc(heading)}</h2><div class="next-page">${extra.next
     .filter((x) => routeMap.has(x))
     .map(
       (x) =>
-        `<div class="related-card"><h3><a href="${x}">${thumbnail(x)}<span class="card-title">${esc(label(x))} ${icon("arrow")}</span></a></h3><p>${esc(pages[x].summary)}</p></div>`,
+        `<div class="related-card"><h3><a href="${x}">${thumb(x)}<span class="card-title">${esc(label(x))} ${icon("arrow")}</span></a></h3><p>${esc(pages[x].summary)}</p></div>`,
     )
     .join("")}</div>${crossLinksHtml}</section>`;
-  const ending = feature(path, group) + related;
+}
 
-  const hasSpec = Boolean(extra.specTable) || group === "service-areas";
-  const specAnchor: [string, string] | null = !hasSpec
-    ? null
-    : group === "service-areas"
-      ? ["#local-specs", "ZIPs & climate"]
-      : group === "services"
-        ? ["#scope-specs", "Specs & scope"]
-        : group === "resources" || group === "faq"
-          ? ["#comparison-matrix", "Spec matrix"]
-          : ["#reference-chart", "Reference table"];
+export function content(r: (typeof routes)[number]) {
+  const { path, group, h1 } = r;
+  const p = pages[path];
+  const extra = book[path];
+  const parent = categories[group];
+  const slug = path.split("/")[2] || "";
+  const service = group === "services" ? slug : "";
+  const type = service.match(/^(office|retail|warehouse|commercial)/)
+    ? "office"
+    : service.match(/^(hoa|multifamily)/)
+      ? "community"
+      : service.startsWith("condominium")
+        ? "condo"
+        : "";
+  const query = new URLSearchParams();
+  if (service) query.set("service", service);
+  if (type) query.set("type", type);
+  if (group === "service-areas") query.set("area", slug);
+  const qs = query.size ? "?" + esc(query.toString()) : "";
+  const cta = start().replace("/free-estimate/", "/free-estimate/" + qs);
+  const src = p.source
+    ? `<p class="source"><a href="${esc(p.source)}" rel="noopener">${group === "service-areas" ? "Local reference" : "Further reading"} · ${esc(new URL(p.source).hostname.replace("www.", ""))}</a></p>`
+    : "";
+  const trail = `<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> ${parent ? `<a href="/${group}/">${esc(parent)}</a> <span aria-hidden="true">/</span> ` : ""}<span>${esc(label(path))}</span></nav>`;
 
-  const tocItems: [string, string][] = [
-    ...(group === "tools"
-      ? ([["#tool-app", "Interactive tool"]] as [string, string][])
-      : path === "/tools/"
-        ? ([["#all-tools", `All ${tools.length} tools`]] as [string, string][])
-        : path === "/resources/"
-          ? ([["#browse-resources", `Filter ${guides.length} guides`]] as [
-              string,
-              string,
-            ][])
-          : path === "/faq/"
-            ? ([["#browse-faq", `Filter ${allFaqRoutes.length} Q&As`]] as [
-                string,
-                string,
-              ][])
-            : []),
-    ["#overview", "Overview"],
-    ["#details", "Technical guide"],
-    ...(extra.process?.length
-      ? ([["#process-steps", "Step-by-step"]] as [string, string][])
-      : []),
-    ...(specAnchor ? [specAnchor] : []),
-    ["#faq", "FAQs"],
-    ["#related", "Related"],
-  ];
+  const used = new Set(extra.photos);
+  if (path === "/projects/") {
+    for (const x of groups("projects")) used.add(book[x].photos[0]);
+  }
 
-  const tocNav = `<nav class="toc" aria-label="On this page"><span>On this page:</span>${tocItems.map(([href, text]) => `<a href="${href}">${esc(text)}</a>`).join("")}</nav>`;
+  // 1. HTML Sitemap — clean full directory (no hero photo, no sales close, no tech table)
+  if (path === "/sitemap/") {
+    return `<div class="wrap page-utility page-sitemap">${trail}<div class="utility-head"><h1>${esc(h1)}</h1><p class="page-lead">${esc(p.summary)}</p></div>${buildHtmlSitemap()}</div>`;
+  }
 
-  if (group === "tools")
-    return `<div class="wrap toolbox">${trail}<div class="tool-head"><div><h1>${esc(h1)}</h1><p class="toolbox-lead">${esc(p.summary)}</p></div>${action}</div>${tocNav}${tldrBox(path)}<div id="tool-app">${toolPage(slug)}</div><section id="overview" class="related"><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}${src}</section>${ending}</div>${closing(action)}`;
+  // 2. Legal pages — clean reading layout (no hero photo, no TOC, no sales close, no tech table)
+  if (group === "legal") {
+    const policySections = extra.sections
+      .map(
+        (s, idx) =>
+          `<section id="sec-${idx + 1}" class="policy-sec"><h2>${esc(s.title)}</h2>${renderParagraphs(s.text)}</section>`,
+      )
+      .join("");
+    return `<article class="wrap page-utility page-legal">${trail}<div class="utility-head"><h1>${esc(h1)}</h1><p class="page-lead">${esc(p.summary)}</p></div><div class="policy-body"><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}${policySections}<p class="policy-contact">Questions about this page? Call ${phone}, email <a href="mailto:info@wppaint.com">info@wppaint.com</a>, or visit our <a href="/contact/">contact page</a>.</p></div></article>`;
+  }
 
-  const specials: Record<string, string> = {
-    "/services/": indexGroups(
-      "Find your painting service",
+  // 3. Contact — start immediately with direct channels and short callback form
+  if (path === "/contact/") {
+    return `<div class="wrap page-utility page-contact">${trail}<div class="utility-head"><h1>${esc(h1)}</h1><p class="page-lead">${esc(p.summary)}</p></div><div class="contact-layout"><div class="contact-direct"><h2>Direct contact</h2><ul class="contact-channels"><li><span>Call</span>${phone}</li><li><span>Text</span><a href="sms:+17604213216">Text (760) 421-3216</a></li><li><span>Email</span><a href="mailto:info@wppaint.com">info@wppaint.com</a></li></ul><p class="contact-hours"><strong>Hours:</strong> Monday–Friday, 8 am–6 pm · Saturday, 9 am–5 pm Pacific</p><p class="contact-meta">Vista, CA · California CSLB #1134028 (C-33) · Residential, commercial &amp; HOA painting across North County San Diego.</p><p class="contact-alt"><a class="overview" href="/free-estimate/">Need a written scope? Use the short estimate form ${icon("arrow")}</a></p></div><div class="contact-form-col">${quick}</div></div></div>`;
+  }
+
+  // 4. Reviews — honest reference-request page (no review matrix, no placeholder stars/counts)
+  if (path === "/reviews/") {
+    const related = renderRelatedBlock(
+      path,
+      group,
+      "",
+      "Explore West Pacific",
+      used,
+      true,
+    );
+    return `<article class="wrap page-company page-reviews">${trail}<div class="company-head"><h1>${esc(h1)}</h1><p class="page-lead">${esc(p.summary)}</p><div class="actions"><a class="cta" href="/contact/">Request project references ${icon("arrow")}</a>${phone}</div></div><div class="company-reading"><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}<div class="section-foot"><a class="overview" href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=1134028" rel="noopener">Verify California CSLB License #1134028 ${icon("arrow")}</a><a class="overview" href="/projects/">Browse painting ideas &amp; finish guides ${icon("arrow")}</a><a class="overview" href="/free-estimate/">Request a free estimate ${icon("arrow")}</a></div><div class="longform-grid">${extra.sections
+      .slice(0, 4)
+      .map(
+        (s, idx) =>
+          `<div id="sec-${idx + 1}" class="sec-block"><h3>${esc(s.title)}</h3>${renderParagraphs(s.text)}</div>`,
+      )
+      .join("")}</div></div>${related}</article>${closing(cta)}`;
+  }
+
+  // 5. About & Our Process — company editorial templates
+  if (path === "/about/" || path === "/our-process/") {
+    const related = renderRelatedBlock(
+      path,
+      group,
+      "",
+      "Explore West Pacific",
+      used,
+      true,
+    );
+    if (path === "/our-process/") {
+      const roles = [
+        "Walk the spaces with us and point out priority wear, timing needs, or HOA rules.",
+        "Review the written surface list, primer choices, and sheen notes before work begins.",
+        "Clear small fragile items from immediate work zones and confirm access or pet areas.",
+        "Approve physical color samples in natural room light before finish coats proceed.",
+        "Walk finished walls and trim under daylight with our lead and keep labeled touch-up paint.",
+      ];
+      const stepPhotos = ["brush", "plaster", "sleeve"];
+      const stepsHtml = (extra.process || [])
+        .map(
+          (s, i) =>
+            `<li class="process-stage"><span class="step-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><div><h3>${esc(s.step)}</h3><p>${esc(s.detail)}</p><p class="customer-role"><strong>Your role:</strong> ${esc(roles[i] || "Confirm access and questions with your lead painter.")}</p></div></li>`,
+        )
+        .join("");
+      return `<article class="wrap page-company page-process">${trail}<div class="lead"><div><h1>${esc(h1)}</h1><p>${esc(p.summary)}</p><div class="actions">${cta}${phone}</div></div><figure>${shot(extra.photos[0], true)}</figure></div><section id="overview" class="company-reading"><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}</section><section id="process-steps" class="field"><h2>Walkthrough to final handoff</h2><div class="process-photos">${stepPhotos.map((id) => shot(id, false, true)).join("")}</div><ol class="process-steps">${stepsHtml}</ol></section><section class="field"><h2 id="details">${esc(extra.heading)}</h2><div class="longform-grid">${extra.sections
+        .map(
+          (s, idx) =>
+            `<div id="sec-${idx + 1}" class="sec-block"><h3>${esc(s.title)}</h3>${renderParagraphs(s.text)}</div>`,
+        )
+        .join("")}</div></section>${related}</article>${closing(cta)}`;
+    }
+    return `<article class="wrap page-company page-about">${trail}<div class="lead"><div><h1>${esc(h1)}</h1><p>${esc(p.summary)}</p><div class="actions">${cta}${phone}</div></div><figure>${shot(extra.photos[0], true)}</figure></div><div id="overview" class="reading"><div><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}<p><a class="overview" href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=1134028" rel="noopener">Verify California CSLB License #1134028 (C-33) ${icon("arrow")}</a></p></div><aside><h2>Vista headquarters</h2><p>West Pacific Painting Inc. operates out of Vista, CA serving 18 North County communities with residential, commercial, and HOA painting.</p><a href="/our-process/">See our painting process ${icon("arrow")}</a>${phone}</aside></div><section class="field"><h2 id="details">${esc(extra.heading)}</h2><div class="duet reverse"><div class="steps-copy">${extra.sections
+      .slice(0, 3)
+      .map(
+        (s, idx) =>
+          `<div id="sec-${idx + 1}" class="sec-block"><h3>${esc(s.title)}</h3>${renderParagraphs(s.text)}</div>`,
+      )
+      .join(
+        "",
+      )}</div><div class="paired">${shot(extra.photos[1])}${shot(extra.photos[2])}</div></div></section>${related}</article>${closing(cta)}`;
+  }
+
+  // 6. Tools Detail — interactive tool IMMEDIATELY first!
+  if (group === "tools") {
+    const related = renderRelatedBlock(
+      path,
+      group,
+      "",
+      "More planning tools & guides",
+      used,
+      true,
+    );
+    const sectionBlocks = extra.sections
+      .map(
+        (s, idx) =>
+          `<div id="sec-${idx + 1}" class="sec-block"><h3>${esc(s.title)}</h3>${renderParagraphs(s.text)}</div>`,
+      )
+      .join("");
+    return `<div class="wrap toolbox page-tool">${trail}<div class="tool-head"><h1>${esc(h1)}</h1><p class="toolbox-lead">${esc(p.summary)}</p></div><div id="tool-app">${toolPage(slug)}</div><section id="overview" class="tool-guide"><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}${src}</section><section class="field tool-details"><h2 id="details">${esc(extra.heading)}</h2><div class="longform-grid">${sectionBlocks}</div><div class="example-band">${renderExample(path, "Worked planning example")}</div></section>${renderSpecTable(path, group)}${faqBlock(path, "Frequently asked questions")}${related}</div>${closing(cta)}`;
+  }
+
+  // 7. Tools Hub
+  if (path === "/tools/") {
+    const related = renderRelatedBlock(
+      path,
+      group,
+      "",
+      "Related painting guides",
+      used,
+      true,
+    );
+    return `<div class="wrap page-hub page-tools-hub">${trail}<div class="hub-head"><h1>${esc(h1)}</h1><p class="page-lead">${esc(p.summary)}</p></div>${buildToolsHub()}<section id="overview" class="hub-overview"><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}</section>${related}</div>${closing(cta)}`;
+  }
+
+  // 8. Services Hub — 3 photo-led audience paths + all 18 services grouped cleanly
+  if (path === "/services/") {
+    const related = renderRelatedBlock(
+      path,
+      group,
+      "",
+      "Planning tools & local guides",
+      used,
+      true,
+    );
+    const audienceCards = `<div class="audience-grid">
+      <a class="audience-card audience-primary" href="/services/residential-painting/">${picture("lounge", { eager: true, decorative: true, maxWidth: 1024, sizes: "(max-width: 799px) 92vw, 52vw" })}<span class="audience-copy"><span class="card-title">Residential painting ${icon("arrow")}</span><span class="audience-desc">Interiors, cabinets, trim, drywall, and stucco exteriors for North County homes.</span></span></a>
+      <a class="audience-card" href="/services/commercial-painting/">${picture("office", { decorative: true, maxWidth: 768, sizes: "(max-width: 799px) 92vw, 36vw" })}<span class="audience-copy"><span class="card-title">Commercial painting ${icon("arrow")}</span><span class="audience-desc">Offices, retail suites, and warehouses phased around your operating schedule.</span></span></a>
+      <a class="audience-card" href="/services/hoa-painting/">${picture("commons", { decorative: true, maxWidth: 768, sizes: "(max-width: 799px) 92vw, 36vw" })}<span class="audience-copy"><span class="card-title">HOA &amp; multifamily painting ${icon("arrow")}</span><span class="audience-desc">Multi-building exteriors, condos, and corridors with written specs and clear notices.</span></span></a>
+    </div>`;
+    const grouped = indexGroups(
+      "All 18 painting services by need",
       [
         [
-          "Homes and interiors",
-          "lounge",
+          "Homes & interiors",
+          "blue",
           [
             "residential-painting",
             "interior-painting",
@@ -918,7 +1068,7 @@ export function content(r: (typeof routes)[number]) {
           ],
         ],
         [
-          "Exteriors and wood",
+          "Exteriors & wood",
           "patio",
           [
             "exterior-painting",
@@ -928,8 +1078,8 @@ export function content(r: (typeof routes)[number]) {
           ],
         ],
         [
-          "Businesses and communities",
-          "commons",
+          "Businesses & communities",
+          "suite",
           [
             "commercial-hoa-painting",
             "commercial-painting",
@@ -943,9 +1093,22 @@ export function content(r: (typeof routes)[number]) {
         ],
       ],
       "services",
-    ),
-    "/service-areas/": indexGroups(
-      "Find your community",
+    );
+    return `<div class="wrap page-hub page-services-hub">${trail}<div class="hub-head"><h1>${esc(h1)}</h1><p class="page-lead">${esc(p.summary)}</p><div class="actions">${cta}${phone}</div></div>${audienceCards}${grouped}<section id="overview" class="hub-overview"><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}</section>${related}</div>${closing(cta)}`;
+  }
+
+  // 9. Service Areas Hub — ZIP checker FIRST before grouped 3-region directory
+  if (path === "/service-areas/") {
+    const related = renderRelatedBlock(
+      path,
+      group,
+      "",
+      "Explore services & tools",
+      used,
+      true,
+    );
+    const areaGroups = indexGroups(
+      "18 North County communities by region",
       [
         [
           "Coastal North County",
@@ -985,119 +1148,268 @@ export function content(r: (typeof routes)[number]) {
         ],
       ],
       "service-areas",
-    ),
-    "/resources/": buildFilterHub(
-      "resources",
-      `Browse all ${guides.length} painting guides & comparisons`,
-      "Filter by cost & bid comparison, Southern California paint colors, brand chemistry, or HOA and compliance guides.",
-      "guide",
-      "guides",
-    ),
-    "/tools/": buildToolsHub(),
-    "/sitemap/": buildHtmlSitemap(),
-    "/projects/": gallery(visualLinks(groups("projects"))),
-    "/contact/": `<h2>Contact details</h2><div class="links">${phone}<a href="sms:+17604213216">Text (760) 421-3216</a><a href="mailto:info@wppaint.com">info@wppaint.com</a></div><p>Monday–Friday, 8 am–6 pm<br>Saturday, 9 am–5 pm · Pacific time</p>${quick}`,
-    "/faq/":
-      "<h2>Do I need to choose a color first?</h2><p>No. Start with the surfaces and note any existing colors you want to match. Confirm physical samples in the room before deciding.</p><h2>Does a request reserve a visit?</h2><p>A visit is arranged separately. Let us know which days work best and how to reach you.</p>" +
-      buildFilterHub(
-        "faq",
-        `Diagnostic painting Q&A library (${groups("faq").length} topics)`,
-        "Filter technical questions across stucco cracks, coastal salt air, drywall texture, cabinets, decks, California HOA rules, commercial OSHA specs, and quotes.",
-        "topic",
-        "topics",
-      ),
-    "/about/":
-      '<p><a href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=1134028">Verify California CSLB License #1134028 (C-33)</a></p>',
-  };
+    );
+    return `<div class="wrap page-hub page-areas-hub">${trail}<div class="hub-head"><h1>${esc(h1)}</h1><p class="page-lead">${esc(p.summary)}</p></div><section class="hub-zip-first">${zipCheckerWidget("Check your North County ZIP", "h2")}</section>${areaGroups}<section id="overview" class="hub-overview"><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}</section>${related}</div>${closing(cta)}`;
+  }
 
+  // 10. Painting Ideas Hub (/projects/)
+  if (path === "/projects/") {
+    const related = renderRelatedBlock(
+      path,
+      group,
+      "",
+      "Related painting services & tools",
+      used,
+      true,
+    );
+    return `<div class="wrap page-ideas page-projects-hub">${trail}<div class="hub-head"><h1>${esc(h1)}</h1><p class="page-lead">${esc(p.summary)}</p><div class="actions">${cta}<a class="overview" href="/contact/">Request real project references ${icon("arrow")}</a></div></div>${gallery(visualLinks(groups("projects")))}<section id="overview" class="hub-overview"><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}</section>${related}</div>${closing(cta)}`;
+  }
+
+  // 11. Resources Hub (/resources/) — featured current guide + decision filter pills
+  if (path === "/resources/") {
+    const featuredPath = "/resources/house-painting-cost-san-diego/";
+    const featRoute = routeMap.get(featuredPath);
+    const featPage = pages[featuredPath];
+    const featuredCard =
+      featRoute && featPage
+        ? `<section class="featured-guide"><div class="duet"><div class="featured-copy"><span class="hub-tag">Featured guide</span><h2><a href="${featuredPath}">${esc(featRoute.h1)}</a></h2><p>${esc(featPage.summary)}</p><div class="section-foot"><a class="cta" href="${featuredPath}">Read the cost guide ${icon("arrow")}</a><a class="overview" href="/tools/painting-cost-calculator/">Try the scope calculator ${icon("arrow")}</a></div></div>${picture("plans", { eager: true, maxWidth: 1024, sizes: "(max-width: 799px) 92vw, 44vw" })}</div></section>`
+        : "";
+    return `<div class="wrap page-hub page-resources-hub">${trail}<div class="hub-head"><h1>${esc(h1)}</h1><p class="page-lead">${esc(p.summary)}</p></div>${featuredCard}${buildFilterHub("resources", `Browse all ${guides.length} painting guides & comparisons`, "Filter by cost & bids, Southern California paint colors, coating chemistry, or HOA & prep planning.", "guide", "guides")}</div>${closing(cta)}`;
+  }
+
+  // 12. FAQ Hub (/faq/) — local keyword search + category pills + crawlable links
+  if (path === "/faq/") {
+    const searchControl = `<div class="faq-search-bar"><label class="faq-search">Search questions<input id="faq-search" type="search" placeholder="Search stucco, cabinets, HOA, salt air…"></label><button type="button" id="faq-search-clear" class="secondary-btn" hidden>Clear</button></div>`;
+    return `<div class="wrap page-hub page-faq-hub">${trail}<div class="hub-head"><h1>${esc(h1)}</h1><p class="page-lead">${esc(p.summary)}</p></div>${buildFilterHub("faq", `Browse ${allFaqRoutes.length} painting questions`, "Search by keyword or pick a surface category to jump straight to a detailed answer.", "topic", "topics", searchControl)}</div>${closing(cta)}`;
+  }
+
+  // 13. Service Detail (/services/*) — bespoke worked cabinet structure + Residential/Commercial/HOA tone
+  if (group === "services") {
+    const related = renderRelatedBlock(
+      path,
+      group,
+      service,
+      "Related painting services & guides",
+      used,
+      true,
+    );
+    const tone = serviceAudienceNote(service);
+    const isCabinet = path === "/services/cabinet-refinishing/";
+
+    if (isCabinet) {
+      used.add("island");
+      const cabinetStory = `<section class="field cabinet-story">
+        <h2>Keep the layout. Change the finish.</h2>
+        <p>Refinishing keeps structurally sound cabinet boxes, countertops, and plumbing intact while upgrading the visible surfaces. Doors and drawer fronts are numbered, degreased, sanded, primed, and fine-finish sprayed while frames are masked and coated cleanly on site.</p>
+        <div class="cabinet-trio">
+          <div class="story-crop">${picture("navy", { maxWidth: 768, sizes: "(max-width: 799px) 92vw, 30vw" })}<p>Crisp cut lines around shaker edges, drawers, and contrasting uppers.</p></div>
+          <div class="story-crop">${picture("whitework", { maxWidth: 768, sizes: "(max-width: 799px) 92vw, 30vw" })}<p>Degreased, pore-sealed panels leveled smoothly without brush marks.</p></div>
+          <div class="story-crop">${picture("island", { maxWidth: 768, sizes: "(max-width: 799px) 92vw, 30vw" })}<p>Durable satin and semi-gloss 2K coatings built for kitchen steam and daily touch.</p></div>
+        </div>
+        <div class="section-foot"><a class="cta" href="/tools/cabinet-painting-cost-calculator/">Estimate by door &amp; drawer count ${icon("arrow")}</a><a class="overview" href="/free-estimate/?service=cabinet-refinishing">Carry Cabinets into the estimate form ${icon("arrow")}</a></div>
+      </section>`;
+      const sectionBlocks = extra.sections
+        .map(
+          (s, idx) =>
+            `<div id="sec-${idx + 1}" class="sec-block"><h3>${esc(s.title)}</h3>${renderParagraphs(s.text)}</div>`,
+        )
+        .join("");
+      return `<article class="wrap article page-service page-cabinets">${trail}
+        <div class="lead"><div><h1>${esc(h1)}</h1><p>${esc(p.summary)}</p><div class="actions">${cta}${phone}</div></div><figure>${shot(extra.photos[0], true)}</figure></div>
+        ${cabinetStory}
+        <div id="overview" class="reading"><div><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}${src}</div><aside class="${tone.cls}"><h2>${esc(tone.title)}</h2><p>${esc(tone.copy)}</p><a href="/tools/cabinet-painting-cost-calculator/">Count doors &amp; drawers ${icon("arrow")}</a></aside></div>
+        <section class="field"><h2 id="details">${esc(extra.heading)}</h2><div class="longform-grid">${sectionBlocks}</div><div class="example-band">${renderExample(path, "A practical North County example")}</div></section>
+        ${processTimeline(path)}
+        ${renderSpecTable(path, group, { collapsible: true, summary: "Primer, sheen & substrate specifications" })}
+        ${faqBlock(path, "Frequently asked questions")}
+        ${related}
+      </article>${closing(cta)}`;
+    }
+
+    const toolHref = extra.cost?.direct
+      ? "/free-estimate/" + qs
+      : "/tools/painting-cost-calculator/" +
+        (service ? "?service=" + esc(service) : "");
+    const toolLabel = extra.cost?.direct
+      ? "Request a written estimate"
+      : "Explore painting scope";
+    const headSections = extra.sections
+      .slice(0, 3)
+      .map(
+        (s, idx) =>
+          `<div id="sec-${idx + 1}" class="sec-block"><h3>${esc(s.title)}</h3>${renderParagraphs(s.text)}</div>`,
+      )
+      .join("");
+    const deepSections = extra.sections
+      .slice(3)
+      .map(
+        (s, idx) =>
+          `<div id="sec-${idx + 4}" class="sec-block"><h3>${esc(s.title)}</h3>${renderParagraphs(s.text)}</div>`,
+      )
+      .join("");
+
+    return `<article class="wrap article page-service ${tone.cls}">${trail}
+      <div class="lead"><div><h1>${esc(h1)}</h1><p>${esc(p.summary)}</p><div class="actions">${cta}${phone}</div></div><figure>${shot(extra.photos[0], true)}</figure></div>
+      <div id="overview" class="reading"><div><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}${src}</div><aside class="${tone.cls}"><h2>${esc(extra.cost?.heading || tone.title)}</h2><p>${esc(extra.cost?.text || tone.copy)}</p><a href="${toolHref}">${esc(toolLabel)} ${icon("arrow")}</a></aside></div>
+      <section class="field"><h2 id="details">${esc(extra.heading)}</h2><div class="duet reverse"><div class="steps-copy">${headSections}</div><div class="paired">${shot(extra.photos[1])}${shot(extra.photos[2])}</div></div>${deepSections ? `<div class="longform-grid">${deepSections}</div>` : ""}<div class="example-band">${renderExample(path, "A practical North County example")}</div></section>
+      ${processTimeline(path)}
+      ${renderSpecTable(path, group)}
+      ${faqBlock(path, "Frequently asked questions")}
+      ${related}
+    </article>${closing(cta)}`;
+  }
+
+  // 14. Service Area Detail (/service-areas/*)
+  if (group === "service-areas") {
+    const cityLabel = cityNameForSlug(slug);
+    const related = renderRelatedBlock(
+      path,
+      group,
+      "",
+      `Services and nearby communities around ${cityLabel}`,
+      used,
+      true,
+    );
+    const headSections = extra.sections
+      .slice(0, 3)
+      .map(
+        (s, idx) =>
+          `<div id="sec-${idx + 1}" class="sec-block"><h3>${esc(s.title)}</h3>${renderParagraphs(s.text)}</div>`,
+      )
+      .join("");
+    const deepSections = extra.sections
+      .slice(3)
+      .map(
+        (s, idx) =>
+          `<div id="sec-${idx + 4}" class="sec-block"><h3>${esc(s.title)}</h3>${renderParagraphs(s.text)}</div>`,
+      )
+      .join("");
+    return `<article class="wrap article page-area">${trail}
+      <div class="lead"><div><h1>${esc(h1)}</h1><p>${esc(p.summary)}</p><div class="actions">${cta}${phone}</div></div><figure>${shot(extra.photos[0], true)}</figure></div>
+      ${renderSpecTable(path, group)}
+      <div id="overview" class="reading"><div><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}${src}</div><aside><h2>Confirm your ${esc(cityLabel)} ZIP</h2><p>Share your street ZIP or neighborhood name so we can confirm coverage and discuss your surfaces.</p><a href="/tools/service-area-checker/">Check a ZIP code ${icon("arrow")}</a></aside></div>
+      <section class="field town"><h2 id="details">${esc(extra.heading)}</h2><div class="duet"><div class="steps-copy">${headSections}</div><div class="paired">${shot(extra.photos[1])}${shot(extra.photos[2])}</div></div>${deepSections ? `<div class="longform-grid">${deepSections}</div>` : ""}<div class="example-band">${renderExample(path, "An example in " + cityLabel)}</div></section>
+      ${faqBlock(path, `Frequently asked questions about painting in ${cityLabel}, CA`)}
+      ${related}
+    </article>${closing(cta)}`;
+  }
+
+  // 15. Painting Ideas Detail (/projects/*) — honest visual finish guides
+  if (group === "projects") {
+    const related = renderRelatedBlock(
+      path,
+      group,
+      "",
+      "Related finish guides & services",
+      used,
+      true,
+    );
+    const text = extra.sections.map(
+      (s, idx) =>
+        `<div id="sec-${idx + 1}" class="sec-block"><h3>${esc(s.title)}</h3>${renderParagraphs(s.text)}</div>`,
+    );
+    const first = text[0] || "";
+    const second = text[1] || "";
+    const last = text.length >= 3 ? text[text.length - 1] : "";
+    const middle = text.length > 3 ? text.slice(2, -1).join("") : "";
+    return `<article class="wrap article page-ideas">${trail}
+      <div class="lead"><div><h1>${esc(h1)}</h1><p>${esc(p.summary)}</p><div class="actions">${cta}<a class="overview" href="/contact/">Request real project references ${icon("arrow")}</a></div></div><figure>${shot(extra.photos[0], true)}</figure></div>
+      <div id="overview" class="reading"><div><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}${src}</div><aside><h2>Looking for documented job references?</h2><p>Tell us your property type and surface scope on our contact page and we’ll share relevant local references.</p><a href="/contact/">Ask for references ${icon("arrow")}</a></aside></div>
+      <section class="field chapter study"><h2 id="details">${esc(extra.heading)}</h2><div class="duet">${first}${shot(extra.photos[1])}</div>${second ? `<div class="duet reverse">${second}${shot(extra.photos[2])}</div>` : ""}${middle ? `<div class="longform-grid">${middle}</div>` : ""}<div class="duet final-pair">${last}${renderExample(path, "What to inspect up close")}</div></section>
+      ${renderSpecTable(path, group)}
+      ${faqBlock(path, "Frequently asked questions")}
+      ${related}
+    </article>${closing(cta)}`;
+  }
+
+  // 16. Painting Guides (/resources/*) — author/date stamp + plain .answer-lead + 1 hero + scannable chapters
+  if (group === "resources") {
+    const related = renderRelatedBlock(
+      path,
+      group,
+      "",
+      "Related guides & calculators",
+      used,
+      true,
+    );
+    const firstValidNext =
+      extra.next.find((x) => routeMap.has(x)) || "/free-estimate/";
+    const metaStamp = `<p class="meta-stamp">Planning guide · Reviewed by West Pacific Painting Inc. (CSLB #1134028) · <time datetime="${contentDate}">Updated ${esc(contentMonthLabel)}</time></p>`;
+    const text = extra.sections.map(
+      (s, idx) =>
+        `<div id="sec-${idx + 1}" class="sec-block"><h3>${esc(s.title)}</h3>${renderParagraphs(s.text)}</div>`,
+    );
+    const first = text[0] || "";
+    const second = text[1] || "";
+    const last = text.length >= 3 ? text[text.length - 1] : "";
+    const middle = text.length > 3 ? text.slice(2, -1).join("") : "";
+    return `<article class="wrap article page-guide">${trail}
+      <div class="guide-head">
+        <div class="guide-head-copy">${metaStamp}<h1>${esc(h1)}</h1>${tldrBox(path)}<div class="actions">${cta}<a class="overview" href="${firstValidNext}">${esc(label(firstValidNext))} ${icon("arrow")}</a></div></div>
+        <figure>${shot(extra.photos[0], true)}</figure>
+      </div>
+      <div id="overview" class="reading"><div><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}${src}</div><aside><h2>Put this guide to work</h2><p>Use the matching calculator or share your project surfaces for a written scope.</p><a href="${firstValidNext}">${esc(label(firstValidNext))} ${icon("arrow")}</a></aside></div>
+      <section class="field chapter"><h2 id="details">${esc(extra.heading)}</h2><div class="duet">${first}${shot(extra.photos[1])}</div>${second ? `<div class="duet reverse">${second}${shot(extra.photos[2])}</div>` : ""}${middle ? `<div class="longform-grid">${middle}</div>` : ""}<div class="duet final-pair">${last}${renderExample(path, "Worked planning example")}</div></section>
+      ${processTimeline(path)}
+      ${renderSpecTable(path, group)}
+      ${faqBlock(path, "Frequently asked questions")}
+      ${related}
+    </article>${closing(cta)}`;
+  }
+
+  // 17. FAQ Detail (/faq/*) — direct answer-first, photo ONLY for physical defect/surface topics
+  const showPhoto = isVisualFaq(r);
+  const related = renderRelatedBlock(
+    path,
+    group,
+    "",
+    "Related questions & tools",
+    used,
+    showPhoto,
+  );
   const firstValidNext =
     extra.next.find((x) => routeMap.has(x)) || "/free-estimate/";
-  const side = project
-    ? [
-        "Project photography",
-        "These images illustrate materials and design choices. Request a documented West Pacific example for your property type.",
-        "/projects/",
-        "Explore all project types",
-      ]
-    : area
-      ? [
-          "Confirm your location",
-          "Share the property’s ZIP and any neighborhood or building name to verify coverage before arranging a walkthrough.",
-          "/tools/service-area-checker/",
-          "Check the project ZIP",
-        ]
-      : extra.cost
-        ? [
-            extra.cost.heading,
-            extra.cost.text,
-            extra.cost.direct
-              ? "/free-estimate/" + qs
-              : "/tools/painting-cost-calculator/" +
-                (service ? "?service=" + esc(service) : ""),
-            extra.cost.direct
-              ? "Request a written estimate"
-              : "Explore painting costs",
-          ]
-        : legal
-          ? [
-              "Questions about this page",
-              "Reach West Pacific Painting Inc. in Vista, California.",
-              "/contact/",
-              "Contact us",
-            ]
-          : group === "resources" || group === "faq"
-            ? [
-                "Plan your project",
-                "Pair this technical guide with our matching interactive calculator or written scope walkthrough.",
-                firstValidNext,
-                label(firstValidNext),
-              ]
-            : [
-                "Talk to West Pacific",
-                "Call Vista HQ with your city and the room, building, or surface you have in mind.",
-                "/free-estimate/",
-                "Request an estimate",
-              ];
+  const metaStamp = `<p class="meta-stamp">${esc(r.category || "Painting Q&A")} · West Pacific Painting Inc. (CSLB #1134028) · <time datetime="${contentDate}">Updated ${esc(contentMonthLabel)}</time></p>`;
+  const sectionBlocks = extra.sections
+    .map(
+      (s, idx) =>
+        `<div id="sec-${idx + 1}" class="sec-block"><h3>${esc(s.title)}</h3>${renderParagraphs(s.text)}</div>`,
+    )
+    .join("");
 
-  const metaStamp =
-    group === "resources" || group === "faq"
-      ? `<p class="meta-stamp">${group === "faq" ? "Diagnostic Q&A" : "Planning guide"} · Reviewed by West Pacific Painting Inc. (CSLB #1134028) · <time datetime="${contentDate}">Updated ${esc(contentMonthLabel)}</time></p>`
-      : "";
-
-  const bodyParagraphs = renderParagraphs(p.body);
-
-  return `<article class="wrap article">${trail}
- <div class="lead"><div><h1>${esc(h1)}</h1><p>${esc(p.summary)}</p>${legal ? phone : action}</div>
- <figure>${shot(extra.photos[0], true)}<figcaption>Illustrative photograph${project ? " · Design reference only" : ""}</figcaption></figure></div>
- ${tocNav}
- ${tldrBox(path)}
- <div id="overview" class="reading${directory ? " single" : ""}"><div>${metaStamp}<h2>${esc(p.heading)}</h2>${bodyParagraphs}${src}${specials[path] || ""}</div>
- ${directory ? "" : `<aside><h2>${esc(side[0])}</h2><p>${esc(side[1])}</p><a href="${side[2]}">${esc(side[3])} ${icon("arrow")}</a>${!service && !area && group !== "resources" && group !== "faq" ? phone : ""}</aside>`}</div>
- ${ending}</article>${legal ? "" : closing(project ? cta : action)}`;
-}
-
-function indexGroups(
-  title: string,
-  lists: [string, string, string[]][],
-  group: string,
-) {
-  return `<section class="indices"><h2>${esc(title)}</h2><div class="three">${lists.map(([heading, img, slugs]) => `<div class="group-col">${shot(img, false, true)}<h3>${esc(heading)}</h3>${links(slugs.map((s) => "/" + group + "/" + s + "/").filter((p) => routeMap.has(p)))}</div>`).join("")}</div></section>`;
-}
-
-function visualLinks(paths: string[]) {
-  return `<div class="visual-links">${paths.map((x) => `<a class="visual-card" href="${x}">${shot(book[x].photos[0], false, true)}<span class="card-title">${esc(label(x))} ${icon("arrow")}</span></a>`).join("")}</div>`;
+  return `<article class="wrap article page-faq${showPhoto ? "" : " page-faq-text"}">${trail}
+    <div class="faq-detail-head${showPhoto ? " has-photo" : ""}">
+      <div class="faq-detail-copy">${metaStamp}<h1>${esc(h1)}</h1>${tldrBox(path)}<div class="actions">${cta}<a class="overview" href="${firstValidNext}">${esc(label(firstValidNext))} ${icon("arrow")}</a></div></div>
+      ${showPhoto ? `<figure>${shot(extra.photos[0], true)}</figure>` : ""}
+    </div>
+    <div id="overview" class="reading"><div><h2>${esc(p.heading)}</h2>${renderParagraphs(p.body)}${src}</div><aside>${renderExample(path, "Practical example")}<a href="${firstValidNext}">${esc(label(firstValidNext))} ${icon("arrow")}</a></aside></div>
+    <section class="field"><h2 id="details">${esc(extra.heading)}</h2>${
+      showPhoto
+        ? `<div class="duet"><div class="steps-copy">${extra.sections
+            .slice(0, 2)
+            .map(
+              (s, idx) =>
+                `<div id="sec-${idx + 1}" class="sec-block"><h3>${esc(s.title)}</h3>${renderParagraphs(s.text)}</div>`,
+            )
+            .join("")}</div>${shot(extra.photos[1])}</div>${
+            extra.sections.length > 2
+              ? `<div class="longform-grid">${extra.sections
+                  .slice(2)
+                  .map(
+                    (s, idx) =>
+                      `<div id="sec-${idx + 3}" class="sec-block"><h3>${esc(s.title)}</h3>${renderParagraphs(s.text)}</div>`,
+                  )
+                  .join("")}</div>`
+              : ""
+          }`
+        : `<div class="longform-grid">${sectionBlocks}</div>`
+    }</section>
+    ${renderSpecTable(path, group)}
+    ${faqBlock(path, "More questions on this topic")}
+    ${related}
+  </article>${closing(cta)}`;
 }
 
 export function planningLinks() {
-  const featured = [
-    "/resources/house-painting-cost-san-diego/",
-    "/resources/cabinet-refinishing-vs-replacement/",
-    "/resources/hoa-painting-planning-guide/",
-  ].filter((p) => routeMap.has(p));
-  const rest = guides.filter((g) => !featured.includes(g)).slice(0, 8);
-  const topTools = tools.slice(0, 6);
-  return `<section id="home-tools" class="home-tools"><div class="wrap duet"><div class="related"><h2>Plan a residential, commercial, or HOA project</h2><p>Measure rooms, stucco elevations, decks, or multi-building HOA phases, compare sheen and LRV heat load, or verify your North County ZIP code — ungated before you send any contact details.</p>${links(topTools)}<a class="overview" href="/tools/">Explore all ${tools.length} interactive tools ${icon("arrow")}</a></div>${shot("plans")}</div></section>
-<section class="wrap indices"><div class="section-head"><h2>Painting guides &amp; checklists</h2><p>Compare written quotes line by line, evaluate cabinet refinishing vs. replacement, choose coastal-ready stucco colors, and prepare your home, business, or HOA for Day 1.</p></div>
-${visualLinks(featured)}${links(rest)}<div class="section-foot"><a class="overview" href="/resources/">Browse all ${guides.length} painting guides ${icon("arrow")}</a><a class="overview" href="/faq/">Explore all ${groups("faq").length}+ diagnostic Q&amp;As ${icon("arrow")}</a><a class="overview" href="/sitemap/">Browse full site directory ${icon("arrow")}</a></div></section>
-${closing(start())}`;
+  return "";
 }
