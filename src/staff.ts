@@ -1,5 +1,8 @@
 import { db, expirePhotos } from "./store.js";
 import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const folder = process.env.WP_DATA || ".private";
 const [cmd, id] = process.argv.slice(2);
 expirePhotos();
 if (cmd === "list")
@@ -10,7 +13,7 @@ if (cmd === "list")
       )
       .all(),
   );
-else if (cmd === "show" && id) {
+else if (cmd === "show" && id && /^[0-9a-f-]{36}$/.test(id)) {
   const row = db
     .prepare("SELECT id,created,status,payload FROM leads WHERE id=?")
     .get(id);
@@ -27,7 +30,7 @@ else if (cmd === "show" && id) {
     .prepare("SELECT image FROM photos WHERE id=? AND lead IS NOT NULL")
     .get(id);
   if (!row) throw Error("Unknown attachment");
-  writeFileSync(".private/" + id + ".webp", row.image as Uint8Array, {
+  writeFileSync(join(folder, id + ".webp"), row.image as Uint8Array, {
     flag: "wx",
     mode: 0o600,
   });

@@ -80,6 +80,30 @@
     "secondary": "request a painting quote"
   },
   {
+    "path": "/resources/",
+    "group": "core",
+    "status": "draft",
+    "h1": "San Diego painting guides & checklists",
+    "primary": "San Diego painting guides",
+    "secondary": "cost color and prep checklists"
+  },
+  {
+    "path": "/tools/",
+    "group": "core",
+    "status": "draft",
+    "h1": "Interactive painting calculators & tools",
+    "primary": "painting calculators and tools",
+    "secondary": "gallon sheen primer and LRV tools"
+  },
+  {
+    "path": "/sitemap/",
+    "group": "core",
+    "status": "draft",
+    "h1": "West Pacific Painting site directory",
+    "primary": "West Pacific Painting sitemap",
+    "secondary": "all pages services cities guides"
+  },
+  {
     "path": "/services/residential-painting/",
     "group": "services",
     "status": "draft",
@@ -206,6 +230,22 @@
     "h1": "Trim and door painting",
     "primary": "door and trim painting San Diego",
     "secondary": "baseboard painting"
+  },
+  {
+    "path": "/services/commercial-hoa-painting/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Commercial and HOA painting programs",
+    "primary": "commercial and HOA painting San Diego",
+    "secondary": "multi-building property painting"
+  },
+  {
+    "path": "/services/popcorn-ceiling-removal/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Popcorn ceiling removal and skim coating",
+    "primary": "popcorn ceiling removal San Diego",
+    "secondary": "acoustic ceiling scraping and painting"
   },
   {
     "path": "/service-areas/vista/",
@@ -339,9 +379,9 @@
     "path": "/service-areas/rancho-penasquitos/",
     "group": "service-areas",
     "status": "draft",
-    "h1": "Painters in Rancho Peñasquitos, CA",
-    "primary": "painters in rancho peñasquitos, ca",
-    "secondary": "cabinet painters in Rancho Peñasquitos"
+    "h1": "Painters in Rancho Pe\u00f1asquitos, CA",
+    "primary": "painters in rancho pe\u00f1asquitos, ca",
+    "secondary": "cabinet painters in Rancho Pe\u00f1asquitos"
   },
   {
     "path": "/service-areas/valley-center/",
@@ -405,7 +445,8 @@
     "status": "draft",
     "h1": "What affects house painting cost in San Diego?",
     "primary": "house painting cost San Diego",
-    "secondary": "whole house estimates"
+    "secondary": "whole house estimates",
+    "category": "Cost & Bid Guides"
   },
   {
     "path": "/resources/interior-painting-cost/",
@@ -413,7 +454,8 @@
     "status": "draft",
     "h1": "What affects interior painting cost?",
     "primary": "interior painting cost San Diego",
-    "secondary": "cost to paint a room"
+    "secondary": "cost to paint a room",
+    "category": "Cost & Bid Guides"
   },
   {
     "path": "/resources/exterior-painting-cost/",
@@ -421,7 +463,8 @@
     "status": "draft",
     "h1": "What affects exterior painting cost?",
     "primary": "exterior painting cost San Diego",
-    "secondary": "cost to paint stucco"
+    "secondary": "cost to paint stucco",
+    "category": "Cost & Bid Guides"
   },
   {
     "path": "/resources/cabinet-refinishing-vs-replacement/",
@@ -429,7 +472,8 @@
     "status": "draft",
     "h1": "Should you refinish or replace kitchen cabinets?",
     "primary": "cabinet refinishing vs replacement",
-    "secondary": "cabinet condition"
+    "secondary": "cabinet condition",
+    "category": "Brand & Coating Comparisons"
   },
   {
     "path": "/resources/how-often-to-repaint-house/",
@@ -437,7 +481,8 @@
     "status": "draft",
     "h1": "How often should you repaint your house?",
     "primary": "how often to repaint a house",
-    "secondary": "paint failure signs"
+    "secondary": "paint failure signs",
+    "category": "Prep, HOA & Compliance"
   },
   {
     "path": "/resources/exterior-paint-for-southern-california/",
@@ -445,7 +490,8 @@
     "status": "draft",
     "h1": "Choosing exterior paint in Southern California",
     "primary": "exterior paint Southern California",
-    "secondary": "coastal exterior finishes"
+    "secondary": "coastal exterior finishes",
+    "category": "Brand & Coating Comparisons"
   },
   {
     "path": "/resources/prepare-for-professional-painting/",
@@ -453,7 +499,8 @@
     "status": "draft",
     "h1": "How to prepare for professional painters",
     "primary": "prepare for professional painters",
-    "secondary": "room preparation checklist"
+    "secondary": "room preparation checklist",
+    "category": "Prep, HOA & Compliance"
   },
   {
     "path": "/resources/hoa-painting-planning-guide/",
@@ -461,7 +508,8 @@
     "status": "draft",
     "h1": "How to plan an HOA painting project",
     "primary": "HOA painting planning guide",
-    "secondary": "HOA bid checklist"
+    "secondary": "HOA bid checklist",
+    "category": "Prep, HOA & Compliance"
   },
   {
     "path": "/tools/painting-cost-calculator/",
@@ -469,7 +517,8 @@
     "status": "draft",
     "h1": "Painting cost calculator",
     "primary": "painting cost calculator",
-    "secondary": "project scope estimate"
+    "secondary": "project scope estimate",
+    "category": "Scope & Cost Estimators"
   },
   {
     "path": "/tools/color-visualizer/",
@@ -477,7 +526,8 @@
     "status": "draft",
     "h1": "Paint color visualizer",
     "primary": "paint color visualizer",
-    "secondary": "preview wall colors"
+    "secondary": "preview wall colors",
+    "category": "Color, Sheen, Primer & HOA Tools"
   },
   {
     "path": "/tools/paint-quantity-calculator/",
@@ -485,7 +535,8 @@
     "status": "draft",
     "h1": "How much paint do I need?",
     "primary": "paint quantity calculator",
-    "secondary": "gallons per coat"
+    "secondary": "gallons per coat",
+    "category": "Paint & Stain Gallon Calculators"
   },
   {
     "path": "/tools/service-area-checker/",
@@ -493,7 +544,8 @@
     "status": "draft",
     "h1": "Check your ZIP code for painting service",
     "primary": "painting service ZIP code checker",
-    "secondary": "service area lookup"
+    "secondary": "service area lookup",
+    "category": "Color, Sheen, Primer & HOA Tools"
   },
   {
     "path": "/privacy-policy/",
@@ -510,5 +562,1229 @@
     "h1": "Website terms of use",
     "primary": "West Pacific Painting website terms",
     "secondary": "estimate limitations"
+  },
+  {
+    "path": "/resources/cost-to-paint-2000-sq-ft-house-california/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Cost to paint a 2,000 sq ft house in California",
+    "primary": "cost to paint 2000 sq ft house California",
+    "secondary": "whole house painting budget factors",
+    "category": "Cost & Bid Guides"
+  },
+  {
+    "path": "/resources/cost-to-paint-1500-sq-ft-house-interior/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "What affects 1,500 sq ft interior painting cost",
+    "primary": "cost to paint 1500 sq ft house interior",
+    "secondary": "interior repaint planning guide",
+    "category": "Cost & Bid Guides"
+  },
+  {
+    "path": "/resources/stucco-painting-cost-san-diego/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Stucco painting cost factors in San Diego",
+    "primary": "stucco painting cost San Diego",
+    "secondary": "exterior stucco bid breakdown",
+    "category": "Cost & Bid Guides"
+  },
+  {
+    "path": "/resources/kitchen-cabinet-painting-cost-per-door/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Kitchen cabinet painting scope per door and drawer",
+    "primary": "kitchen cabinet painting cost per door",
+    "secondary": "cabinet spray refinishing variables",
+    "category": "Cost & Bid Guides"
+  },
+  {
+    "path": "/resources/commercial-painting-cost-per-square-foot/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Commercial painting cost drivers per square foot",
+    "primary": "commercial painting cost per square foot",
+    "secondary": "office retail warehouse bid scope",
+    "category": "Cost & Bid Guides"
+  },
+  {
+    "path": "/resources/hoa-exterior-painting-reserve-budget-guide/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "HOA exterior painting reserve budget guide",
+    "primary": "HOA exterior painting reserve budget",
+    "secondary": "multi-building reserve study planning",
+    "category": "Cost & Bid Guides"
+  },
+  {
+    "path": "/resources/drywall-repair-and-texture-matching-cost/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Drywall repair and texture matching scope guide",
+    "primary": "drywall repair and texture matching cost",
+    "secondary": "orange peel knockdown Level 5 prep",
+    "category": "Cost & Bid Guides"
+  },
+  {
+    "path": "/resources/deck-and-fence-staining-cost-california/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Deck and fence staining scope in California",
+    "primary": "deck and fence staining cost California",
+    "secondary": "redwood cedar staining factors",
+    "category": "Cost & Bid Guides"
+  },
+  {
+    "path": "/resources/popcorn-ceiling-removal-and-painting-cost/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Popcorn ceiling removal and skim coating scope",
+    "primary": "popcorn ceiling removal and painting cost",
+    "secondary": "acoustic ceiling testing and smooth finish",
+    "category": "Cost & Bid Guides"
+  },
+  {
+    "path": "/resources/trim-baseboard-door-painting-cost/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Trim, baseboard, and interior door painting scope",
+    "primary": "trim baseboard door painting cost",
+    "secondary": "enamel woodwork painting breakdown",
+    "category": "Cost & Bid Guides"
+  },
+  {
+    "path": "/resources/how-to-compare-three-painting-quotes/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "How to compare three painting quotes accurately",
+    "primary": "how to compare three painting quotes",
+    "secondary": "line-by-line contractor bid checklist",
+    "category": "Cost & Bid Guides"
+  },
+  {
+    "path": "/resources/painting-estimate-red-flags-checklist/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Painting estimate red flags checklist for homeowners",
+    "primary": "painting estimate red flags checklist",
+    "secondary": "spotting vague bids before hiring",
+    "category": "Cost & Bid Guides"
+  },
+  {
+    "path": "/resources/best-warm-white-exterior-paint-southern-california/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Warm white exterior paint guide for Southern California",
+    "primary": "warm white exterior paint Southern California",
+    "secondary": "stucco white undertones in sun",
+    "category": "Paint Color & Undertone"
+  },
+  {
+    "path": "/resources/best-stucco-colors-coastal-san-diego/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Stucco color guide for coastal San Diego homes",
+    "primary": "stucco colors coastal San Diego",
+    "secondary": "marine layer exterior palettes",
+    "category": "Paint Color & Undertone"
+  },
+  {
+    "path": "/resources/spanish-colonial-revival-paint-palettes-san-diego/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Spanish Colonial Revival paint palettes for San Diego",
+    "primary": "Spanish Colonial Revival paint palettes San Diego",
+    "secondary": "terracotta tile roof and stucco colors",
+    "category": "Paint Color & Undertone"
+  },
+  {
+    "path": "/resources/midcentury-modern-exterior-paint-colors-california/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Midcentury modern exterior paint colors in California",
+    "primary": "midcentury modern exterior paint colors California",
+    "secondary": "ranch and post-and-beam palettes",
+    "category": "Paint Color & Undertone"
+  },
+  {
+    "path": "/resources/best-kitchen-cabinet-paint-colors-san-diego/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Kitchen cabinet paint colors for bright coastal homes",
+    "primary": "kitchen cabinet paint colors San Diego",
+    "secondary": "warm whites greiges and navy islands",
+    "category": "Paint Color & Undertone"
+  },
+  {
+    "path": "/resources/lrv-light-reflectance-value-guide-stucco/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Light Reflectance Value (LRV) guide for stucco homes",
+    "primary": "LRV light reflectance value guide stucco",
+    "secondary": "preventing heat cracking on exterior walls",
+    "category": "Paint Color & Undertone"
+  },
+  {
+    "path": "/resources/how-north-south-coastal-light-changes-paint-color/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "How coastal and directional light shifts paint color",
+    "primary": "how coastal light changes paint color",
+    "secondary": "north south east west light undertones",
+    "category": "Paint Color & Undertone"
+  },
+  {
+    "path": "/resources/hoa-approved-color-palettes-north-county-san-diego/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Navigating HOA color palettes in North County San Diego",
+    "primary": "HOA approved color palettes North County San Diego",
+    "secondary": "ARC color board approval guide",
+    "category": "Paint Color & Undertone"
+  },
+  {
+    "path": "/resources/best-trim-colors-for-stucco-homes/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Trim and fascia color pairings for stucco exteriors",
+    "primary": "trim colors for stucco homes",
+    "secondary": "contrast ratios and crisp architectural lines",
+    "category": "Paint Color & Undertone"
+  },
+  {
+    "path": "/resources/best-front-door-colors-spanish-tile-roof/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Front door paint colors for Spanish tile roofs",
+    "primary": "front door colors Spanish tile roof",
+    "secondary": "entry door sheen and UV stability",
+    "category": "Paint Color & Undertone"
+  },
+  {
+    "path": "/resources/dunn-edwards-swiss-coffee-vs-white-picket-fence/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Dunn-Edwards Swiss Coffee vs. White Picket Fence",
+    "primary": "Swiss Coffee vs White Picket Fence",
+    "secondary": "Southern California warm white comparison",
+    "category": "Paint Color & Undertone"
+  },
+  {
+    "path": "/resources/sherwin-williams-alabaster-vs-pure-white/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Sherwin-Williams Alabaster vs. Pure White in SoCal light",
+    "primary": "Alabaster vs Pure White California light",
+    "secondary": "interior wall and trim white pairing",
+    "category": "Paint Color & Undertone"
+  },
+  {
+    "path": "/resources/benjamin-moore-white-dove-vs-simply-white/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Benjamin Moore White Dove vs. Simply White comparison",
+    "primary": "White Dove vs Simply White comparison",
+    "secondary": "cabinet and interior white undertones",
+    "category": "Paint Color & Undertone"
+  },
+  {
+    "path": "/resources/best-exterior-wood-stain-colors-redwood-cedar/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Exterior wood stain tones for redwood and cedar",
+    "primary": "exterior wood stain colors redwood cedar",
+    "secondary": "UV pigment longevity on California wood",
+    "category": "Paint Color & Undertone"
+  },
+  {
+    "path": "/resources/interior-accent-wall-and-trim-sheen-pairing/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Pairing interior wall colors with trim and ceiling sheens",
+    "primary": "interior accent wall and trim sheen pairing",
+    "secondary": "eggshell vs semi-gloss visual contrast",
+    "category": "Paint Color & Undertone"
+  },
+  {
+    "path": "/resources/elastomeric-vs-acrylic-paint-for-stucco/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Elastomeric vs. 100% acrylic paint for stucco",
+    "primary": "elastomeric vs acrylic paint for stucco",
+    "secondary": "breathability vapor drive and crack bridging",
+    "category": "Brand & Coating Comparisons"
+  },
+  {
+    "path": "/resources/sherwin-williams-vs-dunn-edwards-california/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Sherwin-Williams vs. Dunn-Edwards for California homes",
+    "primary": "Sherwin-Williams vs Dunn-Edwards California",
+    "secondary": "Southwest UV and stucco coating systems",
+    "category": "Brand & Coating Comparisons"
+  },
+  {
+    "path": "/resources/sherwin-williams-vs-benjamin-moore-exterior/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Sherwin-Williams vs. Benjamin Moore exterior paints",
+    "primary": "Sherwin-Williams vs Benjamin Moore exterior",
+    "secondary": "coastal color retention and resin durability",
+    "category": "Brand & Coating Comparisons"
+  },
+  {
+    "path": "/resources/2k-polyurethane-vs-conversion-varnish-cabinets/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "2K polyurethane vs. conversion varnish for cabinets",
+    "primary": "2K polyurethane vs conversion varnish cabinets",
+    "secondary": "KCMA chemical resistance and VOC compliance",
+    "category": "Brand & Coating Comparisons"
+  },
+  {
+    "path": "/resources/urethane-alkyd-enamel-vs-latex-trim/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Urethane alkyd enamel vs. acrylic latex for trim",
+    "primary": "urethane alkyd enamel vs latex trim",
+    "secondary": "blocking resistance and non-yellowing finish",
+    "category": "Brand & Coating Comparisons"
+  },
+  {
+    "path": "/resources/flat-vs-eggshell-vs-satin-interior-walls/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Flat vs. eggshell vs. satin paint for interior walls",
+    "primary": "flat vs eggshell vs satin interior walls",
+    "secondary": "MPI sheen guide for California daylight",
+    "category": "Brand & Coating Comparisons"
+  },
+  {
+    "path": "/resources/semi-transparent-vs-solid-deck-stain-california/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Semi-transparent vs. solid deck stain in California",
+    "primary": "semi-transparent vs solid deck stain California",
+    "secondary": "peeling prevention and maintenance cycles",
+    "category": "Brand & Coating Comparisons"
+  },
+  {
+    "path": "/resources/pva-primer-vs-bonding-primer-vs-shellac/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "PVA primer vs. bonding primer vs. shellac stain-blocker",
+    "primary": "PVA primer vs bonding primer vs shellac",
+    "secondary": "matching primer chemistry to substrate",
+    "category": "Brand & Coating Comparisons"
+  },
+  {
+    "path": "/resources/zero-voc-paint-guide-california-sdapcd/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Zero-VOC and low-VOC paint guide under SDAPCD Rule 67.0.1",
+    "primary": "zero VOC paint guide California SDAPCD",
+    "secondary": "San Diego architectural coating limits",
+    "category": "Brand & Coating Comparisons"
+  },
+  {
+    "path": "/resources/spray-vs-brush-and-roll-exterior-stucco/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Spray and back-roll vs. brush and roll on stucco",
+    "primary": "spray vs brush and roll exterior stucco",
+    "secondary": "pinhole sealing and film thickness control",
+    "category": "Brand & Coating Comparisons"
+  },
+  {
+    "path": "/resources/california-davis-stirling-hoa-painting-rules/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "California Davis-Stirling rules for HOA painting projects",
+    "primary": "California Davis-Stirling HOA painting rules",
+    "secondary": "Civil Code 4360 4765 5550 board guide",
+    "category": "Prep, HOA & Compliance"
+  },
+  {
+    "path": "/resources/sb-326-balcony-inspections-and-hoa-painting/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Coordinating SB-326 balcony inspections with HOA painting",
+    "primary": "SB-326 balcony inspections HOA painting",
+    "secondary": "exterior elevated elements waterproofing sequence",
+    "category": "Prep, HOA & Compliance"
+  },
+  {
+    "path": "/resources/epa-lead-safe-rrp-painting-pre-1978-california/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "EPA Lead-Safe RRP practices for pre-1978 California homes",
+    "primary": "EPA Lead-Safe RRP painting pre-1978 California",
+    "secondary": "containment HEPA prep and homeowner rights",
+    "category": "Prep, HOA & Compliance"
+  },
+  {
+    "path": "/resources/how-to-verify-california-c33-painting-license/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "How to verify a California CSLB C-33 painting license",
+    "primary": "verify California C-33 painting license",
+    "secondary": "bond workers comp and SB 216 checks",
+    "category": "Prep, HOA & Compliance"
+  },
+  {
+    "path": "/resources/commercial-painting-coi-cg2010-cg2037-guide/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Commercial painting COI, CG 20 10 & CG 20 37 guide",
+    "primary": "commercial painting COI CG 20 10 CG 20 37",
+    "secondary": "additional insured requirements for facility managers",
+    "category": "Prep, HOA & Compliance"
+  },
+  {
+    "path": "/tools/interior-painting-cost-calculator/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "Interior painting scope calculator",
+    "primary": "interior painting cost calculator",
+    "secondary": "room walls ceiling trim scope planner",
+    "category": "Scope & Cost Estimators"
+  },
+  {
+    "path": "/tools/exterior-stucco-painting-cost-calculator/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "Exterior stucco painting scope calculator",
+    "primary": "exterior stucco painting cost calculator",
+    "secondary": "stucco elevation prep and coat planner",
+    "category": "Scope & Cost Estimators"
+  },
+  {
+    "path": "/tools/cabinet-painting-cost-calculator/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "Kitchen cabinet painting scope calculator",
+    "primary": "cabinet painting cost calculator",
+    "secondary": "cabinet door and drawer refinishing planner",
+    "category": "Scope & Cost Estimators"
+  },
+  {
+    "path": "/tools/room-paint-gallon-calculator/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "Room paint gallon calculator",
+    "primary": "room paint gallon calculator",
+    "secondary": "net wall area and coat calculator",
+    "category": "Paint & Stain Gallon Calculators"
+  },
+  {
+    "path": "/tools/12x12-room-paint-calculator/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "12x12 bedroom paint calculator",
+    "primary": "12x12 room paint calculator",
+    "secondary": "how much paint for a 12x12 room",
+    "category": "Paint & Stain Gallon Calculators"
+  },
+  {
+    "path": "/tools/1500-sq-ft-house-paint-calculator/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "1,500 sq ft house paint calculator",
+    "primary": "1500 sq ft house paint calculator",
+    "secondary": "whole house interior paint gallons",
+    "category": "Paint & Stain Gallon Calculators"
+  },
+  {
+    "path": "/tools/2000-sq-ft-house-paint-calculator/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "2,000 sq ft house paint calculator",
+    "primary": "2000 sq ft house paint calculator",
+    "secondary": "two-story home interior gallon estimate",
+    "category": "Paint & Stain Gallon Calculators"
+  },
+  {
+    "path": "/tools/ceiling-paint-calculator/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "Ceiling paint gallon calculator",
+    "primary": "ceiling paint calculator",
+    "secondary": "flat ceiling coverage square footage tool",
+    "category": "Paint & Stain Gallon Calculators"
+  },
+  {
+    "path": "/tools/exterior-house-paint-gallon-calculator/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "Exterior house paint gallon calculator",
+    "primary": "exterior house paint gallon calculator",
+    "secondary": "stucco and siding coverage estimator",
+    "category": "Paint & Stain Gallon Calculators"
+  },
+  {
+    "path": "/tools/deck-and-fence-stain-calculator/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "Deck and fence wood stain calculator",
+    "primary": "deck and fence stain calculator",
+    "secondary": "redwood and cedar stain gallon tool",
+    "category": "Paint & Stain Gallon Calculators"
+  },
+  {
+    "path": "/tools/paint-sheen-selector/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "Interior and exterior paint sheen selector",
+    "primary": "paint sheen selector tool",
+    "secondary": "MPI sheen guide for every room",
+    "category": "Color, Sheen, Primer & HOA Tools"
+  },
+  {
+    "path": "/tools/stucco-primer-selector/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "Stucco primer and sealer selector",
+    "primary": "stucco primer selector",
+    "secondary": "coastal vs inland masonry primer guide",
+    "category": "Color, Sheen, Primer & HOA Tools"
+  },
+  {
+    "path": "/tools/hoa-repaint-budget-planner/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "HOA multi-building repaint scope planner",
+    "primary": "HOA repaint budget planner",
+    "secondary": "phasing access and SB-326 planning tool",
+    "category": "Color, Sheen, Primer & HOA Tools"
+  },
+  {
+    "path": "/tools/paint-color-lrv-checker/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "Exterior paint color LRV checker",
+    "primary": "paint color LRV checker",
+    "secondary": "light reflectance value heat risk tool",
+    "category": "Color, Sheen, Primer & HOA Tools"
+  },
+  {
+    "path": "/faq/how-to-fix-hairline-stucco-cracks-before-painting/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do you fix hairline stucco cracks before painting?",
+    "primary": "fix hairline stucco cracks before painting",
+    "secondary": "elastomeric patch and texture match",
+    "category": "Stucco & Masonry"
+  },
+  {
+    "path": "/faq/what-causes-white-chalky-efflorescence-on-stucco/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What causes white chalky efflorescence on stucco walls?",
+    "primary": "white chalky efflorescence on stucco",
+    "secondary": "alkali salt removal and breathable primer",
+    "category": "Stucco & Masonry"
+  },
+  {
+    "path": "/faq/how-long-must-new-stucco-cure-before-painting/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How long must new stucco cure before painting in California?",
+    "primary": "how long new stucco cure before painting",
+    "secondary": "pH testing and alkali-resistant primer",
+    "category": "Stucco & Masonry"
+  },
+  {
+    "path": "/faq/should-you-back-roll-sprayed-stucco-paint/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Should painters back-roll sprayed exterior stucco?",
+    "primary": "back-roll sprayed exterior stucco",
+    "secondary": "sealing stucco pinholes and film build",
+    "category": "Stucco & Masonry"
+  },
+  {
+    "path": "/faq/why-is-exterior-stucco-paint-blistering-or-bubbling/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Why does exterior stucco paint blister or bubble?",
+    "primary": "why exterior stucco paint blisters",
+    "secondary": "moisture vapor drive and salt contamination",
+    "category": "Stucco & Masonry"
+  },
+  {
+    "path": "/faq/can-you-paint-over-chalky-oxidized-stucco/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Can you paint over chalky oxidized stucco without peeling?",
+    "primary": "paint over chalky oxidized stucco",
+    "secondary": "masonry surface conditioner prep",
+    "category": "Stucco & Masonry"
+  },
+  {
+    "path": "/faq/does-dark-paint-cause-stucco-to-crack-in-california/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Does dark paint cause stucco to crack in California heat?",
+    "primary": "does dark paint cause stucco to crack",
+    "secondary": "LRV threshold and thermal expansion",
+    "category": "Stucco & Masonry"
+  },
+  {
+    "path": "/faq/how-to-match-lace-or-sand-stucco-patch-texture/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do painters match lace or sand stucco patch texture?",
+    "primary": "match lace sand stucco patch texture",
+    "secondary": "blending exterior repairs invisibly",
+    "category": "Stucco & Masonry"
+  },
+  {
+    "path": "/faq/is-elastomeric-coating-bad-for-coastal-stucco/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "When can elastomeric coating trap moisture in coastal stucco?",
+    "primary": "elastomeric coating trap moisture stucco",
+    "secondary": "perm rating and vapor permeability",
+    "category": "Stucco & Masonry"
+  },
+  {
+    "path": "/faq/how-many-coats-of-paint-does-stucco-need/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How many coats of paint does exterior stucco need?",
+    "primary": "how many coats of paint stucco needs",
+    "secondary": "primer plus two finish coats coverage",
+    "category": "Stucco & Masonry"
+  },
+  {
+    "path": "/faq/how-often-do-coastal-san-diego-homes-need-repainting/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How often do coastal San Diego homes need repainting?",
+    "primary": "how often coastal San Diego homes repaint",
+    "secondary": "salt air UV wear intervals",
+    "category": "Coastal Salt Air & Climate"
+  },
+  {
+    "path": "/faq/best-time-of-day-to-paint-near-the-ocean/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What is the best time of day to paint near the ocean?",
+    "primary": "best time of day to paint near ocean",
+    "secondary": "marine layer dew point and dry window",
+    "category": "Coastal Salt Air & Climate"
+  },
+  {
+    "path": "/faq/how-to-remove-salt-residue-before-exterior-painting/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do you remove salt residue before exterior painting?",
+    "primary": "remove salt residue before exterior painting",
+    "secondary": "coastal pre-paint washing method",
+    "category": "Coastal Salt Air & Climate"
+  },
+  {
+    "path": "/faq/how-to-stop-coastal-rust-bleed-on-exterior-trim/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do you stop coastal rust bleed through exterior paint?",
+    "primary": "stop coastal rust bleed exterior paint",
+    "secondary": "stainless fasteners and rust-inhibitive primer",
+    "category": "Coastal Salt Air & Climate"
+  },
+  {
+    "path": "/faq/what-humidity-is-too-high-for-exterior-painting/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What humidity level is too high for exterior painting?",
+    "primary": "humidity too high for exterior painting",
+    "secondary": "dew point margin and surfactant leaching",
+    "category": "Coastal Salt Air & Climate"
+  },
+  {
+    "path": "/faq/what-is-surfactant-leaching-on-fresh-exterior-paint/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What causes glossy brown surfactant leaching streaks on fresh paint?",
+    "primary": "surfactant leaching streaks fresh paint",
+    "secondary": "cool damp morning curing cure",
+    "category": "Coastal Salt Air & Climate"
+  },
+  {
+    "path": "/faq/can-you-paint-exterior-walls-in-95-degree-inland-heat/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Can you paint exterior walls in 95-degree inland heat?",
+    "primary": "paint exterior walls in hot weather",
+    "secondary": "flash drying and following the shade",
+    "category": "Coastal Salt Air & Climate"
+  },
+  {
+    "path": "/faq/how-does-santa-ana-wind-dust-affect-fresh-paint/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do Santa Ana winds and dust affect exterior painting?",
+    "primary": "Santa Ana winds dust exterior painting",
+    "secondary": "wind thresholds and wet film debris",
+    "category": "Coastal Salt Air & Climate"
+  },
+  {
+    "path": "/faq/best-exterior-paint-sheen-for-coastal-fog-and-salt/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What exterior paint sheen holds up best in coastal salt air?",
+    "primary": "best exterior paint sheen coastal salt air",
+    "secondary": "flat vs low-sheen stucco washability",
+    "category": "Coastal Salt Air & Climate"
+  },
+  {
+    "path": "/faq/how-to-prevent-mildew-on-north-facing-coastal-stucco/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do you prevent mildew on shaded north-facing stucco?",
+    "primary": "prevent mildew shaded coastal stucco",
+    "secondary": "bleach wash and mildewcide coatings",
+    "category": "Coastal Salt Air & Climate"
+  },
+  {
+    "path": "/faq/why-do-drywall-patches-flash-through-fresh-paint/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Why do drywall patches flash dull through fresh paint?",
+    "primary": "why drywall patches flash through paint",
+    "secondary": "PVA primer sealing joint compound",
+    "category": "Drywall & Interior Finish"
+  },
+  {
+    "path": "/faq/what-is-level-4-vs-level-5-drywall-finish/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What is the difference between Level 4 and Level 5 drywall finish?",
+    "primary": "Level 4 vs Level 5 drywall finish",
+    "secondary": "GA-214 skim coating for raking light",
+    "category": "Drywall & Interior Finish"
+  },
+  {
+    "path": "/faq/how-to-match-orange-peel-and-knockdown-drywall-texture/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do painters match orange peel and knockdown texture?",
+    "primary": "match orange peel knockdown drywall texture",
+    "secondary": "feathering edges before priming",
+    "category": "Drywall & Interior Finish"
+  },
+  {
+    "path": "/faq/what-causes-roller-lap-marks-on-sunny-interior-walls/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What causes roller lap marks on sunlit interior walls?",
+    "primary": "causes roller lap marks interior walls",
+    "secondary": "keeping a wet edge and sheen choice",
+    "category": "Drywall & Interior Finish"
+  },
+  {
+    "path": "/faq/do-you-need-primer-when-painting-dark-walls-white/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Do you need primer when painting dark interior walls white?",
+    "primary": "need primer painting dark walls white",
+    "secondary": "tinted primer vs extra topcoats",
+    "category": "Drywall & Interior Finish"
+  },
+  {
+    "path": "/faq/how-to-cover-water-stains-on-ceilings-permanently/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do you permanently block water stains on ceilings?",
+    "primary": "cover water stains on ceilings permanently",
+    "secondary": "shellac vs oil stain-blocking primer",
+    "category": "Drywall & Interior Finish"
+  },
+  {
+    "path": "/faq/should-you-paint-ceilings-or-walls-first/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Should professional painters paint ceilings, trim, or walls first?",
+    "primary": "paint ceilings walls or trim first",
+    "secondary": "top-down interior painting sequence",
+    "category": "Drywall & Interior Finish"
+  },
+  {
+    "path": "/faq/how-long-does-low-voc-interior-paint-take-to-cure/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How long does low-VOC interior paint take to fully cure?",
+    "primary": "how long low-VOC interior paint cures",
+    "secondary": "dry to touch vs scrubbable cure time",
+    "category": "Drywall & Interior Finish"
+  },
+  {
+    "path": "/faq/how-to-get-razor-sharp-paint-lines-on-textured-walls/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do painters get sharp cut lines on textured walls?",
+    "primary": "sharp paint lines on textured walls",
+    "secondary": "sealing tape edges and steady brushwork",
+    "category": "Drywall & Interior Finish"
+  },
+  {
+    "path": "/faq/should-popcorn-ceilings-be-tested-for-asbestos-before-removal/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Should popcorn ceilings be tested for asbestos before scraping?",
+    "primary": "test popcorn ceiling asbestos before removal",
+    "secondary": "pre-1980 California testing rules",
+    "category": "Drywall & Interior Finish"
+  },
+  {
+    "path": "/faq/how-long-do-professionally-sprayed-kitchen-cabinets-last/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How long do professionally sprayed kitchen cabinets last?",
+    "primary": "how long sprayed kitchen cabinets last",
+    "secondary": "prep bonding primer and 2K topcoat wear",
+    "category": "Kitchen Cabinets & Trim"
+  },
+  {
+    "path": "/faq/can-you-paint-thermofoil-or-laminate-kitchen-cabinets/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Can you paint thermofoil or laminate kitchen cabinets?",
+    "primary": "paint thermofoil laminate kitchen cabinets",
+    "secondary": "peeling vinyl repair and bonding primers",
+    "category": "Kitchen Cabinets & Trim"
+  },
+  {
+    "path": "/faq/how-to-hide-oak-wood-grain-when-painting-cabinets/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do painters hide heavy oak wood grain on cabinets?",
+    "primary": "hide oak wood grain painting cabinets",
+    "secondary": "grain filling sanding and high-build primer",
+    "category": "Kitchen Cabinets & Trim"
+  },
+  {
+    "path": "/faq/why-do-painted-kitchen-cabinets-chip-around-handles/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Why do painted kitchen cabinets chip around pulls and sinks?",
+    "primary": "why painted cabinets chip around handles",
+    "secondary": "degreasing TSP prep and hard cure enamel",
+    "category": "Kitchen Cabinets & Trim"
+  },
+  {
+    "path": "/faq/should-cabinet-doors-be-sprayed-offsite-or-onsite/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Should cabinet doors be sprayed in a shop or on-site?",
+    "primary": "cabinet doors sprayed offsite vs onsite",
+    "secondary": "dust control rack curing and masking",
+    "category": "Kitchen Cabinets & Trim"
+  },
+  {
+    "path": "/faq/what-primer-stops-wood-tannin-bleed-on-white-cabinets/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What primer stops yellow tannin bleed on white cabinets?",
+    "primary": "primer stops tannin bleed white cabinets",
+    "secondary": "shellac vs high-hide stain blocking",
+    "category": "Kitchen Cabinets & Trim"
+  },
+  {
+    "path": "/faq/should-you-use-oil-or-waterborne-enamel-on-baseboards/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Should you use oil or waterborne urethane enamel on trim?",
+    "primary": "oil vs waterborne enamel on baseboards",
+    "secondary": "yellowing dry time and California VOC",
+    "category": "Kitchen Cabinets & Trim"
+  },
+  {
+    "path": "/faq/how-to-paint-over-glossy-oil-based-trim-with-latex/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do you paint over glossy oil-based trim without peeling?",
+    "primary": "paint over glossy oil trim with latex",
+    "secondary": "solvent wipe scuff sand bonding primer",
+    "category": "Kitchen Cabinets & Trim"
+  },
+  {
+    "path": "/faq/what-sheen-is-best-for-interior-doors-and-baseboards/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What paint sheen works best for interior doors and baseboards?",
+    "primary": "best paint sheen doors and baseboards",
+    "secondary": "satin vs semi-gloss scuff resistance",
+    "category": "Kitchen Cabinets & Trim"
+  },
+  {
+    "path": "/faq/how-to-prepare-a-kitchen-before-cabinet-refinishing/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do homeowners prepare a kitchen before cabinet refinishing?",
+    "primary": "prepare kitchen before cabinet refinishing",
+    "secondary": "emptying counters and appliance access",
+    "category": "Kitchen Cabinets & Trim"
+  },
+  {
+    "path": "/faq/how-dry-must-deck-wood-be-before-staining/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How dry must exterior deck wood be before staining?",
+    "primary": "how dry must deck wood be before staining",
+    "secondary": "15 percent moisture meter check",
+    "category": "Decks, Fences & Wood"
+  },
+  {
+    "path": "/faq/what-is-mill-glaze-on-new-cedar-and-redwood/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What is mill glaze on new redwood or cedar and how is it removed?",
+    "primary": "what is mill glaze redwood cedar",
+    "secondary": "sanding and brightening for stain absorption",
+    "category": "Decks, Fences & Wood"
+  },
+  {
+    "path": "/faq/why-does-solid-deck-stain-peel-in-california-sun/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Why does solid deck stain peel on sun-exposed California decks?",
+    "primary": "why solid deck stain peels California",
+    "secondary": "moisture trapping and surface prep",
+    "category": "Decks, Fences & Wood"
+  },
+  {
+    "path": "/faq/stain-vs-paint-for-exterior-wood-fences-in-san-diego/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Should you stain or paint an exterior wood fence in San Diego?",
+    "primary": "stain vs paint exterior wood fence",
+    "secondary": "maintenance peeling and UV durability",
+    "category": "Decks, Fences & Wood"
+  },
+  {
+    "path": "/faq/how-to-restore-gray-weathered-redwood-deck-boards/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do you restore silver-gray weathered redwood deck boards?",
+    "primary": "restore gray weathered redwood deck",
+    "secondary": "wood cleaner brightener and penetrating oil",
+    "category": "Decks, Fences & Wood"
+  },
+  {
+    "path": "/faq/best-low-voc-wood-stain-for-california-decks/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What low-VOC wood stains comply with California air rules?",
+    "primary": "low-VOC wood stain California compliance",
+    "secondary": "SDAPCD 100 g/L exterior stain limits",
+    "category": "Decks, Fences & Wood"
+  },
+  {
+    "path": "/faq/how-to-prep-and-paint-peeling-wood-fascia-boards/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do you prep and paint peeling wood fascia and eaves?",
+    "primary": "prep paint peeling wood fascia eaves",
+    "secondary": "scraping bare wood oil/acrylic primer",
+    "category": "Decks, Fences & Wood"
+  },
+  {
+    "path": "/faq/can-you-stain-over-previously-painted-deck-boards/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Can you apply wood stain over a previously painted deck?",
+    "primary": "stain over previously painted deck",
+    "secondary": "stripping vs solid deck coating options",
+    "category": "Decks, Fences & Wood"
+  },
+  {
+    "path": "/faq/how-often-should-redwood-fences-be-restained-in-socal/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How often should redwood fences be re-stained in SoCal?",
+    "primary": "how often restain redwood fence SoCal",
+    "secondary": "south facing UV maintenance cycle",
+    "category": "Decks, Fences & Wood"
+  },
+  {
+    "path": "/faq/what-wood-filler-holds-up-best-on-exterior-trim/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What exterior wood filler lasts under paint without shrinking?",
+    "primary": "best exterior wood filler under paint",
+    "secondary": "two-part epoxy vs vinyl spackle",
+    "category": "Decks, Fences & Wood"
+  },
+  {
+    "path": "/faq/how-long-does-hoa-architectural-paint-approval-take/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How long does HOA architectural paint approval take in California?",
+    "primary": "HOA architectural paint approval timeline California",
+    "secondary": "Davis-Stirling review windows and packets",
+    "category": "California HOA & ARC Rules"
+  },
+  {
+    "path": "/faq/what-belongs-in-an-hoa-painting-rfp-specification/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What belongs in a comparable HOA painting RFP specification?",
+    "primary": "HOA painting RFP specification checklist",
+    "secondary": "scope apples-to-apples board bidding",
+    "category": "California HOA & ARC Rules"
+  },
+  {
+    "path": "/faq/how-much-notice-must-hoas-give-residents-before-painting/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How much advance notice should HOAs give residents before painting?",
+    "primary": "HOA resident notice before painting",
+    "secondary": "parking patio clearing and staging calendars",
+    "category": "California HOA & ARC Rules"
+  },
+  {
+    "path": "/faq/what-is-a-monotony-rule-in-hoa-color-palettes/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What is a monotony rule in North County HOA color palettes?",
+    "primary": "HOA monotony rule paint colors",
+    "secondary": "adjacent home color separation standards",
+    "category": "California HOA & ARC Rules"
+  },
+  {
+    "path": "/faq/how-do-hoa-color-mock-up-boards-work/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do exterior HOA color mock-up boards work?",
+    "primary": "HOA exterior color mock-up boards",
+    "secondary": "4x4 sample panels in daylight",
+    "category": "California HOA & ARC Rules"
+  },
+  {
+    "path": "/faq/who-pays-for-condo-balcony-and-front-door-painting/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Who is responsible for condo exterior door and balcony painting?",
+    "primary": "condo exterior door balcony painting responsibility",
+    "secondary": "CC&Rs exclusive-use common area rules",
+    "category": "California HOA & ARC Rules"
+  },
+  {
+    "path": "/faq/how-to-phase-a-multi-building-hoa-exterior-repaint/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do contractors phase a multi-building HOA repaint?",
+    "primary": "phase multi-building HOA exterior repaint",
+    "secondary": "minimizing parking and resident disruption",
+    "category": "California HOA & ARC Rules"
+  },
+  {
+    "path": "/faq/what-insurance-certificates-should-an-hoa-require-from-painters/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What insurance certificates should an HOA require from painters?",
+    "primary": "HOA painter insurance certificate requirements",
+    "secondary": "GL workers comp and additional insured",
+    "category": "California HOA & ARC Rules"
+  },
+  {
+    "path": "/faq/can-hoa-painting-wait-until-after-sb-326-balcony-repairs/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Why should HOA painting wait until after SB-326 balcony repairs?",
+    "primary": "HOA painting after SB-326 balcony repairs",
+    "secondary": "preventing double work on waterproof decks",
+    "category": "California HOA & ARC Rules"
+  },
+  {
+    "path": "/faq/how-do-historic-districts-in-escondido-or-del-mar-review-colors/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do historic or design review boards approve exterior colors?",
+    "primary": "historic design review board exterior colors",
+    "secondary": "Old Escondido Article 65 and Del Mar DRB",
+    "category": "California HOA & ARC Rules"
+  },
+  {
+    "path": "/faq/how-do-commercial-painters-work-in-occupied-offices/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do commercial painters work inside occupied offices safely?",
+    "primary": "commercial painters occupied offices",
+    "secondary": "after-hours phasing and zero-VOC paints",
+    "category": "Commercial & Warehouse Specs"
+  },
+  {
+    "path": "/faq/what-is-dryfall-paint-for-warehouse-ceilings/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What is dryfall paint and why is it used on warehouse ceilings?",
+    "primary": "dryfall paint warehouse ceilings",
+    "secondary": "overspray dust control on open decks",
+    "category": "Commercial & Warehouse Specs"
+  },
+  {
+    "path": "/faq/what-voc-rules-apply-to-commercial-painting-in-san-diego/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What VOC rules apply to commercial painting in San Diego County?",
+    "primary": "commercial painting VOC rules San Diego",
+    "secondary": "SDAPCD Rule 67.0.1 industrial maintenance",
+    "category": "Commercial & Warehouse Specs"
+  },
+  {
+    "path": "/faq/how-to-paint-retail-storefronts-without-losing-business-hours/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How can retail stores repaint without losing business hours?",
+    "primary": "paint retail store without losing hours",
+    "secondary": "night weekend schedules and fast dry",
+    "category": "Commercial & Warehouse Specs"
+  },
+  {
+    "path": "/faq/what-safety-markings-and-coatings-do-warehouses-need/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What floor and safety striping coatings do warehouses need?",
+    "primary": "warehouse safety markings coatings",
+    "secondary": "OSHA aisle striping and epoxy durability",
+    "category": "Commercial & Warehouse Specs"
+  },
+  {
+    "path": "/faq/how-long-must-commercial-tenants-ventilate-after-zero-voc-painting/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How fast can staff return after zero-VOC commercial painting?",
+    "primary": "return to office after zero-VOC painting",
+    "secondary": "re-entry timing and HVAC filtration",
+    "category": "Commercial & Warehouse Specs"
+  },
+  {
+    "path": "/faq/what-prep-is-required-for-tilt-up-concrete-warehouse-walls/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What prep is required to paint tilt-up concrete warehouse walls?",
+    "primary": "prep tilt-up concrete warehouse walls",
+    "secondary": "bond breaker removal and masonry primer",
+    "category": "Commercial & Warehouse Specs"
+  },
+  {
+    "path": "/faq/how-to-schedule-apartment-turnover-painting-efficiently/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do property managers schedule fast apartment turnover painting?",
+    "primary": "schedule apartment turnover painting",
+    "secondary": "standardized color codes and checklists",
+    "category": "Commercial & Warehouse Specs"
+  },
+  {
+    "path": "/faq/what-is-the-difference-between-commercial-and-residential-paint-grades/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How do commercial architectural paints differ from residential lines?",
+    "primary": "commercial vs residential paint grades",
+    "secondary": "scrub cycles touch-up and scuff defense",
+    "category": "Commercial & Warehouse Specs"
+  },
+  {
+    "path": "/faq/what-documents-do-commercial-property-managers-need-before-mobilization/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What documents do facility managers need before painting starts?",
+    "primary": "commercial painting mobilization documents",
+    "secondary": "COI W-9 CSLB license and SDS sheets",
+    "category": "Commercial & Warehouse Specs"
+  },
+  {
+    "path": "/faq/what-is-the-california-cslb-deposit-limit-for-painting-contracts/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What is the California legal deposit limit for a painting contract?",
+    "primary": "California deposit limit painting contract",
+    "secondary": "CSLB 10 percent or 1000 dollar rule",
+    "category": "Prep, Quotes & C-33 Licensing"
+  },
+  {
+    "path": "/faq/why-should-a-painting-quote-list-exact-paint-product-lines/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Why should every painting quote list exact paint product lines?",
+    "primary": "painting quote list exact paint products",
+    "secondary": "preventing contractor-grade substitutions",
+    "category": "Prep, Quotes & C-33 Licensing"
+  },
+  {
+    "path": "/faq/what-does-a-california-c33-painting-license-cover/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What work does a California CSLB C-33 painting license cover?",
+    "primary": "what California C-33 painting license covers",
+    "secondary": "prep coatings and statutory scope",
+    "category": "Prep, Quotes & C-33 Licensing"
+  },
+  {
+    "path": "/faq/how-to-prepare-furniture-and-landscaping-before-painters-arrive/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How should homeowners prepare furniture and plants before painting?",
+    "primary": "prepare furniture plants before painters arrive",
+    "secondary": "clearance masking and Day 1 checklist",
+    "category": "Prep, Quotes & C-33 Licensing"
+  },
+  {
+    "path": "/faq/is-power-washing-always-safe-before-painting-stucco/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Is high-pressure power washing safe for exterior stucco?",
+    "primary": "is power washing safe for stucco",
+    "secondary": "controlled PSI washing vs water intrusion",
+    "category": "Prep, Quotes & C-33 Licensing"
+  },
+  {
+    "path": "/faq/when-does-a-painting-job-require-two-finish-coats-vs-one/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "When does repainting require two full finish coats instead of one?",
+    "primary": "one coat vs two coats painting",
+    "secondary": "uniform sheen hide and warranty durability",
+    "category": "Prep, Quotes & C-33 Licensing"
+  },
+  {
+    "path": "/faq/what-should-you-check-during-a-final-painting-walkthrough/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "What should you inspect during a final painting walkthrough?",
+    "primary": "final painting walkthrough inspection checklist",
+    "secondary": "raking light cut lines hardware and cleanup",
+    "category": "Prep, Quotes & C-33 Licensing"
+  },
+  {
+    "path": "/faq/how-does-california-sb-216-affect-painting-contractor-workers-comp/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How does California SB 216 and SB 1455 affect painting contractors?",
+    "primary": "California SB 216 painting workers comp",
+    "secondary": "C-33 workers compensation deadline 2028",
+    "category": "Prep, Quotes & C-33 Licensing"
+  },
+  {
+    "path": "/faq/why-do-two-painting-estimates-for-the-same-house-differ-widely/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "Why can two painting estimates for the same house differ by thousands?",
+    "primary": "why two painting estimates differ widely",
+    "secondary": "prep hours primer coats and exclusions",
+    "category": "Prep, Quotes & C-33 Licensing"
+  },
+  {
+    "path": "/faq/how-should-homeowners-store-leftover-touch-up-paint-properly/",
+    "group": "faq",
+    "status": "draft",
+    "h1": "How should homeowners store leftover touch-up paint in SoCal?",
+    "primary": "store leftover touch-up paint properly",
+    "secondary": "climate controlled storage and labeling",
+    "category": "Prep, Quotes & C-33 Licensing"
   }
 ]

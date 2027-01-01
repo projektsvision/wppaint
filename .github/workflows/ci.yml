@@ -1,0 +1,31 @@
+name: West Pacific CI & Phase 0-6 Hard Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --include=dev
+      - name: Install Playwright browsers
+        run: npx playwright install chromium firefox webkit --with-deps
+      - name: Build site
+        run: npm run build
+      - name: Execute automated Phase 0-6 hard gates
+        run: npm run gates
+      - name: Upload Phase Gate & Lab Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-gates-qa
+          path: docs/qa/

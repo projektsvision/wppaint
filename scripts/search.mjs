@@ -31,9 +31,9 @@ const review = [];
 for (const r of routes) {
   const html = readFileSync("dist/site" + r.path + "index.html", "utf8");
   const main = html
-    .split('<main id="main">')[1]
-    .split("</main>")[0]
-    .replace(/<[^>]+>/g, " ");
+    .match(/<main[^>]*>([\s\S]*?)<\/main>/)[1]
+    .replace(/<[^>]+>/g, " ")
+    .replaceAll("&amp;", "&");
   const title = html.match(/<title>(.*?)<\/title>/)[1];
   const description = html.match(/name="description" content="([^"]+)"/)[1];
   const used = new Set(normalize(title + " " + main + " " + description));

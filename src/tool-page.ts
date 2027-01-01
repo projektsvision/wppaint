@@ -1,35 +1,211 @@
 import { field, select } from "./forms.js";
-import { scenes, colors } from "./math.js";
+import { scenes, colors, models } from "./math.js";
+import { esc } from "./layout.js";
+
 const script = '<script type="module" src="/tools.js"></script>';
 const compare = `<div class="compare"><canvas id="view" role="img" aria-label="Paint sample preview" width="900" height="600"></canvas>
 <label><span class="endpoints"><span>Original</span><span>Color study</span></span>
 <input type="range" aria-label="Amount of color study visible" id="split" min="0" max="100" value="100"></label><p role="status" id="sceneState"></p></div>`;
+
 export function gallery(list: string) {
   return `<h2>Explore project types</h2><div class="tool" id="gallery">
 <div hidden id="filters">${select("filter", "Work", ["All", "Interior", "Exterior", "Cabinet", "HOA", "Commercial", "Wood"])}${select("location", "Location", ["Any location", "Verified local jobs"])}</div>
-<p role="status" id="empty" hidden>No verified jobs match. Choose any location to browse the planning guides.</p>${list}
+<p role="status" id="galleryCount" class="filter-status"></p><p role="status" id="empty" hidden>No verified jobs match. Choose any location to browse the planning guides.</p>${list}
 <h2>Compare a window trim color</h2><p>Slide between the original photograph and a digital finish study. This illustrates a color choice.</p>
-<div hidden id="comparison">${compare}</div><noscript><img src="/assets/home-760.webp" alt="Original turquoise trim"><img src="/assets/room.webp" alt="Another example of a light, neutral palette"></noscript></div>${script}`;
+<div hidden id="comparison">${compare}</div><noscript><img src="/assets/home-760.webp" width="760" height="507" alt="Original turquoise trim"><img src="/assets/room.webp" width="900" height="1350" alt="Another example of a light, neutral palette"></noscript></div>${script}`;
 }
+
 const transfer =
   '<a class="cta" id="transfer" href="/free-estimate/">Use in my estimate</a>';
-const studio = `<section class="tool studio" id="studio" hidden>${compare.replace('height="600"', 'height="1350"')}
+
+const studio = `<section class="tool studio" id="studio" hidden>${compare}
 <div><div class="pair">${select("scene", "Photograph", Object.keys(scenes))}<label>Surface<select id="surface"></select></label></div>
 <h2>Choose a color</h2><div id="swatches">${Object.entries(colors)
   .map(
     ([name, hex]) =>
-      `<button data-hex="${hex}" data-color="${name}" aria-pressed="false"><i></i><span>${name}<small>${hex}</small></span></button>`,
+      `<button type="button" data-hex="${esc(hex)}" data-color="${esc(name)}" aria-pressed="false"><i aria-hidden="true"></i><span>${esc(name)}<small>${esc(hex)}</small></span></button>`,
   )
   .join("")}</div>
-<div class="buttons"><button id="undo">Undo</button><button id="resetScene">Reset</button><button id="save">Save image</button></div>${transfer}</div></section>`;
+<div class="buttons"><button type="button" id="undo">Undo</button><button type="button" id="resetScene">Reset</button><button type="button" id="save">Save image</button></div>${transfer}</div></section>`;
+
+type ToolSpec = {
+  model: string;
+  cta: string;
+  heading: string;
+  note: string;
+  pricing?: boolean;
+  preset?: Record<string, string>;
+};
+
+const toolMap: Record<string, ToolSpec> = {
+  "interior-painting-cost-calculator": {
+    model: "Interior",
+    cta: "Calculate interior scope",
+    heading: "Interior planning range",
+    note: "Measure room length, width, and wall height. No contact details required.",
+    pricing: true,
+  },
+  "exterior-stucco-painting-cost-calculator": {
+    model: "Exterior",
+    cta: "Calculate exterior scope",
+    heading: "Exterior planning range",
+    note: "Enter paintable exterior square footage, surface type, and story access.",
+    pricing: true,
+    preset: { Surface: "Stucco" },
+  },
+  "cabinet-painting-cost-calculator": {
+    model: "Cabinets",
+    cta: "Calculate cabinet scope",
+    heading: "Cabinet planning range",
+    note: "Count cabinet doors and drawer fronts, then choose spray or brush/roller finish.",
+    pricing: true,
+    preset: { Finish: "Spray" },
+  },
+  "room-paint-gallon-calculator": {
+    model: "Quantity",
+    cta: "Calculate room gallons",
+    heading: "Paint needed",
+    note: "Enter room dimensions and door/window deductions in square feet.",
+  },
+  "12x12-room-paint-calculator": {
+    model: "Quantity",
+    cta: "Calculate 12×12 room paint",
+    heading: "Paint needed (12×12 preset)",
+    note: "Pre-filled for a standard 12 × 12 ft bedroom with 8 ft walls and one door/window opening.",
+    preset: {
+      "Length (ft)": "12",
+      "Width (ft)": "12",
+      "Wall height (ft)": "8",
+      "Wall openings (sq ft)": "35",
+      Surface: "Walls",
+    },
+  },
+  "1500-sq-ft-house-paint-calculator": {
+    model: "HouseGallons",
+    cta: "Calculate 1,500 sq ft paint",
+    heading: "Whole-house paint estimate",
+    note: "Pre-filled for a 1,500 sq ft home interior. Adjust ceiling height, layout, and coat count.",
+    preset: { "Home floor area (sq ft)": "1500" },
+  },
+  "2000-sq-ft-house-paint-calculator": {
+    model: "HouseGallons",
+    cta: "Calculate 2,000 sq ft paint",
+    heading: "Whole-house paint estimate",
+    note: "Pre-filled for a 2,000 sq ft home interior. Adjust ceiling height, layout, and coat count.",
+    preset: { "Home floor area (sq ft)": "2000" },
+  },
+  "ceiling-paint-calculator": {
+    model: "CeilingQuantity",
+    cta: "Calculate ceiling gallons",
+    heading: "Ceiling paint needed",
+    note: "Enter ceiling length and width using standard 350 sq ft/gal dead-flat MPI G1 ceiling coverage.",
+  },
+  "exterior-house-paint-gallon-calculator": {
+    model: "ExteriorGallons",
+    cta: "Calculate exterior gallons",
+    heading: "Exterior paint needed",
+    note: "Accounts for lower coverage on sand, lace, and dash stucco compared to smooth siding.",
+  },
+  "deck-and-fence-stain-calculator": {
+    model: "StainGallons",
+    cta: "Calculate stain gallons",
+    heading: "Wood stain needed",
+    note: "Adjusts gallon coverage for weathered redwood/cedar absorption and California low-VOC stains.",
+  },
+  "paint-sheen-selector": {
+    model: "SheenSelector",
+    cta: "Recommend paint sheen",
+    heading: "Recommended sheen & MPI level",
+    note: "Select your surface, lighting condition, and scrub priority to match the right finish.",
+  },
+  "stucco-primer-selector": {
+    model: "PrimerSelector",
+    cta: "Recommend stucco primer",
+    heading: "Recommended primer system",
+    note: "Match your stucco condition and coastal vs. inland exposure to the right primer spec.",
+  },
+  "hoa-repaint-budget-planner": {
+    model: "HoaPlanner",
+    cta: "Build HOA repaint plan",
+    heading: "Board phasing & scope plan",
+    note: "Estimate project phases, access equipment, and SB-326 coordination steps for multi-building communities.",
+  },
+  "paint-color-lrv-checker": {
+    model: "LrvChecker",
+    cta: "Check LRV & heat risk",
+    heading: "Light reflectance & stucco guidance",
+    note: "Check LRV percentage, thermal stress on stucco, and North County HOA palette suitability.",
+  },
+};
+
 export function toolPage(slug: string) {
-  const quantity = slug === "paint-quantity-calculator",
-    zip = slug === "service-area-checker";
-  const form = `<form class="tool bench" id="planner" hidden><div>${zip ? field("zip", "Property ZIP code", 'inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required') : quantity ? "" : select("kind", "Project", ["Interior", "Exterior", "Cabinets", "Commercial", "HOA"])}
-<div class="pair" id="fields"></div><button class="cta">${zip ? "Check area" : quantity ? "Calculate gallons" : "Show my range"}</button></div>
-<div class="result" tabindex="-1"><h2>${zip ? "Service area" : quantity ? "Paint needed" : "Planning range"}</h2><div role="status"><strong id="answer"></strong><p id="note">${zip ? "We’ll check the ZIP against our area list." : quantity ? "Use feet for dimensions. Enter the total area of doors and windows in square feet." : "Enter measured dimensions for one room, an exterior or a set of cabinets. No contact details needed."}</p></div><p role="alert"></p><div id="use" hidden>${transfer}</div></div></form>`;
+  if (slug === "color-visualizer")
+    return (
+      studio +
+      script +
+      "<noscript>Call (760) 421-3216 for help with your project, or enable JavaScript for the interactive tools.</noscript>"
+    );
+
+  const quantity = slug === "paint-quantity-calculator";
+  const zip = slug === "service-area-checker";
+  const custom = toolMap[slug];
+
+  const modelName =
+    custom?.model || (quantity ? "Quantity" : zip ? "" : "Interior");
+  const fieldCount = modelName ? (models[modelName]?.length ?? 0) : 0;
+  const dataAttrs =
+    (fieldCount ? ` data-fields="${fieldCount}"` : "") +
+    (custom
+      ? ` data-model="${esc(custom.model)}"${custom.pricing ? ' data-pricing="1"' : ""}${custom.preset ? ` data-preset="${esc(JSON.stringify(custom.preset))}"` : ""}`
+      : "");
+
+  const heading = custom
+    ? custom.heading
+    : zip
+      ? "Service area"
+      : quantity
+        ? "Paint needed"
+        : "Planning range";
+
+  const cta = custom
+    ? custom.cta
+    : zip
+      ? "Check area"
+      : quantity
+        ? "Calculate gallons"
+        : "Show my range";
+
+  const note = custom
+    ? custom.note
+    : zip
+      ? "We’ll check the ZIP against our area list."
+      : quantity
+        ? "Use feet for dimensions. Enter the total area of doors and windows in square feet."
+        : "Enter measured dimensions for one room, an exterior or a set of cabinets. No contact details needed.";
+
+  const leadControl = zip
+    ? field(
+        "zip",
+        "Property ZIP code",
+        'inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required',
+      )
+    : quantity || custom
+      ? ""
+      : select("kind", "Project", [
+          "Interior",
+          "Exterior",
+          "Cabinets",
+          "Commercial",
+          "HOA",
+        ]);
+
+  const instantFixed = Boolean(custom && !custom.pricing);
+  const form = `<form class="tool bench" id="planner"${dataAttrs} hidden><div>${leadControl}
+<div class="pair" id="fields"></div><button class="cta">${esc(cta)}</button></div>
+<div class="result" tabindex="-1"><h2>${esc(heading)}</h2><div role="status"><strong id="answer"></strong><p id="note">${esc(note)}</p></div><p role="alert"></p><div id="use"${instantFixed ? "" : " hidden"}>${transfer}</div></div></form>`;
+
   return (
-    (slug === "color-visualizer" ? studio : form) +
+    form +
     script +
     "<noscript>Call (760) 421-3216 for help with your project, or enable JavaScript for the interactive tools.</noscript>"
   );

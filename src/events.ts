@@ -32,7 +32,7 @@ export function track(event: EventName, step?: number) {
   } catch {}
 }
 document.addEventListener("click", (e) => {
-  const href = (e.target as Element).closest("a")?.getAttribute("href");
+  const href = (e.target as Element)?.closest?.("a")?.getAttribute("href");
   if (href?.startsWith("tel:")) track("phone_clicked");
   if (href?.startsWith("mailto:")) track("email_clicked");
   if (href?.startsWith("/services/") && href !== "/services/")
@@ -48,11 +48,10 @@ document
   ?.addEventListener("submit", () => track("estimator_started"), {
     once: true,
   });
-document
-  .getElementById("swatches")
-  ?.addEventListener("click", () => track("color_visualizer_started"), {
-    once: true,
-  });
+document.getElementById("swatches")?.addEventListener("click", (e) => {
+  if ((e.target as Element)?.closest?.("button:not(:disabled)"))
+    track("color_visualizer_started");
+});
 document
   .getElementById("save")
   ?.addEventListener("click", () => track("color_saved"));

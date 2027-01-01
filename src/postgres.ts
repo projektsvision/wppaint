@@ -33,6 +33,7 @@ function createStore(connectionString: string): Storage {
     async receive(key, payload, photos) {
       const client = await pool.connect();
       const id = randomUUID();
+      let releaseErr: Error | undefined;
       try {
         await client.query("BEGIN");
         const data = JSON.stringify(payload);
@@ -66,10 +67,14 @@ function createStore(connectionString: string): Storage {
         await client.query("COMMIT");
         return { leadId: id, replay: false };
       } catch (e) {
-        await client.query("ROLLBACK");
+        releaseErr =
+          e instanceof Error ? e : Error("Database transaction failed");
+        try {
+          await client.query("ROLLBACK");
+        } catch {}
         throw e;
       } finally {
-        client.release();
+        client.release(releaseErr);
       }
     },
   };

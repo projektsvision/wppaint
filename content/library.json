@@ -1,0 +1,278 @@
+[
+  {
+    "id": "adobe",
+    "desc": "White exterior stair and a tiled roof against the sky",
+    "pexels": "3771265",
+    "source": "https://www.pexels.com/photo/old-white-cottage-house-in-sunlight-3771265/"
+  },
+  {
+    "id": "eaves",
+    "desc": "Timber roof overhang above a white courtyard",
+    "pexels": "3771267",
+    "source": "https://www.pexels.com/photo/old-white-house-with-green-garden-3771267/"
+  },
+  {
+    "id": "plans",
+    "desc": "Tape measure and pencil on a floor plan",
+    "pexels": "4792479",
+    "source": "https://www.pexels.com/photo/instruments-prepared-for-measurements-in-house-4792479/"
+  },
+  {
+    "id": "brush",
+    "desc": "Brush beside a stepladder and a taped wall",
+    "pexels": "4792523",
+    "source": "https://www.pexels.com/photo/painter-with-brush-climbing-ladder-during-renovation-work-4792523/"
+  },
+  {
+    "id": "bench",
+    "desc": "Wide brush resting on a weathered board",
+    "pexels": "5318075",
+    "source": "https://www.pexels.com/photo/paint-brush-on-wood-5318075/"
+  },
+  {
+    "id": "meeting",
+    "desc": "Glass meeting room with red chairs",
+    "pexels": "5511131",
+    "source": "https://www.pexels.com/photo/an-interior-of-a-meeting-room-5511131/"
+  },
+  {
+    "id": "sleeve",
+    "desc": "Roller applying a cream finish to a white wall",
+    "pexels": "5583125",
+    "source": "https://www.pexels.com/photo/a-person-holding-a-roller-paint-5583125/"
+  },
+  {
+    "id": "plaster",
+    "desc": "Gloved hand smoothing a wall with a broad knife",
+    "pexels": "5767932",
+    "source": "https://www.pexels.com/photo/worker-leveling-walls-with-trowel-during-repairs-5767932/"
+  },
+  {
+    "id": "hall",
+    "desc": "Sunlight in a freshly painted white hallway",
+    "pexels": "6046819",
+    "source": "https://www.pexels.com/photo/long-hallway-with-parquet-in-residential-building-6046819/"
+  },
+  {
+    "id": "corridor",
+    "desc": "Contrasting doors and white walls in a shared corridor",
+    "pexels": "6238608",
+    "source": "https://www.pexels.com/photo/stylish-white-hall-in-big-apartment-building-6238608/"
+  },
+  {
+    "id": "drywall",
+    "desc": "Taping compound being applied to drywall seams",
+    "pexels": "6474123",
+    "source": "https://www.pexels.com/photo/a-man-in-white-shirt-painting-a-house-6474123/"
+  },
+  {
+    "id": "garage",
+    "desc": "Garage doors and gable trim facing a driveway",
+    "pexels": "7578858",
+    "source": "https://www.pexels.com/photo/for-sale-sign-in-front-of-a-house-7578858/"
+  },
+  {
+    "id": "suite",
+    "desc": "Office corridor with glazed partitions and wooden flooring",
+    "pexels": "8477485",
+    "source": "https://www.pexels.com/photo/hallway-in-between-glass-offices-8477485/"
+  },
+  {
+    "id": "shop",
+    "desc": "Street corner shop with an awning above wood doors",
+    "pexels": "8505922",
+    "source": "https://www.pexels.com/photo/a-coffee-shop-in-the-corner-building-8505922/"
+  },
+  {
+    "id": "shutter",
+    "desc": "Wood shutter beside a white window reveal",
+    "pexels": "9890978",
+    "source": "https://www.pexels.com/photo/window-with-a-wooden-shutter-in-a-beige-wall-9890978/"
+  },
+  {
+    "id": "whitework",
+    "desc": "Light cabinet fronts and a white kitchen island",
+    "pexels": "10628472",
+    "source": "https://www.pexels.com/photo/beautiful-white-kitchen-with-wooden-flooring-10628472/"
+  },
+  {
+    "id": "cracks",
+    "desc": "Fine cracks and wear in a textured wall finish",
+    "pexels": "12326418",
+    "source": "https://www.pexels.com/photo/photograph-of-a-wall-12326418/"
+  },
+  {
+    "id": "racks",
+    "desc": "Tall shelving beside a warehouse aisle",
+    "pexels": "12706241",
+    "source": "https://www.pexels.com/photo/interior-of-a-warehouse-12706241/"
+  },
+  {
+    "id": "rack",
+    "desc": "Clothing displayed along a shop wall",
+    "pexels": "13680054",
+    "source": "https://www.pexels.com/photo/modern-interior-of-a-clothing-store-13680054/"
+  },
+  {
+    "id": "studio",
+    "desc": "Daylight across a shared office and tall windows",
+    "pexels": "18033206",
+    "source": "https://www.pexels.com/photo/simply-and-bright-meeting-room-18033206/"
+  },
+  {
+    "id": "flake",
+    "desc": "Missing finish exposing the rough layer underneath",
+    "pexels": "18321395",
+    "source": "https://www.pexels.com/photo/photo-of-a-damaged-wall-18321395/"
+  },
+  {
+    "id": "island",
+    "desc": "Dark island and light kitchen walls",
+    "pexels": "19889140",
+    "source": "https://www.pexels.com/photo/interior-of-a-modern-minimalist-kitchen-19889140/"
+  },
+  {
+    "id": "navy",
+    "desc": "Navy base cabinets below white upper cabinets",
+    "pexels": "19991839",
+    "source": "https://www.pexels.com/photo/interior-of-a-modern-kitchen-19991839/"
+  },
+  {
+    "id": "lime",
+    "desc": "Lime green entry door and painted stair trim",
+    "pexels": "24245762",
+    "source": "https://www.pexels.com/photo/hallway-in-house-24245762/"
+  },
+  {
+    "id": "teal",
+    "desc": "Small roller drawing a turquoise edge on a wall",
+    "pexels": "26775485",
+    "source": "https://www.pexels.com/photo/hand-painting-wall-26775485/"
+  },
+  {
+    "id": "veranda",
+    "desc": "Wooden porch boards and beams under a deep overhang",
+    "pexels": "28586232",
+    "source": "https://www.pexels.com/photo/cozy-patio-with-hammock-and-wooden-deck-28586232/"
+  },
+  {
+    "id": "balcony",
+    "desc": "Balconies repeated along a painted facade",
+    "pexels": "28668299",
+    "source": "https://www.pexels.com/photo/modern-apartment-building-with-balconies-28668299/"
+  },
+  {
+    "id": "blue",
+    "desc": "Matte blue cabinets with a wood counter",
+    "pexels": "29252627",
+    "source": "https://www.pexels.com/photo/modern-kitchen-interior-with-blue-cabinets-29252627/"
+  },
+  {
+    "id": "pool",
+    "desc": "Pale apartment exteriors facing a shared pool",
+    "pexels": "30298283",
+    "source": "https://www.pexels.com/photo/modern-white-apartment-building-with-outdoor-pool-30298283/"
+  },
+  {
+    "id": "shade",
+    "desc": "Striped shadows over blue shutters and a warm exterior wall",
+    "pexels": "30584223",
+    "source": "https://www.pexels.com/photo/colorful-window-shutters-on-sunny-wall-30584223/"
+  },
+  {
+    "id": "green",
+    "desc": "Deep green paneling around a bedroom window",
+    "pexels": "30725672",
+    "source": "https://www.pexels.com/photo/modern-bedroom-interior-with-green-accent-wall-30725672/"
+  },
+  {
+    "id": "palms",
+    "desc": "Palms framing a stucco stair in warm sunlight",
+    "pexels": "31049333",
+    "source": "https://www.pexels.com/photo/spanish-colonial-revival-architecture-in-santa-barbara-31049333/"
+  },
+  {
+    "id": "stain",
+    "desc": "Brush picking up an amber wood finish",
+    "pexels": "31556950",
+    "source": "https://www.pexels.com/photo/hand-painting-outdoor-fence-with-brush-31556950/"
+  },
+  {
+    "id": "fence",
+    "desc": "Brush applying finish along upright wood boards",
+    "pexels": "31583249",
+    "source": "https://www.pexels.com/photo/hand-painting-wooden-fence-with-brush-outdoors-31583249/"
+  },
+  {
+    "id": "garden",
+    "desc": "Landscaped path beside a light exterior wall",
+    "pexels": "32337063",
+    "source": "https://www.pexels.com/photo/modern-white-house-with-palm-trees-in-sunlight-32337063/"
+  },
+  {
+    "id": "decking",
+    "desc": "Bare deck boards beside a garden fence",
+    "pexels": "33017851",
+    "source": "https://www.pexels.com/photo/wooden-deck-in-serene-forest-setting-33017851/"
+  },
+  {
+    "id": "trim",
+    "desc": "White trim outlining a dark gable and garage",
+    "pexels": "33043467",
+    "source": "https://www.pexels.com/photo/modern-suburban-home-in-elk-grove-california-33043467/"
+  },
+  {
+    "id": "rails",
+    "desc": "Curved balcony slab and rail above a window",
+    "pexels": "34530534",
+    "source": "https://www.pexels.com/photo/modern-apartment-building-with-balconies-34530534/"
+  },
+  {
+    "id": "boardroom",
+    "desc": "Meeting table beside a long light wall",
+    "pexels": "34823909",
+    "source": "https://www.pexels.com/photo/modern-office-conference-room-with-natural-light-34823909/"
+  },
+  {
+    "id": "commons",
+    "desc": "Apartment buildings around a common garden",
+    "pexels": "35270747",
+    "source": "https://www.pexels.com/photo/modern-apartment-complex-with-lush-courtyard-35270747/"
+  },
+  {
+    "id": "bedroom",
+    "desc": "Dark green bedroom wall with a narrow white trim line",
+    "pexels": "36025793",
+    "source": "https://www.pexels.com/photo/modern-bedroom-with-green-accent-wall-and-decor-36025793/"
+  },
+  {
+    "id": "lounge",
+    "desc": "Daylight across light living room walls and timber floors",
+    "pexels": "36777522",
+    "source": "https://www.pexels.com/photo/modern-cozy-living-room-with-minimalist-decor-36777522/"
+  },
+  {
+    "id": "entry",
+    "desc": "Timber front door framed with painted molding",
+    "pexels": "36777846",
+    "source": "https://www.pexels.com/photo/modern-front-entrance-with-wooden-door-36777846/"
+  },
+  {
+    "id": "stock",
+    "desc": "Pipes stored along a working industrial aisle",
+    "pexels": "36878027",
+    "source": "https://www.pexels.com/photo/industrial-warehouse-with-stacked-metal-pipes-36878027/"
+  },
+  {
+    "id": "patio",
+    "desc": "Wood terrace beside a shaded garden",
+    "pexels": "37588542",
+    "source": "https://www.pexels.com/photo/modern-patio-with-open-wooden-deck-and-furniture-37588542/"
+  },
+  {
+    "id": "block",
+    "desc": "Repeated windows and balcony openings on an apartment exterior",
+    "pexels": "37763332",
+    "source": "https://www.pexels.com/photo/modern-apartment-building-with-balconies-in-sunlight-37763332/"
+  }
+]

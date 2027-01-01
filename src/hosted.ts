@@ -7,11 +7,31 @@ export default async function hosted(
 ) {
   res.setHeader("Cache-Control", "private, no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader(
+    "Permissions-Policy",
+    "camera=(), microphone=(), geolocation=()",
+  );
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader(
+    "Strict-Transport-Security",
+    "max-age=63072000; includeSubDomains; preload",
+  );
+  res.setHeader(
+    "Content-Security-Policy",
+    "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+  );
   try {
     const host = req.headers.host;
-    if (!host || !/^[a-zA-Z0-9.-]+(:\d+)?$/.test(host))
+    const rawUrl = req.url || "";
+    if (
+      !host ||
+      !/^[a-zA-Z0-9.-]+(:\d+)?$/.test(host) ||
+      !rawUrl.startsWith("/") ||
+      rawUrl.startsWith("//")
+    )
       return res.writeHead(400).end();
-    const url = new URL("https://" + host + req.url);
+    const url = new URL("https://" + host + rawUrl);
     url.pathname = url.pathname.replace(/\/$/, "");
     if (url.pathname === "/api/[endpoint]") {
       const endpoint = url.searchParams.get("endpoint") || "";

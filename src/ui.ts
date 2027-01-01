@@ -42,8 +42,9 @@ if (menu) {
       close();
   });
   document.addEventListener("focusin", (event) => {
-    if (!tools.contains(event.target as Node)) tools.open = false;
-    if (!(event.target as Element).closest("header")) close();
+    const target = event.target as Node | null;
+    if (!target || !tools.contains(target)) tools.open = false;
+    if (!(event.target as Element)?.closest?.("header")) close();
   });
   nav.querySelectorAll("a").forEach((a) => (a.onclick = close));
   function reveal() {
@@ -84,11 +85,42 @@ if (menu) {
       }),
   );
   const dock = find(".dock");
-  const anchor = find(".actions") || find("header");
-  new IntersectionObserver(
-    ([e]) => {
-      dock.hidden = e.isIntersecting || e.boundingClientRect.top > 0;
-    },
-    { threshold: 0 },
-  ).observe(anchor);
+  const anchor =
+    find(".actions") ||
+    find(".lead .cta") ||
+    find(".tool-head") ||
+    find(".prose h1") ||
+    find("h1");
+  if (dock && anchor)
+    new IntersectionObserver(
+      ([e]) => {
+        dock.hidden = e.isIntersecting || e.boundingClientRect.top > 0;
+      },
+      { threshold: 0 },
+    ).observe(anchor);
+  const filterBars =
+    document.querySelectorAll<HTMLElement>("[data-hub-filter]");
+  for (const bar of filterBars) {
+    const scope = bar.closest("section") || document;
+    const pills = bar.querySelectorAll<HTMLButtonElement>("button[data-cat]");
+    const items = scope.querySelectorAll<HTMLElement>("[data-item-cat]");
+    const status = scope.querySelector<HTMLElement>("[data-filter-count]");
+    const singular = bar.dataset.unitSingular || "guide";
+    const plural = bar.dataset.unitPlural || "guides";
+    for (const pill of pills) {
+      pill.onclick = () => {
+        const cat = pill.dataset.cat || "all";
+        let shown = 0;
+        for (const p of pills)
+          p.setAttribute("aria-pressed", String(p === pill));
+        for (const item of items) {
+          const match = cat === "all" || item.dataset.itemCat === cat;
+          item.hidden = !match;
+          if (match) shown++;
+        }
+        if (status)
+          status.textContent = `Showing ${shown} ${shown === 1 ? singular : plural}`;
+      };
+    }
+  }
 }

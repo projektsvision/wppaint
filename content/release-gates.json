@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "ownerSignoffComplete": false,
+  "lastReviewed": "2027-01-01",
+  "gates": [
+    {
+      "id": "company_license_verified",
+      "title": "Legal name, Vista HQ address, hours, phone/SMS, and CSLB C-33 #1134028 confirmed by owner",
+      "approved": false,
+      "ownerAction": "Confirm Vista business address/service-area setting, monitored Mon-Fri/Sat hours, CSLB #1134028, GL/COI (CG 20 10 / CG 20 37), and SB 216/1455 workers comp status."
+    },
+    {
+      "id": "legacy_301_map_approved",
+      "title": "Existing wppaint.com indexed URLs exported and mapped 1-to-1 in vercel.json redirects",
+      "approved": false,
+      "ownerAction": "Export existing GSC / server URLs and add 1-to-1 thematic 301 redirects in vercel.json before DNS cutover."
+    },
+    {
+      "id": "real_project_photos_supplied",
+      "title": "Authorized real West Pacific job photos supplied for /projects/* and homepage proof",
+      "approved": false,
+      "ownerAction": "Supply 6 real documented North County jobs (>=1280px photos + written client permission) or keep /projects/* framed strictly as illustrative scope studies."
+    },
+    {
+      "id": "verified_reviews_and_gbp_ready",
+      "title": "Google Business Profile verified, Place ID configured, and permitted customer reviews supplied",
+      "approved": false,
+      "ownerAction": "Provide live Google Place ID for review QR/SMS links and authorized customer testimonials with source attribution."
+    },
+    {
+      "id": "pricing_and_coverage_signed_off",
+      "title": "Pricing rate book (or intentional dollar-free scope mode) and 18-city ZIP list approved",
+      "approved": false,
+      "ownerAction": "Sign off on content/coverage.json (18 cities / 33 ZIPs) and either approve content/pricing.json or confirm dollar-free scope mode at launch."
+    },
+    {
+      "id": "legal_and_lead_ops_signed_off",
+      "title": "Privacy Policy, Terms, and production intake mode (Email vs PostgreSQL + operator) signed off",
+      "approved": false,
+      "ownerAction": "Review /privacy-policy/ and /terms/ with counsel; confirm named lead operator and whether launch uses Email mode or PostgreSQL (WP_DATABASE_URL + cleanup cron)."
+    }
+  ]
+}

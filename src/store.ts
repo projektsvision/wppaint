@@ -8,11 +8,13 @@ export const db = new DatabaseSync(join(folder, "inquiries.sqlite"));
 if (Number(db.prepare("PRAGMA user_version").get()?.user_version) > 1)
   throw Error("Database version is newer than this build");
 db.exec(`PRAGMA foreign_keys=ON;
+PRAGMA journal_mode=WAL;
 PRAGMA busy_timeout=3000;
 CREATE TABLE IF NOT EXISTS leads(
  id TEXT PRIMARY KEY, created TEXT NOT NULL, status TEXT NOT NULL, key TEXT UNIQUE NOT NULL, payload TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS photos(
  id TEXT PRIMARY KEY, expires INTEGER, lead TEXT REFERENCES leads(id) ON DELETE CASCADE, image BLOB NOT NULL);
+CREATE INDEX IF NOT EXISTS photos_expiry ON photos(expires) WHERE lead IS NULL;
 CREATE TABLE IF NOT EXISTS outbox(
  lead TEXT PRIMARY KEY REFERENCES leads(id) ON DELETE CASCADE, attempts INTEGER DEFAULT 0, delivered TEXT, next INTEGER DEFAULT 0);
 PRAGMA user_version=1;`);
@@ -68,7 +70,9 @@ export function receive(key: string, payload: object, photos: string[]) {
     db.exec("COMMIT");
     return { leadId: id, replay: false };
   } catch (e) {
-    db.exec("ROLLBACK");
+    try {
+      db.exec("ROLLBACK");
+    } catch {}
     throw e;
   }
 }

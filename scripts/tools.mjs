@@ -176,7 +176,7 @@ try {
         await go("paint-quantity-calculator");
         await p.fill('[name="Wall openings (sq ft)"]', "18");
         await p.locator("[name=Coats]").press("Enter");
-        await p.getByText("3 gallons").waitFor();
+        await p.locator("#answer").getByText("3 gallons").waitFor();
         await shot("gallons");
         await go("service-area-checker");
         for (const zip of ["92078", "10001", "92999", "92083"]) {
@@ -226,7 +226,7 @@ try {
         assert.equal(await p.inputValue("#split"), "51");
         await p.selectOption("[name=filter]", "Interior");
         assert.equal(
-          await p.locator("#gallery .linklist a:visible").count(),
+          await p.locator("#gallery .visual-links a:visible").count(),
           1,
         );
         await shot("gallery");

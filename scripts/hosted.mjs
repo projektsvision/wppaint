@@ -88,6 +88,11 @@ try {
       ),
     );
   }
+  await p.goto(base + "/tools/paint-sheen-selector/");
+  await p.locator("#transfer").waitFor();
+  await p.click("#transfer");
+  await p.locator("#inquiry[data-mode=email]").waitFor();
+  assert(((await p.textContent("#context")) || "").trim().length > 5);
   assert.deepEqual(failures, []);
   assert.equal(
     (await (await fetch(base + "/api/pricing")).json()).status,

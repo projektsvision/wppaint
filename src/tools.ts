@@ -16,20 +16,29 @@ function attach(
   link.href = "/free-estimate/?from=planner";
   link.onclick = () => {
     const property =
-      kind === "Commercial" ? "office" : kind === "HOA" ? "community" : "home";
+      kind === "Commercial"
+        ? "office"
+        : kind === "HOA" || kind === "HoaPlanner"
+          ? "community"
+          : "home";
     const work = kind.split(" ")[0];
+    const mapped = ["Interior", "Exterior", "Cabinets"].includes(work)
+      ? work
+      : kind === "Quantity" ||
+          kind === "CeilingQuantity" ||
+          kind === "HouseGallons"
+        ? "Interior"
+        : kind === "ExteriorGallons" ||
+            kind === "PrimerSelector" ||
+            kind === "LrvChecker"
+          ? "Exterior"
+          : kind === "StainGallons"
+            ? "Staining"
+            : "Other or unsure";
     const data = {
       until: Date.now() + 3600000,
       property: zip ? "" : property,
-      services: zip
-        ? []
-        : [
-            ["Interior", "Exterior", "Cabinets"].includes(work)
-              ? work
-              : kind === "Quantity"
-                ? "Interior"
-                : "Other or unsure",
-          ],
+      services: zip ? [] : [mapped],
       zip,
       city,
       plan: zip ? undefined : { kind, inputs, version },
@@ -45,17 +54,23 @@ if (get("gallery")) {
   get("filters").hidden = get("comparison").hidden = false;
   get("filters").onchange = () => {
     let visible = 0;
+    const filter = select("filter").value.toLowerCase();
+    const verifiedOnly = select("location").selectedIndex === 1;
     document
-      .querySelectorAll<HTMLAnchorElement>("#gallery .linklist a")
+      .querySelectorAll<HTMLAnchorElement>("#gallery .visual-links a")
       .forEach((a) => {
-        const filter = select("filter").value;
         a.hidden =
-          select("location").selectedIndex === 1 ||
-          (filter !== "All" &&
-            !a.textContent.toLowerCase().includes(filter.toLowerCase()));
+          verifiedOnly ||
+          (filter !== "all" &&
+            !(a.textContent || "").toLowerCase().includes(filter));
         if (!a.hidden) visible++;
       });
     get("empty").hidden = !!visible;
+    const countEl = document.getElementById("galleryCount");
+    if (countEl)
+      countEl.textContent = visible
+        ? `Showing ${visible} project ${visible === 1 ? "study" : "studies"}`
+        : "";
   };
   studio(true, attach);
 } else if (get("studio")) {
@@ -65,10 +80,16 @@ if (get("gallery")) {
   form.hidden = false;
   const project = select("kind");
   const zip = select("zip");
+  const fixedModel = form.dataset.model || "";
+  const needsPricing = !!project || form.dataset.pricing === "1";
+  let presets: Record<string, string> = {};
+  try {
+    if (form.dataset.preset) presets = JSON.parse(form.dataset.preset);
+  } catch {}
   const panel = form.querySelector<HTMLElement>(".result")!;
   const alert = form.querySelector<HTMLElement>("[role=alert]")!;
   const fields = get("fields");
-  const kind = () => project?.value || "Quantity";
+  const kind = () => project?.value || fixedModel || "Quantity";
   const submit = form.querySelector("button")!;
   let revision = 0;
   function clear() {
@@ -84,10 +105,12 @@ if (get("gallery")) {
     for (const spec of models[kind()]) {
       const label = document.createElement("label");
       label.textContent = spec[0];
+      const presetVal = presets[spec[0]];
       if (spec.length === 2) {
         const input = document.createElement("select");
         input.name = spec[0];
         for (const v of spec[1]) input.add(new Option(v, v));
+        if (presetVal && spec[1].includes(presetVal)) input.value = presetVal;
         label.append(input);
       } else {
         const input = document.createElement("input");
@@ -98,7 +121,7 @@ if (get("gallery")) {
         input.min = String(spec[1]);
         input.max = String(spec[2]);
         input.step = String(spec[4]);
-        input.value = String(spec[3]);
+        input.value = presetVal ?? String(spec[3]);
         label.append(input);
       }
       fields.append(label);
@@ -116,16 +139,47 @@ if (get("gallery")) {
         ? "Commercial"
         : s.includes("cabinet")
           ? "Cabinets"
-          : /exterior|stucco/.test(s)
+          : /exterior|stucco|stain/.test(s)
             ? "Exterior"
             : "Interior";
     project.onchange = update;
   }
   if (!zip) update();
+  const instantTool = !!fixedModel && !needsPricing && !zip;
+  function computeInstant() {
+    try {
+      const v = Object.fromEntries(new FormData(form)) as Inputs;
+      delete v.kind;
+      const result = calculate(kind(), v);
+      alert.textContent = "";
+      get("answer").textContent = result.result;
+      get("note").textContent = result.note;
+      attach(kind(), v);
+      get("use").hidden = false;
+    } catch (err) {
+      get("use").hidden = true;
+      get("answer").textContent = "";
+      get("note").textContent = "";
+      alert.textContent = (err as Error).message;
+    }
+  }
+  if (instantTool) computeInstant();
+  let inputTimer: ReturnType<typeof setTimeout> | undefined;
   form.oninput = () => {
+    if (instantTool) {
+      clearTimeout(inputTimer);
+      inputTimer = setTimeout(computeInstant, 200);
+      return;
+    }
     clear();
     get("note").textContent =
       "Submit your updated details to see a new result.";
+  };
+  form.onchange = () => {
+    if (instantTool) {
+      clearTimeout(inputTimer);
+      computeInstant();
+    }
   };
   form.onsubmit = async (e) => {
     e.preventDefault();
@@ -147,7 +201,7 @@ if (get("gallery")) {
         attach("", {}, undefined, zip.value, result.city);
       } else {
         let book: Book | undefined;
-        if (project && fields.childElementCount) {
+        if (needsPricing && fields.childElementCount) {
           try {
             const res = await fetch("/api/pricing", {
               signal: AbortSignal.timeout(7000),

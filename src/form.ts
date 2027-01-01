@@ -27,9 +27,19 @@ const source =
 const service = params.get("service") || "";
 const cache = "wp-selection";
 const uploads = new Map<HTMLElement, string>();
+const newUuid = () =>
+  typeof crypto.randomUUID === "function"
+    ? crypto.randomUUID()
+    : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) =>
+        (
+          Number(c) ^
+          (crypto.getRandomValues(new Uint8Array(1))[0] &
+            (15 >> (Number(c) / 4)))
+        ).toString(16),
+      );
 let step = 0,
   sending = false,
-  key = crypto.randomUUID();
+  key = newUuid();
 const hints: Record<string, string> = {
   home: "Which rooms or exterior surfaces need work?",
   condo: "Which surfaces belong to your unit?",
@@ -49,8 +59,13 @@ function warn(name: string, text: string) {
   box.role = "alert";
   box.id = name + "-warning";
   box.textContent = text;
-  const holder = input.closest("fieldset") || input.closest("label")!;
+  const fieldset = input.closest("fieldset");
+  const holder = fieldset || input.closest("label")!;
   holder.before(box);
+  if (fieldset) {
+    fieldset.setAttribute("aria-invalid", "true");
+    fieldset.setAttribute("aria-describedby", box.id);
+  }
   input.setAttribute("aria-invalid", "true");
   input.setAttribute("aria-describedby", box.id);
   input.focus({ preventScroll: true });
@@ -149,7 +164,8 @@ function update() {
   if (quick) return;
   const hint = hints[value("type")] || "";
   get("advice").textContent = hint;
-  get("scopePrompt").textContent = hint || "Rooms, size and surface condition";
+  get("scopePrompt").textContent =
+    (hint || "Rooms, size and surface condition") + " (required)";
   const visit = value("request") === "visit";
   field("street").closest("label")!.hidden = !visit;
   if (!visit) field("street").value = "";
@@ -248,11 +264,13 @@ function upload(file: File) {
     if (photoId)
       void fetch("/api/photos", {
         method: "DELETE",
+        keepalive: true,
         headers: { "Content-Type": "application/json", "X-WP-Form": "1" },
         body: JSON.stringify({ photoId }),
       }).catch(() => {});
     uploads.delete(row);
     row.remove();
+    get("photos")?.focus();
     message();
   };
   retry.onclick = () => {
@@ -361,12 +379,17 @@ if (!quick) {
     if (!/^\d{5}$/.test(zip)) return;
     get("coverage").textContent = "Checking ZIP…";
     try {
-      const data = await (await fetch("/api/coverage?zip=" + zip)).json();
+      const data = await (
+        await fetch("/api/coverage?zip=" + zip, {
+          signal: AbortSignal.timeout(7000),
+        })
+      ).json();
       if (value("zip") === zip)
         get("coverage").textContent =
           data.message || "We’ll check the address before confirming a visit.";
     } catch {
-      get("coverage").textContent = "We can check coverage by phone.";
+      if (value("zip") === zip)
+        get("coverage").textContent = "We can check coverage by phone.";
     }
   };
   get("reset").onclick = () => {
@@ -398,9 +421,11 @@ form.onchange = (e) => {
   update();
   if (!quick)
     try {
+      const prev = JSON.parse(sessionStorage.getItem(cache) || "{}");
       sessionStorage.setItem(
         cache,
         JSON.stringify({
+          ...prev,
           plan,
           property: value("type"),
           services: choices(),
@@ -458,11 +483,37 @@ form.onsubmit = async (event) => {
       "Send the message in your email app. If it did not open, copy this request into an email to info@wppaint.com or call (760) 421-3216.",
       fallback,
     );
+    const suffix = "\r\n… (copy full details from the box on the page)";
+    let mailBody = body;
+    let encoded = "";
+    try {
+      encoded = encodeURIComponent(mailBody);
+      if (encoded.length > 1800) {
+        const chars = Array.from(body);
+        let hi = chars.length;
+        while (hi > 0) {
+          const cand = chars.slice(0, hi).join("") + suffix;
+          const enc = encodeURIComponent(cand);
+          if (enc.length <= 1800) {
+            encoded = enc;
+            break;
+          }
+          hi = Math.max(
+            0,
+            hi - Math.max(20, Math.floor((enc.length - 1800) / 3)),
+          );
+        }
+      }
+    } catch {
+      encoded = encodeURIComponent(
+        "Painting inquiry from " + data.name + suffix,
+      );
+    }
     location.href =
       "mailto:info@wppaint.com?subject=Painting%20" +
       (quick ? "callback" : "estimate") +
       "&body=" +
-      encodeURIComponent(body);
+      encoded;
     return;
   }
   sending = true;
