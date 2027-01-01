@@ -1,0 +1,514 @@
+[
+  {
+    "path": "/",
+    "group": "core",
+    "status": "draft",
+    "h1": "Painting in Vista & North County San Diego",
+    "primary": "North County San Diego painters",
+    "secondary": "residential, commercial and HOA painting"
+  },
+  {
+    "path": "/about/",
+    "group": "core",
+    "status": "draft",
+    "h1": "About West Pacific Painting Inc.",
+    "primary": "West Pacific Painting Inc",
+    "secondary": "Vista painting company"
+  },
+  {
+    "path": "/services/",
+    "group": "core",
+    "status": "draft",
+    "h1": "Painting services in North County San Diego",
+    "primary": "painting services North County San Diego",
+    "secondary": "interior and exterior painters"
+  },
+  {
+    "path": "/service-areas/",
+    "group": "core",
+    "status": "draft",
+    "h1": "Where we paint in North County",
+    "primary": "North County painting service areas",
+    "secondary": "cities and ZIP codes"
+  },
+  {
+    "path": "/projects/",
+    "group": "core",
+    "status": "draft",
+    "h1": "Painting projects in San Diego County",
+    "primary": "San Diego painting projects",
+    "secondary": "before and after photos"
+  },
+  {
+    "path": "/reviews/",
+    "group": "core",
+    "status": "draft",
+    "h1": "West Pacific Painting reviews",
+    "primary": "West Pacific Painting reviews",
+    "secondary": "customer feedback"
+  },
+  {
+    "path": "/our-process/",
+    "group": "core",
+    "status": "draft",
+    "h1": "How a painting project works",
+    "primary": "professional painting process",
+    "secondary": "surface preparation and walkthrough"
+  },
+  {
+    "path": "/faq/",
+    "group": "core",
+    "status": "draft",
+    "h1": "Questions to ask before painting",
+    "primary": "painting contractor FAQs",
+    "secondary": "painting estimate questions"
+  },
+  {
+    "path": "/contact/",
+    "group": "core",
+    "status": "draft",
+    "h1": "Contact West Pacific Painting",
+    "primary": "West Pacific Painting contact",
+    "secondary": "Vista painter phone number"
+  },
+  {
+    "path": "/free-estimate/",
+    "group": "core",
+    "status": "draft",
+    "h1": "Get a free painting estimate",
+    "primary": "free painting estimate",
+    "secondary": "request a painting quote"
+  },
+  {
+    "path": "/services/residential-painting/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Residential painting for North County homes",
+    "primary": "residential painting San Diego",
+    "secondary": "house painters"
+  },
+  {
+    "path": "/services/interior-painting/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Interior painting in North County San Diego",
+    "primary": "interior painters San Diego",
+    "secondary": "walls ceilings and trim"
+  },
+  {
+    "path": "/services/exterior-painting/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Exterior house painting in North County",
+    "primary": "exterior house painting San Diego",
+    "secondary": "exterior house painters"
+  },
+  {
+    "path": "/services/cabinet-refinishing/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Kitchen cabinet refinishing in North County",
+    "primary": "cabinet refinishing San Diego",
+    "secondary": "cabinet painting"
+  },
+  {
+    "path": "/services/commercial-painting/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Commercial painting in North County San Diego",
+    "primary": "commercial painting contractors San Diego",
+    "secondary": "commercial property painters"
+  },
+  {
+    "path": "/services/office-painting/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Office painting for occupied workplaces",
+    "primary": "office painting San Diego",
+    "secondary": "office repainting"
+  },
+  {
+    "path": "/services/retail-painting/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Retail store and storefront painting",
+    "primary": "retail store painting San Diego",
+    "secondary": "shop interiors"
+  },
+  {
+    "path": "/services/warehouse-painting/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Warehouse painting in North County",
+    "primary": "warehouse painters San Diego",
+    "secondary": "warehouse walls and ceilings"
+  },
+  {
+    "path": "/services/hoa-painting/",
+    "group": "services",
+    "status": "draft",
+    "h1": "HOA painting for North County communities",
+    "primary": "HOA painting contractors San Diego",
+    "secondary": "board repaint proposals"
+  },
+  {
+    "path": "/services/condominium-painting/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Condominium painting and shared surfaces",
+    "primary": "condominium painting San Diego",
+    "secondary": "condo painters"
+  },
+  {
+    "path": "/services/multifamily-painting/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Multifamily and apartment painting",
+    "primary": "multifamily painting San Diego",
+    "secondary": "apartment turnover painters"
+  },
+  {
+    "path": "/services/drywall-repair/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Drywall repair before painting",
+    "primary": "drywall repair and painting San Diego",
+    "secondary": "patching and texture matching"
+  },
+  {
+    "path": "/services/stucco-painting/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Painting stucco exteriors",
+    "primary": "stucco painting San Diego",
+    "secondary": "stucco repainting"
+  },
+  {
+    "path": "/services/wood-staining/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Wood staining for exterior details",
+    "primary": "wood staining San Diego",
+    "secondary": "wood finish restoration"
+  },
+  {
+    "path": "/services/deck-fence-staining/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Deck and fence staining",
+    "primary": "deck and fence staining San Diego",
+    "secondary": "outdoor wood stain"
+  },
+  {
+    "path": "/services/trim-door-painting/",
+    "group": "services",
+    "status": "draft",
+    "h1": "Trim and door painting",
+    "primary": "door and trim painting San Diego",
+    "secondary": "baseboard painting"
+  },
+  {
+    "path": "/service-areas/vista/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Vista, CA",
+    "primary": "painters in vista, ca",
+    "secondary": "house painters in Vista"
+  },
+  {
+    "path": "/service-areas/oceanside/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Oceanside, CA",
+    "primary": "painters in oceanside, ca",
+    "secondary": "exterior painters in Oceanside"
+  },
+  {
+    "path": "/service-areas/carlsbad/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Carlsbad, CA",
+    "primary": "painters in carlsbad, ca",
+    "secondary": "commercial painters in Carlsbad"
+  },
+  {
+    "path": "/service-areas/san-marcos/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in San Marcos, CA",
+    "primary": "painters in san marcos, ca",
+    "secondary": "apartment painters in San Marcos"
+  },
+  {
+    "path": "/service-areas/escondido/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Escondido, CA",
+    "primary": "painters in escondido, ca",
+    "secondary": "house painting in Escondido"
+  },
+  {
+    "path": "/service-areas/encinitas/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Encinitas, CA",
+    "primary": "painters in encinitas, ca",
+    "secondary": "interior painters in Encinitas"
+  },
+  {
+    "path": "/service-areas/poway/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Poway, CA",
+    "primary": "painters in poway, ca",
+    "secondary": "painting contractors in Poway"
+  },
+  {
+    "path": "/service-areas/lake-san-marcos/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Lake San Marcos, CA",
+    "primary": "painters in lake san marcos, ca",
+    "secondary": "condo painting in Lake San Marcos"
+  },
+  {
+    "path": "/service-areas/rancho-bernardo/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Rancho Bernardo, CA",
+    "primary": "painters in rancho bernardo, ca",
+    "secondary": "HOA painters in Rancho Bernardo"
+  },
+  {
+    "path": "/service-areas/bonsall/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Bonsall, CA",
+    "primary": "painters in bonsall, ca",
+    "secondary": "wood staining in Bonsall"
+  },
+  {
+    "path": "/service-areas/fallbrook/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Fallbrook, CA",
+    "primary": "painters in fallbrook, ca",
+    "secondary": "residential painting in Fallbrook"
+  },
+  {
+    "path": "/service-areas/rancho-santa-fe/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Rancho Santa Fe, CA",
+    "primary": "painters in rancho santa fe, ca",
+    "secondary": "estate painting in Rancho Santa Fe"
+  },
+  {
+    "path": "/service-areas/solana-beach/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Solana Beach, CA",
+    "primary": "painters in solana beach, ca",
+    "secondary": "retail painters in Solana Beach"
+  },
+  {
+    "path": "/service-areas/del-mar/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Del Mar, CA",
+    "primary": "painters in del mar, ca",
+    "secondary": "exterior house painting in Del Mar"
+  },
+  {
+    "path": "/service-areas/cardiff-by-the-sea/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Cardiff-by-the-Sea, CA",
+    "primary": "painters in cardiff-by-the-sea, ca",
+    "secondary": "house painters in Cardiff-by-the-Sea"
+  },
+  {
+    "path": "/service-areas/carmel-valley/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Carmel Valley, San Diego",
+    "primary": "painters in carmel valley, san diego",
+    "secondary": "office painters in Carmel Valley"
+  },
+  {
+    "path": "/service-areas/rancho-penasquitos/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Rancho Peñasquitos, CA",
+    "primary": "painters in rancho peñasquitos, ca",
+    "secondary": "cabinet painters in Rancho Peñasquitos"
+  },
+  {
+    "path": "/service-areas/valley-center/",
+    "group": "service-areas",
+    "status": "draft",
+    "h1": "Painters in Valley Center, CA",
+    "primary": "painters in valley center, ca",
+    "secondary": "exterior painters in Valley Center"
+  },
+  {
+    "path": "/projects/exterior-home-transformation/",
+    "group": "projects",
+    "status": "draft",
+    "h1": "A home exterior before and after painting",
+    "primary": "exterior repaint before and after",
+    "secondary": "exterior paint transformation"
+  },
+  {
+    "path": "/projects/interior-home-repaint/",
+    "group": "projects",
+    "status": "draft",
+    "h1": "An interior repaint in matched views",
+    "primary": "interior repaint before and after",
+    "secondary": "room painting project"
+  },
+  {
+    "path": "/projects/kitchen-cabinet-refinishing/",
+    "group": "projects",
+    "status": "draft",
+    "h1": "Kitchen cabinet refinishing in detail",
+    "primary": "kitchen cabinet refinishing before and after",
+    "secondary": "painted cabinet project"
+  },
+  {
+    "path": "/projects/hoa-community-repaint/",
+    "group": "projects",
+    "status": "draft",
+    "h1": "A community repaint for an HOA",
+    "primary": "HOA repaint project",
+    "secondary": "phased painting project"
+  },
+  {
+    "path": "/projects/commercial-property-painting/",
+    "group": "projects",
+    "status": "draft",
+    "h1": "Painting a commercial property",
+    "primary": "commercial painting case study",
+    "secondary": "commercial repaint project"
+  },
+  {
+    "path": "/projects/wood-restoration-staining/",
+    "group": "projects",
+    "status": "draft",
+    "h1": "Restoring and staining exterior wood",
+    "primary": "wood restoration before and after",
+    "secondary": "staining project"
+  },
+  {
+    "path": "/resources/house-painting-cost-san-diego/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "What affects house painting cost in San Diego?",
+    "primary": "house painting cost San Diego",
+    "secondary": "whole house estimates"
+  },
+  {
+    "path": "/resources/interior-painting-cost/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "What affects interior painting cost?",
+    "primary": "interior painting cost San Diego",
+    "secondary": "cost to paint a room"
+  },
+  {
+    "path": "/resources/exterior-painting-cost/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "What affects exterior painting cost?",
+    "primary": "exterior painting cost San Diego",
+    "secondary": "cost to paint stucco"
+  },
+  {
+    "path": "/resources/cabinet-refinishing-vs-replacement/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Should you refinish or replace kitchen cabinets?",
+    "primary": "cabinet refinishing vs replacement",
+    "secondary": "cabinet condition"
+  },
+  {
+    "path": "/resources/how-often-to-repaint-house/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "How often should you repaint your house?",
+    "primary": "how often to repaint a house",
+    "secondary": "paint failure signs"
+  },
+  {
+    "path": "/resources/exterior-paint-for-southern-california/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "Choosing exterior paint in Southern California",
+    "primary": "exterior paint Southern California",
+    "secondary": "coastal exterior finishes"
+  },
+  {
+    "path": "/resources/prepare-for-professional-painting/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "How to prepare for professional painters",
+    "primary": "prepare for professional painters",
+    "secondary": "room preparation checklist"
+  },
+  {
+    "path": "/resources/hoa-painting-planning-guide/",
+    "group": "resources",
+    "status": "draft",
+    "h1": "How to plan an HOA painting project",
+    "primary": "HOA painting planning guide",
+    "secondary": "HOA bid checklist"
+  },
+  {
+    "path": "/tools/painting-cost-calculator/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "Painting cost calculator",
+    "primary": "painting cost calculator",
+    "secondary": "project scope estimate"
+  },
+  {
+    "path": "/tools/color-visualizer/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "Paint color visualizer",
+    "primary": "paint color visualizer",
+    "secondary": "preview wall colors"
+  },
+  {
+    "path": "/tools/paint-quantity-calculator/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "How much paint do I need?",
+    "primary": "paint quantity calculator",
+    "secondary": "gallons per coat"
+  },
+  {
+    "path": "/tools/service-area-checker/",
+    "group": "tools",
+    "status": "draft",
+    "h1": "Check your ZIP code for painting service",
+    "primary": "painting service ZIP code checker",
+    "secondary": "service area lookup"
+  },
+  {
+    "path": "/privacy-policy/",
+    "group": "legal",
+    "status": "draft",
+    "h1": "Privacy policy",
+    "primary": "West Pacific Painting privacy policy",
+    "secondary": "personal information requests"
+  },
+  {
+    "path": "/terms/",
+    "group": "legal",
+    "status": "draft",
+    "h1": "Website terms of use",
+    "primary": "West Pacific Painting website terms",
+    "secondary": "estimate limitations"
+  }
+]

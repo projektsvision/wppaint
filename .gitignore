@@ -1,0 +1,16 @@
+tmp/
+dist/
+.private/
+docs/qa/phase-*/captures/
+node_modules/
+branding/*.pdf
+.env*
+!.env.example
+.vercel/
+*.sqlite*
+docs/qa/
+output/
+*.log
+content/pricing.json
+scripts/measure.mjs
+scripts/lab.mjs

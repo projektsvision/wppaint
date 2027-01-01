@@ -1,0 +1,738 @@
+{
+  "/": {
+    "photo": "home",
+    "summary": "Interior and exterior painting for homes, businesses and HOA communities in Vista and North County San Diego.",
+    "heading": "Plan a repaint",
+    "body": "Select the property type that best matches your project to begin an estimate.",
+    "related": [
+      "/services/",
+      "/service-areas/",
+      "/tools/painting-cost-calculator/"
+    ]
+  },
+  "/about/": {
+    "photo": "roller",
+    "summary": "West Pacific Painting Inc. is based in Vista, California. We work with homeowners, business owners and HOA boards.",
+    "heading": "Who to contact",
+    "body": "For a single room, tell us what needs painting. For a managed property, bring your bid requirements and the name of the decision maker. You can look up West Pacific Painting Inc. under California contractor number 1134028.",
+    "related": [
+      "/our-process/",
+      "/reviews/",
+      "/contact/"
+    ]
+  },
+  "/services/": {
+    "photo": "roller",
+    "summary": "Find the painting service that fits your property, from a single interior door to a multi-building repaint.",
+    "heading": "Where to begin",
+    "body": "Choose a property type for scheduling advice, or start with the surface that needs attention. Combine several services in one estimate request.",
+    "related": [
+      "/services/residential-painting/",
+      "/services/commercial-painting/",
+      "/services/hoa-painting/"
+    ]
+  },
+  "/service-areas/": {
+    "photo": "coast",
+    "summary": "Planning a repaint in North County San Diego? Check your location before choosing dates or coordinating access.",
+    "heading": "How to confirm a site",
+    "body": "The communities below are places you can ask about. Share the city and ZIP for the property itself, especially when the billing address belongs to a management office elsewhere.",
+    "related": [
+      "/tools/service-area-checker/",
+      "/contact/",
+      "/services/"
+    ]
+  },
+  "/projects/": {
+    "photo": "home",
+    "summary": "Looking for an example of a particular paint finish? Tell us which room, building or surface you want to compare.",
+    "heading": "Ask about similar work",
+    "body": "Request photographs that show both a wide view and the edges where materials meet. Ask whether the substrate and lighting match your own project. Images on this site illustrate property types.",
+    "related": [
+      "/reviews/",
+      "/our-process/",
+      "/tools/color-visualizer/"
+    ]
+  },
+  "/reviews/": {
+    "photo": "roller",
+    "summary": "Ask West Pacific Painting for references relevant to your property and the kind of work you have in mind.",
+    "heading": "Questions for a reference",
+    "body": "How clearly did the estimate identify exclusions? Were occupants told when rooms would reopen? Ask how the final walkthrough handled touch-ups and changes to the original scope.",
+    "related": [
+      "/projects/",
+      "/contact/",
+      "/our-process/"
+    ]
+  },
+  "/our-process/": {
+    "photo": "roller",
+    "summary": "Our painting process starts with a list of surfaces. Use these checkpoints to agree on the work before the final walkthrough.",
+    "heading": "Before and after the visit",
+    "body": "First, note what stays untouched. At the visit, point out repairs, color changes and access limits. Before accepting a proposal, check the written scope against that list. At handoff, walk the same route and record touch-ups by location.",
+    "related": [
+      "/resources/prepare-for-professional-painting/",
+      "/faq/",
+      "/contact/"
+    ]
+  },
+  "/faq/": {
+    "photo": "room",
+    "summary": "These painting contractor FAQs cover estimates, room preparation and the details to share before a walkthrough.",
+    "heading": "Can I start without measurements?",
+    "body": "Yes. A room count or short list of surfaces is enough to start a conversation. Detailed measurements can wait for a visit. Photos are optional.",
+    "related": [
+      "/our-process/",
+      "/resources/prepare-for-professional-painting/",
+      "/tools/painting-cost-calculator/"
+    ]
+  },
+  "/contact/": {
+    "photo": "office",
+    "summary": "Call, text or email West Pacific Painting in Vista for residential, commercial or HOA painting inquiries.",
+    "heading": "What to share",
+    "body": "Mention your city, property type and the work you want to discuss. If you represent an association or business, include your preferred walkthrough window and bid deadline.",
+    "related": [
+      "/free-estimate/",
+      "/tools/service-area-checker/",
+      "/faq/"
+    ]
+  },
+  "/free-estimate/": {
+    "photo": "roller",
+    "summary": "Request a free painting estimate for a house, condo, business or HOA community in North County San Diego.",
+    "heading": "What happens next?",
+    "body": "A request starts a conversation. A site visit needs separate confirmation.",
+    "related": [
+      "/contact/",
+      "/our-process/",
+      "/faq/"
+    ]
+  },
+  "/services/residential-painting/": {
+    "photo": "home",
+    "summary": "Plan your home repaint around the rooms you use every day, the exterior surfaces you see first and the work that can wait.",
+    "heading": "Set priorities by room",
+    "body": "Mark each room as essential, optional or excluded. Group connecting walls so changes in color have a deliberate stopping point. If you’re also painting outside, list gates, doors and trim separately so the quote is easy to compare.",
+    "related": [
+      "/services/interior-painting/",
+      "/services/exterior-painting/",
+      "/resources/house-painting-cost-san-diego/",
+      "/service-areas/vista/"
+    ]
+  },
+  "/services/interior-painting/": {
+    "photo": "room",
+    "summary": "Choose walls, ceilings, baseboards and doors separately when planning an interior repaint.",
+    "heading": "Look at the walls in daylight",
+    "body": "Light from a side window can make repaired areas stand out. Flag wall patches, old anchor holes and changes in texture. Compare a sample in morning and evening light, then agree on the sheen and which furniture needs moving.",
+    "related": [
+      "/services/drywall-repair/",
+      "/services/trim-door-painting/",
+      "/resources/interior-painting-cost/",
+      "/tools/color-visualizer/"
+    ]
+  },
+  "/services/exterior-painting/": {
+    "photo": "home",
+    "summary": "Plan exterior painting one side of the house at a time. Add stucco, siding, fascia and trim to the scope individually.",
+    "heading": "Walk the perimeter",
+    "body": "Photograph peeling edges, patches and places where landscaping blocks access. Check whether gates, railings and detached structures belong in the quote. Ask which areas need repair before any coating can be selected.",
+    "related": [
+      "/services/stucco-painting/",
+      "/services/deck-fence-staining/",
+      "/resources/exterior-painting-cost/",
+      "/service-areas/oceanside/"
+    ]
+  },
+  "/services/cabinet-refinishing/": {
+    "photo": "kitchen",
+    "summary": "Start a kitchen cabinet refinishing estimate by counting doors, drawer fronts and exposed end panels.",
+    "heading": "What stays in place?",
+    "body": "Describe the existing finish, any lifting edges and whether the layout still works. Discuss cabinet boxes, interiors, toe kicks and hardware individually. Ask to review one sample door before choosing the finish for the whole kitchen.",
+    "related": [
+      "/resources/cabinet-refinishing-vs-replacement/",
+      "/services/trim-door-painting/",
+      "/tools/painting-cost-calculator/",
+      "/service-areas/rancho-penasquitos/"
+    ]
+  },
+  "/services/commercial-painting/": {
+    "photo": "office",
+    "summary": "Compare commercial painting contractors on how they plan access for customers, staff and deliveries during the work.",
+    "heading": "Separate access from working hours",
+    "body": "A building may be open while only one suite is available. Identify a site contact, approved entry times and any certificate requirements. Ask for separate pricing by zone so a tenant change does not obscure the cost of common areas.",
+    "related": [
+      "/services/office-painting/",
+      "/services/retail-painting/",
+      "/services/warehouse-painting/",
+      "/service-areas/carmel-valley/"
+    ]
+  },
+  "/services/office-painting/": {
+    "photo": "office",
+    "summary": "Plan an office repaint around occupied desks, conference rooms, shared corridors and equipment that needs to stay in place.",
+    "heading": "Build a room release schedule",
+    "body": "Mark the dates each room can be vacant. Identify who can disconnect equipment, unlock storage and approve re-entry. Request a separate finish schedule for high-contact walls and door frames.",
+    "related": [
+      "/services/commercial-painting/",
+      "/services/drywall-repair/",
+      "/resources/prepare-for-professional-painting/",
+      "/service-areas/carmel-valley/"
+    ]
+  },
+  "/services/retail-painting/": {
+    "photo": "office",
+    "summary": "Coordinate storefront and retail painting with deliveries, display changes and customer entry.",
+    "heading": "Protect the opening window",
+    "body": "Separate landlord-controlled storefront finishes from tenant walls. List signage removal, display cases, fitting rooms and fixtures to protect. Include the first time customers must be able to use each entrance again.",
+    "related": [
+      "/services/commercial-painting/",
+      "/services/trim-door-painting/",
+      "/service-areas/solana-beach/"
+    ]
+  },
+  "/services/warehouse-painting/": {
+    "photo": "warehouse",
+    "summary": "Define the wall areas, structural elements and equipment clearances for a warehouse painting walkthrough.",
+    "heading": "Measure beyond floor area",
+    "body": "Record wall height and the space between racking and the wall. Mark loading areas, lift routes and operating zones. Confirm the coating scope and any specialist requirements before including floors or equipment.",
+    "related": [
+      "/services/commercial-painting/",
+      "/services/office-painting/",
+      "/service-areas/carlsbad/"
+    ]
+  },
+  "/services/hoa-painting/": {
+    "photo": "community",
+    "summary": "Give HOA painting contractors the same building list, shared surfaces and approval deadlines so your board can compare bids.",
+    "heading": "Create one bid schedule",
+    "body": "Use the same building list, finish selections and alternates for every bidder. Record which colors need a sample review, who will notify residents and where written decisions are stored. Ask for a sequence that identifies affected entrances.",
+    "related": [
+      "/services/condominium-painting/",
+      "/services/multifamily-painting/",
+      "/resources/hoa-painting-planning-guide/",
+      "/service-areas/rancho-bernardo/"
+    ]
+  },
+  "/services/condominium-painting/": {
+    "photo": "community",
+    "summary": "Separate private condo finishes from common property before arranging an interior or exterior repaint.",
+    "heading": "Who can authorize each surface?",
+    "body": "Confirm responsibility for entry doors, balcony rails, shared walls and exterior-facing trim with the manager. If work is inside the unit, note elevator reservations and access for materials. Send the approved list with the estimate request.",
+    "related": [
+      "/services/hoa-painting/",
+      "/services/interior-painting/",
+      "/service-areas/lake-san-marcos/"
+    ]
+  },
+  "/services/multifamily-painting/": {
+    "photo": "community",
+    "summary": "Coordinate apartment turns and shared-area painting with a unit list that distinguishes vacant and occupied homes.",
+    "heading": "Set a turnover sequence",
+    "body": "List each floor plan once, then note damaged areas and exceptions by unit. Separate corridor and stairwell work from turnover pricing. Identify who confirms access when a move-out date changes.",
+    "related": [
+      "/services/hoa-painting/",
+      "/services/condominium-painting/",
+      "/service-areas/san-marcos/"
+    ]
+  },
+  "/services/drywall-repair/": {
+    "photo": "room",
+    "summary": "Show which dents, patches or old mounting holes need attention before interior painting begins.",
+    "heading": "Define the repair boundary",
+    "body": "Note the size, surface texture and location of visible damage. Ask whether the proposal covers patching, texture blending, primer and repainting the whole wall. Request a separate assessment for unresolved moisture or larger damage.",
+    "related": [
+      "/services/interior-painting/",
+      "/resources/interior-painting-cost/",
+      "/resources/prepare-for-professional-painting/"
+    ]
+  },
+  "/services/stucco-painting/": {
+    "photo": "home",
+    "summary": "For a stucco repaint, separate color changes from cracks, staining and texture repairs that need assessment.",
+    "heading": "Match the texture first",
+    "body": "Compare repaired and original areas in side light. Record previous coatings if known and point out areas where discoloration returns. Confirm whether stucco repair needs another trade before agreeing to paint.",
+    "related": [
+      "/services/exterior-painting/",
+      "/resources/exterior-paint-for-southern-california/",
+      "/service-areas/escondido/"
+    ]
+  },
+  "/services/wood-staining/": {
+    "photo": "wood",
+    "summary": "Compare transparent and more opaque wood finishes on a small section of the actual surface.",
+    "heading": "Read the existing finish",
+    "body": "Different boards can take color differently. Identify the wood, old coating and exposed end grain. Ask for cleaning, removal and sample work to be described separately, especially when matching a weathered gate or railing.",
+    "related": [
+      "/services/deck-fence-staining/",
+      "/services/exterior-painting/",
+      "/service-areas/bonsall/"
+    ]
+  },
+  "/services/deck-fence-staining/": {
+    "photo": "wood",
+    "summary": "Measure deck boards, rails, steps and fence faces separately when requesting a staining estimate.",
+    "heading": "Count the sides you can reach",
+    "body": "For fencing, record length, height and whether both faces are accessible. For decks, separate the walking surface from posts, stairs and balusters. Confirm access to neighboring property before including a second side.",
+    "related": [
+      "/services/wood-staining/",
+      "/services/exterior-painting/",
+      "/service-areas/valley-center/"
+    ]
+  },
+  "/services/trim-door-painting/": {
+    "photo": "home",
+    "summary": "Give doors, frames, baseboards and window trim their own finish schedule so the smaller surfaces are accounted for.",
+    "heading": "One door can have several finishes",
+    "body": "List both faces, the edge, the jamb and the casing. Note hardware that must stay, visible brush marks and areas where the door sticks. Ask when the selected coating allows the door to close normally.",
+    "related": [
+      "/services/interior-painting/",
+      "/services/cabinet-refinishing/",
+      "/resources/prepare-for-professional-painting/"
+    ]
+  },
+  "/service-areas/vista/": {
+    "photo": "home",
+    "summary": "West Pacific Painting is based in Vista. Start with a room list for a house or an access plan for a downtown business.",
+    "heading": "Combining two kinds of work",
+    "body": "For a property with a shop below a residence, list the public entrance and private stairs separately. A downtown event can change loading access, so share any dates when the front of the building needs to stay clear.",
+    "related": [
+      "/services/residential-painting/",
+      "/services/retail-painting/",
+      "/tools/service-area-checker/"
+    ],
+    "source": "https://www.vista.gov/Home/Components/News/News/7469/3255"
+  },
+  "/service-areas/oceanside/": {
+    "photo": "coast",
+    "summary": "A repaint near Oceanside Harbor starts with a different set of questions than an inland interior project.",
+    "heading": "Which side sees the most exposure?",
+    "body": "Mark exterior trim facing the water and sheltered areas separately. Photograph any uneven wear around windows and metalwork before choosing a finish. Inside, note which doors and windows need to stay usable during the work.",
+    "related": [
+      "/services/exterior-painting/",
+      "/services/trim-door-painting/",
+      "/resources/exterior-paint-for-southern-california/"
+    ],
+    "source": "https://www.ci.oceanside.ca.us/government/public-works/harbor"
+  },
+  "/service-areas/carlsbad/": {
+    "photo": "office",
+    "summary": "Planning a repaint in Carlsbad Village or the Barrio? Identify the storefront, tenant space and shared access before comparing proposals.",
+    "heading": "Work around neighboring tenants",
+    "body": "For a shared delivery court, list each business’s receiving hours and the route from parking to the work area. Ask who approves changes to visible exterior colors before putting a start date on the calendar.",
+    "related": [
+      "/services/retail-painting/",
+      "/services/commercial-painting/",
+      "/service-areas/oceanside/"
+    ],
+    "source": "https://www.carlsbadca.gov/departments/community-development/planning/village-barrio-plan"
+  },
+  "/service-areas/san-marcos/": {
+    "photo": "community",
+    "summary": "For apartments near Cal State San Marcos, align repaint requests with actual vacancy dates and the next move-in.",
+    "heading": "Group units by readiness",
+    "body": "A unit waiting on flooring needs a different window than one that is ready for walls. Separate occupied hallways, make a key handoff list and flag any units needing repairs before paint.",
+    "related": [
+      "/services/multifamily-painting/",
+      "/services/interior-painting/",
+      "/service-areas/lake-san-marcos/"
+    ],
+    "source": "https://www.san-marcos.net/home/showdocument?id=24330#page=11"
+  },
+  "/service-areas/escondido/": {
+    "photo": "home",
+    "summary": "If your house is in the Old Escondido Historic District, identify original exterior details before requesting a color change.",
+    "heading": "Record the details you want preserved",
+    "body": "Photograph siding profiles, decorative brackets, windows and porch trim. Ask the city about any applicable review before committing to a new scheme. Price trim separately from the main walls so details remain visible in the proposal.",
+    "related": [
+      "/services/trim-door-painting/",
+      "/services/exterior-painting/",
+      "/resources/how-often-to-repaint-house/"
+    ],
+    "source": "https://escondido.gov/382/Old-Escondido-Historic-District"
+  },
+  "/service-areas/encinitas/": {
+    "photo": "room",
+    "summary": "Encinitas includes several distinct communities. Mention whether the site is in Leucadia, Olivenhain or another neighborhood when you ask about access.",
+    "heading": "Plan an occupied interior repaint",
+    "body": "Mark the route from parking to the room and note stairs or tight turns. Decide which spaces can be emptied together, then compare the samples in the light of adjoining rooms before ordering paint.",
+    "related": [
+      "/services/interior-painting/",
+      "/tools/color-visualizer/",
+      "/service-areas/cardiff-by-the-sea/"
+    ],
+    "source": "https://www.encinitasca.gov/business/business-portal/about-encinitas"
+  },
+  "/service-areas/poway/": {
+    "photo": "wood",
+    "summary": "For a property near Old Poway Park, include a nearest cross street and note whether a side gate leads to separate structures.",
+    "heading": "Separate access from coverage",
+    "body": "A garage, patio cover and perimeter fence may need different finishes. Sketch how each area is reached and note slopes or narrow paths that could affect equipment access. Check availability before coordinating other trades.",
+    "related": [
+      "/services/deck-fence-staining/",
+      "/services/exterior-painting/",
+      "/tools/service-area-checker/"
+    ],
+    "source": "https://poway.org/196/Old-Poway-Park"
+  },
+  "/service-areas/lake-san-marcos/": {
+    "photo": "community",
+    "summary": "For Lake San Marcos inquiries, include the community name along with the mailing city and ZIP so the site can be checked individually.",
+    "heading": "Is the balcony part of your scope?",
+    "body": "Before requesting a condo estimate, confirm responsibility for rails, outside doors and surfaces visible from shared paths. Provide a contact for association questions and identify the closest permitted loading point.",
+    "related": [
+      "/services/condominium-painting/",
+      "/services/hoa-painting/",
+      "/service-areas/san-marcos/"
+    ],
+    "source": "https://www.sandiegocounty.gov/content/dam/sdc/dpw/TRANSPORTION_DIVISION/TAC/TAC_2026-06-05_Minutes.pdf#page=21"
+  },
+  "/service-areas/rancho-bernardo/": {
+    "photo": "community",
+    "summary": "For a Rancho Bernardo community repaint, identify the association and the buildings involved within this San Diego planning area.",
+    "heading": "Prepare for the board meeting",
+    "body": "Organize the current color schedule by building. Ask whether the board needs a physical sample on each elevation and set a deadline for decisions. Keep color approval separate from the vote on contractor scope.",
+    "related": [
+      "/services/hoa-painting/",
+      "/resources/hoa-painting-planning-guide/",
+      "/service-areas/rancho-penasquitos/"
+    ],
+    "source": "https://www.sandiego.gov/planning/community-plans/rancho-bernardo"
+  },
+  "/service-areas/bonsall/": {
+    "photo": "wood",
+    "summary": "For a Bonsall property with long runs of wood fencing, include the property entrance and a sketch of which sections need stain.",
+    "heading": "Estimate the accessible faces",
+    "body": "Break the run at gates, changes in height and changes in finish. Label any section where animals, planting or a neighbor’s boundary limit access. Distinguish fence boards from posts and rails.",
+    "related": [
+      "/services/deck-fence-staining/",
+      "/services/wood-staining/",
+      "/service-areas/fallbrook/"
+    ],
+    "source": "https://www.sandiegocounty.gov/content/sdc/pds/gpupdate/comm/bonsall.html"
+  },
+  "/service-areas/fallbrook/": {
+    "photo": "home",
+    "summary": "If your Fallbrook project includes a detached garage, studio or gatehouse, give each structure a name on the request.",
+    "heading": "Build a site list",
+    "body": "Group exterior photos by structure, then note whether the same colors carry across buildings. Identify the driveway entrance, parking area and distance to each work zone so a walkthrough can cover the whole site.",
+    "related": [
+      "/services/residential-painting/",
+      "/services/exterior-painting/",
+      "/service-areas/bonsall/"
+    ],
+    "source": "https://www.sandiegocounty.gov/content/sdc/pds/gpupdate/comm/fallbrook.html"
+  },
+  "/service-areas/rancho-santa-fe/": {
+    "photo": "home",
+    "summary": "For properties within the Rancho Santa Fe Covenant, check the Association’s architectural review process before changing exterior colors.",
+    "heading": "Keep a sample record",
+    "body": "Ask the property representative which approvals apply to the parcel. Match each proposed wall, shutter, trim and gate color to a named sample and keep the approval date with the project file.",
+    "related": [
+      "/services/wood-staining/",
+      "/services/trim-door-painting/",
+      "/tools/color-visualizer/"
+    ],
+    "source": "https://www.rsfassociation.org/architectural-review/"
+  },
+  "/service-areas/solana-beach/": {
+    "photo": "office",
+    "summary": "For a Solana Beach shop on or near Cedros Avenue, plan the storefront work around deliveries and customer access.",
+    "heading": "Keep a path to the door",
+    "body": "Sketch which glazing, signs and hardware stay in place. Ask the property manager where materials may be staged and whether another tenant shares the entrance. Record any fixed reopening date in the request.",
+    "related": [
+      "/services/retail-painting/",
+      "/services/commercial-painting/",
+      "/service-areas/del-mar/"
+    ],
+    "source": "https://cityofsolanabeach.org/sites/default/files/Solana%20Beach/Meetings/City%20Council/03-27-19_Agenda_PACKET_-_Reg.pdf#page=43"
+  },
+  "/service-areas/del-mar/": {
+    "photo": "coast",
+    "summary": "For a Del Mar village repaint, consider the working space between the facade, sidewalk and adjacent property.",
+    "heading": "Plan protection at the property line",
+    "body": "Identify planting, paving, neighboring cars and outdoor dining areas close to the work. Confirm access before including a narrow side elevation. Photograph the route to upper windows from ground level.",
+    "related": [
+      "/services/exterior-painting/",
+      "/services/stucco-painting/",
+      "/service-areas/solana-beach/"
+    ],
+    "source": "https://www.delmar.ca.us/764/About-Del-Mar"
+  },
+  "/service-areas/cardiff-by-the-sea/": {
+    "photo": "home",
+    "summary": "Cardiff-by-the-Sea is part of Encinitas. Use the property’s mailing ZIP and include Cardiff in your inquiry to avoid an address mix-up.",
+    "heading": "Account for changes in level",
+    "body": "If the entry and rear garden are on different levels, count exposed stories from both sides. Include decks and exterior stair rails separately, especially when they need a different finish from the walls.",
+    "related": [
+      "/services/exterior-painting/",
+      "/services/deck-fence-staining/",
+      "/service-areas/encinitas/"
+    ],
+    "source": "https://www.encinitasca.gov/business/business-portal/about-encinitas"
+  },
+  "/service-areas/carmel-valley/": {
+    "photo": "office",
+    "summary": "For Carmel Valley in San Diego, use the site ZIP and suite number to distinguish your project from other California locations with the same name.",
+    "heading": "Coordinate a suite refresh",
+    "body": "Map meeting rooms, reception and offices by access window. Ask building management about service lifts, parking and the hours when materials may be brought in. Identify a contact who can approve a reopened room.",
+    "related": [
+      "/services/office-painting/",
+      "/services/commercial-painting/",
+      "/service-areas/rancho-bernardo/"
+    ],
+    "source": "https://www.sandiego.gov/planning/community-plans/carmel-valley"
+  },
+  "/service-areas/rancho-penasquitos/": {
+    "photo": "kitchen",
+    "summary": "For a Rancho Peñasquitos kitchen project, share the San Diego neighborhood name and a quick count of doors and drawer fronts.",
+    "heading": "Compare finishes in the kitchen",
+    "body": "Take one photo from the entry and one facing the main light source. Note which cabinet sides are exposed, where the old finish is lifting and whether the island should match the other doors.",
+    "related": [
+      "/services/cabinet-refinishing/",
+      "/resources/cabinet-refinishing-vs-replacement/",
+      "/tools/color-visualizer/"
+    ],
+    "source": "https://www.sandiego.gov/planning/community-plans/rancho-penasquitos"
+  },
+  "/service-areas/valley-center/": {
+    "photo": "wood",
+    "summary": "For a Valley Center property, check the site location before scheduling access to gates, barns or outbuildings.",
+    "heading": "Mark the route between structures",
+    "body": "A single street address may cover several separate work areas. Give each one a priority, note the nearest vehicle access and list any sections you want priced as future options.",
+    "related": [
+      "/services/deck-fence-staining/",
+      "/services/wood-staining/",
+      "/service-areas/bonsall/"
+    ],
+    "source": "https://www.sandiegocounty.gov/pds/gpupdate/comm/valleyctr.html"
+  },
+  "/projects/exterior-home-transformation/": {
+    "photo": "home",
+    "summary": "When comparing an exterior repaint before and after, ask for views of the same elevation with the trim and roofline in frame.",
+    "heading": "What to compare",
+    "body": "Look for the boundary between stucco and fascia and ask which repairs took place before paint. Request a documented example from West Pacific for a similar substrate.",
+    "related": [
+      "/services/exterior-painting/",
+      "/services/stucco-painting/",
+      "/resources/exterior-painting-cost/"
+    ]
+  },
+  "/projects/interior-home-repaint/": {
+    "photo": "room",
+    "summary": "Compare before and after photos of an interior repaint at a similar time of day to see how the wall finish changed.",
+    "heading": "Look beyond the color",
+    "body": "Ask for close views of repaired patches and corners in side light. A room-wide view helps judge how painted trim meets the existing floor and furnishings.",
+    "related": [
+      "/services/interior-painting/",
+      "/services/drywall-repair/",
+      "/resources/interior-painting-cost/"
+    ]
+  },
+  "/projects/kitchen-cabinet-refinishing/": {
+    "photo": "kitchen",
+    "summary": "For kitchen cabinet refinishing, ask for before and after photos showing door profiles, end panels and hardware up close.",
+    "heading": "Request a close-up",
+    "body": "Look at corners near the pulls and ask which surfaces were refinished. A change to lighting, hardware or countertops can affect the appearance of the whole room.",
+    "related": [
+      "/services/cabinet-refinishing/",
+      "/resources/cabinet-refinishing-vs-replacement/",
+      "/tools/color-visualizer/"
+    ]
+  },
+  "/projects/hoa-community-repaint/": {
+    "photo": "community",
+    "summary": "A useful HOA repaint example should explain how the work moved between buildings and how residents kept access.",
+    "heading": "What a board can ask for",
+    "body": "Alongside the finished elevations, request a typical phase plan and an example of how entry doors were scheduled. Ask what the manager approved at each handoff.",
+    "related": [
+      "/services/hoa-painting/",
+      "/resources/hoa-painting-planning-guide/",
+      "/services/multifamily-painting/"
+    ]
+  },
+  "/projects/commercial-property-painting/": {
+    "photo": "office",
+    "summary": "When reviewing a commercial painting case study, look for work areas, business hours and the time it took to reopen.",
+    "heading": "Ask about operations",
+    "body": "A finished reception photo tells only part of the story. Request an example that explains how staff access, deliveries and customer circulation were coordinated.",
+    "related": [
+      "/services/commercial-painting/",
+      "/services/office-painting/",
+      "/services/retail-painting/"
+    ]
+  },
+  "/projects/wood-restoration-staining/": {
+    "photo": "wood",
+    "summary": "Compare wood restoration photos before and after staining. Check how the grain changed and where old coatings were removed.",
+    "heading": "Look at sheltered and open sections",
+    "body": "An exposed board and a shaded rail can start in different condition. Ask for a sample on comparable wood and a description of the preparation behind each finish.",
+    "related": [
+      "/services/wood-staining/",
+      "/services/deck-fence-staining/",
+      "/resources/how-often-to-repaint-house/"
+    ]
+  },
+  "/resources/house-painting-cost-san-diego/": {
+    "photo": "home",
+    "summary": "The cost to paint a San Diego house depends on the surfaces included, their condition and the access needed to reach them.",
+    "heading": "Make two estimates comparable",
+    "body": "First split interior and exterior work. List ceilings, trim, cabinets and detached structures as separate items. Ask each bidder to state which repairs, materials and coats are included. A lower total may simply exclude the doors or a second elevation.",
+    "related": [
+      "/resources/interior-painting-cost/",
+      "/resources/exterior-painting-cost/",
+      "/tools/painting-cost-calculator/"
+    ],
+    "source": "https://certapro.com/portland/frequently-asked-questions/"
+  },
+  "/resources/interior-painting-cost/": {
+    "photo": "room",
+    "summary": "Compare interior painting costs in San Diego room by room. Floor area alone misses wall height, trim and ceilings.",
+    "heading": "Measure one room first",
+    "body": "A 12 by 10 foot room with 8 foot walls has 352 square feet of wall before subtracting openings. Its ceiling adds another 120. Ask for doors and trim separately, then record repairs and color changes so the quote reflects the same work in every room.",
+    "related": [
+      "/services/interior-painting/",
+      "/tools/paint-quantity-calculator/",
+      "/tools/painting-cost-calculator/"
+    ],
+    "source": "https://www.benjaminmoore.com/en-us/paint-calculator"
+  },
+  "/resources/exterior-painting-cost/": {
+    "photo": "home",
+    "summary": "Exterior painting costs in San Diego depend on paintable wall area, access, trim detail and the prep each elevation needs.",
+    "heading": "Compare elevations separately",
+    "body": "A two-story side wall over a steep driveway may require different access from a front wall of the same size. Record window surrounds, fascia and detached structures individually. Ask how unexpected repairs will be handled before agreeing to a total.",
+    "related": [
+      "/services/exterior-painting/",
+      "/services/stucco-painting/",
+      "/tools/painting-cost-calculator/"
+    ],
+    "source": "https://certapro.com/portland/frequently-asked-questions/"
+  },
+  "/resources/cabinet-refinishing-vs-replacement/": {
+    "photo": "kitchen",
+    "summary": "Refinishing can preserve a layout you like. Compare replacement if the boxes are damaged or the existing storage no longer works.",
+    "heading": "Try one door before deciding",
+    "body": "List what you want to change about function first. Paint can change appearance but cannot move a drawer or correct a damaged cabinet box. For a finish-only change, review a sample next to the counters and floor. Compare complete proposals including hardware and reassembly.",
+    "related": [
+      "/services/cabinet-refinishing/",
+      "/tools/color-visualizer/",
+      "/tools/painting-cost-calculator/"
+    ],
+    "source": "https://www.benjaminmoore.com/en-us/interior-exterior-paints-stains/insl-x/cabinet-coat"
+  },
+  "/resources/how-often-to-repaint-house/": {
+    "photo": "home",
+    "summary": "There is no single repaint interval for every home. Compare the condition of exposed and sheltered surfaces before setting a schedule.",
+    "heading": "Build a repeatable inspection",
+    "body": "Photograph the same elevations periodically and note changes around joints and openings. Record flaking, cracking or recurring discoloration. Ask a professional to identify the underlying cause before treating a coating change as the solution.",
+    "related": [
+      "/services/exterior-painting/",
+      "/services/stucco-painting/",
+      "/resources/exterior-paint-for-southern-california/"
+    ],
+    "source": "https://www.benjaminmoore.com/en-ca/contractors/job-solutions/troubleshooting/cracking-flaking-paint"
+  },
+  "/resources/exterior-paint-for-southern-california/": {
+    "photo": "coast",
+    "summary": "Choose exterior paint for Southern California by matching the coating to the substrate, existing finish and exposure of each wall.",
+    "heading": "Compare the product data",
+    "body": "Ask for the exact product and finish proposed for stucco, wood and trim. Check its technical sheet for compatible surfaces and application limits. View a physical sample in direct sun and open shade next to permanent roof and paving colors.",
+    "related": [
+      "/services/stucco-painting/",
+      "/services/wood-staining/",
+      "/tools/color-visualizer/"
+    ],
+    "source": "https://www.sherwin-williams.com/painting-contractors/spray-equipment/resources/faqs/exterior-surface-preparation-faqs"
+  },
+  "/resources/prepare-for-professional-painting/": {
+    "photo": "room",
+    "summary": "Before painters arrive, agree on what to clear, what stays protected and which rooms must remain accessible.",
+    "heading": "The day before work starts",
+    "body": "Photograph any wall arrangements you want to recreate. Remove personal items and identify fixtures that stay. Confirm responsibility for large furniture and window coverings, set aside keys and make a plan for pets and occupied rooms.",
+    "related": [
+      "/our-process/",
+      "/services/interior-painting/",
+      "/faq/"
+    ],
+    "source": "https://certapro.com/desplaines/community/how-to-prep-your-des-plaines-house-interior-for-a-new-paint-job/"
+  },
+  "/resources/hoa-painting-planning-guide/": {
+    "photo": "community",
+    "summary": "Start an HOA repaint plan with a shared inventory of buildings, surfaces, exclusions and decision makers.",
+    "heading": "Create a board-ready scope",
+    "body": "Record the last known work by building and compare it with current observations. Separate repairs from finish choices and ask bidders for the same alternates. Before scheduling, confirm funding, sample approvals, resident notices and the person who signs off each phase.",
+    "related": [
+      "/services/hoa-painting/",
+      "/services/multifamily-painting/",
+      "/services/condominium-painting/"
+    ],
+    "source": "https://foundation.caionline.org/wp-content/uploads/2023/06/BestPracticesReport-Maintenance.pdf#page=32"
+  },
+  "/tools/painting-cost-calculator/": {
+    "photo": "roller",
+    "summary": "Estimate a planning range for walls, exterior surfaces or cabinets. Commercial and HOA scopes need individual review.",
+    "heading": "How to use the range",
+    "body": "The project scope and a walkthrough determine a written proposal. Separate repairs, access restrictions and special finishes may change the total.",
+    "related": [
+      "/resources/house-painting-cost-san-diego/",
+      "/resources/interior-painting-cost/",
+      "/resources/exterior-painting-cost/"
+    ]
+  },
+  "/tools/color-visualizer/": {
+    "photo": "room",
+    "summary": "Try paint colors on real photographs and compare your choices with the original surfaces.",
+    "heading": "Before choosing a finish",
+    "body": "Screen color depends on your display and lighting. Check physical paint samples in the actual space before you decide.",
+    "related": [
+      "/services/cabinet-refinishing/",
+      "/services/interior-painting/",
+      "/resources/exterior-paint-for-southern-california/"
+    ]
+  },
+  "/tools/paint-quantity-calculator/": {
+    "photo": "roller",
+    "summary": "Calculate paint quantity in gallons for walls or ceilings using measured dimensions, openings, coats and product coverage.",
+    "heading": "Check the paint label",
+    "body": "Use the coverage on the product you intend to buy. Calculate primer and different paint finishes separately.",
+    "related": [
+      "/services/interior-painting/",
+      "/resources/interior-painting-cost/",
+      "/tools/painting-cost-calculator/"
+    ],
+    "source": "https://www.benjaminmoore.com/en-us/paint-calculator"
+  },
+  "/tools/service-area-checker/": {
+    "photo": "coast",
+    "summary": "Use the service area checker to look up a ZIP code for a home, business or HOA project in North County San Diego.",
+    "heading": "Coverage and scheduling",
+    "body": "A ZIP can include more than one community. A coverage result does not reserve a date. Call with your city if the result is uncertain.",
+    "related": [
+      "/service-areas/",
+      "/contact/",
+      "/free-estimate/"
+    ]
+  },
+  "/privacy-policy/": {
+    "photo": "roller",
+    "summary": "Contact West Pacific Painting with questions about information provided in an estimate request.",
+    "heading": "Estimate requests",
+    "body": "Contact details and project information help us respond to your inquiry. If the form opens your email app, you control when the message and photos are sent. When online intake is enabled, submitted details and attachments are stored for staff review. Contact us about access or deletion. Please keep sensitive information out of your photos.",
+    "related": [
+      "/contact/",
+      "/terms/"
+    ]
+  },
+  "/terms/": {
+    "photo": "roller",
+    "summary": "Questions about estimates or the website? Contact West Pacific Painting to discuss the scope of a proposed project.",
+    "heading": "Planning information",
+    "body": "Calculated quantities and screen colors are planning aids. A visit request requires confirmation. Obtain a written proposal for the specific work before making a decision. Public website terms await review.",
+    "related": [
+      "/contact/",
+      "/privacy-policy/"
+    ]
+  }
+}

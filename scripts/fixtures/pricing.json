@@ -1,0 +1,9 @@
+{
+ "version":"preview-1","currency":"USD","effective":"2026-12-31","status":"draft","approvedBy":"",
+ "rates":{"walls":[1.1,1.85],"ceiling":[1.35,2],"trim":[1.5,3],"exterior":[1.6,2.5],"doors":[85,140],"drawers":[45,80]},
+ "units":"USD per square foot per coat for walls, ceiling and exterior, per linear foot per coat for baseboards and per finished cabinet front",
+ "minimum":650,"fixed":75,"roundTo":50,
+ "multipliers":{"prep":1.25,"access":1.2,"stucco":1.1,"detail":1.15,"spray":1.15},
+ "includes":"Labor, paint and basic prep included.",
+ "excludes":"Tax, primer, major repairs, scaffolding and hardware excluded."
+}

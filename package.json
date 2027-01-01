@@ -1,0 +1,35 @@
+{
+  "name": "wppaint",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3"
+  },
+  "scripts": {
+    "build": "tsc && node dist/build.js",
+    "build:vercel": "tsc && node dist/build.js --hosted",
+    "dev": "npm run build && node dist/server.js",
+    "preview": "node dist/server.js",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters --noFallthroughCasesInSwitch",
+    "format:check": "prettier --check src scripts/{hosted,handoff,visual,leads,tools,search,recovery,crawl}.mjs",
+    "test": "npm run lint && npm run format:check && npm run build && npm run seo:audit && npm run test:e2e",
+    "test:e2e": "node scripts/leads.mjs && node scripts/tools.mjs && node scripts/recovery.mjs",
+    "test:visual": "node scripts/visual.mjs 6",
+    "seo:audit": "node scripts/crawl.mjs phase-6 && node scripts/search.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:hosted": "npm run build:vercel && node scripts/hosted.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "type": "module"
+}

@@ -1,0 +1,9 @@
+{
+ "status":"draft",
+ "cities":{
+ "Vista":["92081","92083","92084"],"Oceanside":["92054","92056","92057","92058"],"Carlsbad":["92008","92009","92010","92011"],
+ "San Marcos":["92069","92078"],"Escondido":["92025","92026","92027","92029"],"Encinitas":["92024"],"Poway":["92064"],
+ "Lake San Marcos":["92078"],"Rancho Bernardo":["92127","92128"],"Bonsall":["92003"],"Fallbrook":["92028"],"Rancho Santa Fe":["92067","92091"],
+ "Solana Beach":["92075"],"Del Mar":["92014"],"Cardiff-by-the-Sea":["92007"],"Carmel Valley":["92130"],"Rancho Peñasquitos":["92129"],"Valley Center":["92082"]
+ }
+}
