@@ -1,5 +1,6 @@
 import { calculate, type Inputs } from "./math.js";
 import { track } from "./events.js";
+import type { SubmitErrorCode } from "./metrics-adapter.js";
 
 const form = document.querySelector<HTMLFormElement>("#inquiry");
 
@@ -139,8 +140,62 @@ if (form) {
   let accepted = false;
   let needsFreshKeyOnEdit = false;
   let key = newUuid();
+  let joinRefForKey: Promise<string | undefined> | undefined;
   let coverageSeq = 0;
   let coverageTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const UUID_RE =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  function rotateKey() {
+    key = newUuid();
+    joinRefForKey = undefined;
+  }
+
+  function resolveJoinRef(): Promise<string | undefined> {
+    if (joinRefForKey) return joinRefForKey;
+    const adapter = window.westPacificMetrics as
+      | {
+          consent?: boolean;
+          getJoinRef?: () => Promise<string | null>;
+        }
+      | undefined;
+    if (!adapter?.consent || typeof adapter.getJoinRef !== "function") {
+      joinRefForKey = Promise.resolve(undefined);
+      return joinRefForKey;
+    }
+    joinRefForKey = new Promise<string | undefined>((resolve) => {
+      const timer = setTimeout(() => resolve(undefined), 1500);
+      Promise.resolve()
+        .then(() => adapter.getJoinRef!())
+        .then(
+          (ref) => {
+            clearTimeout(timer);
+            resolve(
+              typeof ref === "string" && UUID_RE.test(ref) ? ref : undefined,
+            );
+          },
+          () => {
+            clearTimeout(timer);
+            resolve(undefined);
+          },
+        );
+    });
+    return joinRefForKey;
+  }
+
+  function reportSubmitFailure(code: SubmitErrorCode) {
+    const adapter = window.westPacificMetrics as
+      | {
+          trackFormFailure?: (
+            formType: "estimate" | "callback",
+            errorCode: SubmitErrorCode,
+            step?: number,
+          ) => void;
+        }
+      | undefined;
+    adapter?.trackFormFailure?.(quick ? "callback" : "estimate", code, 1);
+  }
 
   function renderContext() {
     if (quick || !contextBar || !contextText) return;
@@ -668,7 +723,7 @@ if (form) {
     const target = e.target as HTMLInputElement | HTMLTextAreaElement | null;
     if (!target?.name) return;
     if (needsFreshKeyOnEdit) {
-      key = newUuid();
+      rotateKey();
       needsFreshKeyOnEdit = false;
     }
     dirty.add(target.name);
@@ -688,7 +743,7 @@ if (form) {
     const target = e.target as HTMLInputElement | null;
     if (!target?.name) return;
     if (needsFreshKeyOnEdit) {
-      key = newUuid();
+      rotateKey();
       needsFreshKeyOnEdit = false;
     }
     if (target.name === "contactMethod") {
@@ -735,10 +790,12 @@ if (form) {
 
     let confirmed = false;
     try {
+      const measurementJoinRef = await resolveJoinRef();
+      const body = measurementJoinRef ? { ...data, measurementJoinRef } : data;
       const res = await fetch("/api/estimates", {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-WP-Form": "1" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(body),
         signal: AbortSignal.timeout(20000),
       });
       const result = await res.json().catch(() => ({}));
@@ -749,12 +806,13 @@ if (form) {
           accepted = true;
           track(quick ? "callback_accepted" : "estimate_accepted");
         }
-        key = newUuid();
+        rotateKey();
         showConfirmation(result.leadId);
         return;
       }
 
       if (res.status === 429) {
+        reportSubmitFailure("rate_limited");
         const retryAfter = Number(res.headers.get("Retry-After"));
         const waitText =
           Number.isFinite(retryAfter) && retryAfter > 0
@@ -765,6 +823,7 @@ if (form) {
       }
 
       if (res.status === 409) {
+        reportSubmitFailure("idempotency_conflict");
         needsFreshKeyOnEdit = true;
         showProblem(
           result?.error ||
@@ -775,15 +834,24 @@ if (form) {
       }
 
       if (res.status === 400 && typeof result?.error === "string") {
+        reportSubmitFailure(
+          /attachment expired/i.test(result.error)
+            ? "photo_expired"
+            : "validation_rejected",
+        );
         showProblem(result.error, false);
         return;
       }
 
+      reportSubmitFailure(
+        res.status === 503 ? "service_unavailable" : "unknown_submit_error",
+      );
       showProblem(
         "We couldn't confirm your request. Try again or call (760) 421-3216.",
         true,
       );
     } catch {
+      reportSubmitFailure("network_timeout");
       showProblem(
         "We couldn't confirm your request. Try again or call (760) 421-3216.",
         true,

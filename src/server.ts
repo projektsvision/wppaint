@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { extname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { api } from "./api.js";
+import { handleMetricsRelay } from "./metrics-relay.js";
 import * as local from "./store.js";
 import { expirePhotos } from "./store.js";
 
@@ -61,6 +62,10 @@ export const server = createServer(async (req, res) => {
     }
     const url = new URL(rawUrl, "http://" + host);
     const path = url.pathname;
+    if (path === "/api/metrics" || path.startsWith("/api/metrics/")) {
+      await handleMetricsRelay(req, res, url);
+      return;
+    }
     if (path.startsWith("/api/")) {
       await api(req, res, url, local);
       return;

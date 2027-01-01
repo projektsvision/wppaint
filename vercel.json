@@ -6,7 +6,7 @@
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "dist/site",
   "functions": {
-    "api/*.js": {
+    "api/**/*.js": {
       "includeFiles": "content/{routes,coverage,pricing}.json"
     }
   },

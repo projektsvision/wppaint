@@ -1,3 +1,4 @@
+import "./metrics-adapter.js";
 import { track } from "./events.js";
 
 const q = <T extends HTMLElement = HTMLElement>(

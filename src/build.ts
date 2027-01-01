@@ -90,7 +90,15 @@ const css = minifyCss(
 );
 writeFileSync(stage + "/style.css", css);
 
-for (const f of ["math", "studio", "tools", "events", "form", "ui"])
+for (const f of [
+  "math",
+  "studio",
+  "tools",
+  "events",
+  "form",
+  "ui",
+  "metrics-adapter",
+])
   cpSync("dist/" + f + ".js", stage + "/" + f + ".js");
 
 const estimateLinks = `<nav class="wrap estimate-links" aria-label="Helpful planning references"><a href="/our-process/">How our painting process works</a><a href="/tools/service-area-checker/">Check North County ZIP coverage</a><a href="/tools/painting-cost-calculator/">Painting scope calculator</a><a href="/contact/">Direct contact &amp; callback</a><a href="/privacy-policy/">Privacy policy</a></nav>`;

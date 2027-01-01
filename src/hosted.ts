@@ -1,6 +1,7 @@
 import { createHash, createHmac, randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { api, type Receipt, type Storage } from "./api.js";
+import { handleMetricsRelay } from "./metrics-relay.js";
 import { postgres } from "./postgres.js";
 
 type LeadRecord = {
@@ -24,6 +25,7 @@ type LeadRecord = {
   service?: string;
   calculation?: { summary?: string; result?: string };
   consentVersion?: string;
+  measurementJoinRef?: string;
 };
 
 const propertyNames: Record<string, string> = {
@@ -214,7 +216,7 @@ function pruneRecent(now: number) {
 }
 
 function directDeliveryStore(
-  transport: "resend" | "webhook",
+  transport: "resend" | "webhook" | "resend+webhook",
   deliver: (key: string, leadId: string, lead: LeadRecord) => Promise<void>,
 ): Storage {
   return {
@@ -276,7 +278,12 @@ function resolveStorage(): Storage | undefined {
   const db = postgres;
   if (db) {
     if (!resendKey && !webhookUrl) return db;
-    const transport = resendKey ? "resend" : "webhook";
+    const transport =
+      resendKey && webhookUrl
+        ? "resend+webhook"
+        : resendKey
+          ? "resend"
+          : "webhook";
     return {
       savePhoto: (image) => db.savePhoto(image),
       removePhoto: (id) => db.removePhoto(id),
@@ -285,11 +292,14 @@ function resolveStorage(): Storage | undefined {
         if (receipt.error || receipt.replay || !receipt.leadId) return receipt;
         const lead = payload as LeadRecord;
         try {
-          if (resendKey) {
-            await sendResend(key, receipt.leadId, lead, resendKey);
-          } else {
-            await sendWebhook(key, receipt.leadId, lead, webhookUrl);
+          const tasks: Promise<void>[] = [];
+          if (webhookUrl) {
+            tasks.push(sendWebhook(key, receipt.leadId, lead, webhookUrl));
           }
+          if (resendKey) {
+            tasks.push(sendResend(key, receipt.leadId, lead, resendKey));
+          }
+          await Promise.all(tasks);
           await db.markDelivered(receipt.leadId).catch(() => {});
           console.info(
             JSON.stringify({
@@ -315,6 +325,39 @@ function resolveStorage(): Storage | undefined {
         return receipt;
       },
     };
+  }
+
+  if (resendKey && webhookUrl) {
+    return directDeliveryStore("resend+webhook", async (key, leadId, lead) => {
+      const [webhookRes, resendRes] = await Promise.allSettled([
+        sendWebhook(key, leadId, lead, webhookUrl),
+        sendResend(key, leadId, lead, resendKey),
+      ]);
+      if (webhookRes.status === "rejected" && resendRes.status === "rejected") {
+        throw webhookRes.reason;
+      }
+      if (webhookRes.status === "rejected") {
+        console.warn(
+          JSON.stringify({
+            event: "lead_partial_delivery",
+            leadId,
+            kind: lead.kind || "estimate",
+            delivered: "resend",
+            failed: "webhook",
+          }),
+        );
+      } else if (resendRes.status === "rejected") {
+        console.warn(
+          JSON.stringify({
+            event: "lead_partial_delivery",
+            leadId,
+            kind: lead.kind || "estimate",
+            delivered: "webhook",
+            failed: "resend",
+          }),
+        );
+      }
+    });
   }
 
   if (resendKey) {
@@ -372,6 +415,13 @@ export default async function hosted(
     const ip = String(req.headers["x-vercel-forwarded-for"] || "")
       .split(",")[0]
       .trim();
+    if (
+      url.pathname === "/api/metrics" ||
+      url.pathname.startsWith("/api/metrics/")
+    ) {
+      await handleMetricsRelay(req, res, url, ip);
+      return;
+    }
     await api(req, res, url, resolveStorage(), ip);
   } catch {
     if (!res.headersSent)

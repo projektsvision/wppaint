@@ -119,6 +119,7 @@ const lead = z
       .default(""),
     consent: z.literal(true),
     quick: z.boolean().optional(),
+    measurementJoinRef: z.uuid().optional(),
     plan: z
       .strictObject({
         kind: clean(30),
