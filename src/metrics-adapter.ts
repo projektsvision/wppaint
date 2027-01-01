@@ -230,8 +230,8 @@ declare global {
 
 const STORAGE_KEY = "wp_metrics_v1";
 const OPT_OUT_KEY = "wp_metrics_optout_v1";
-const METRICS_ENDPOINT = "/api/metrics";
-const JOIN_ENDPOINT = "/api/metrics/join";
+const METRICS_ENDPOINT = "/api/metrics/";
+const JOIN_ENDPOINT = "/api/metrics/join/";
 const DEFAULT_CONSENT_VERSION = "measurement-v1";
 const SESSION_TIMEOUT_MS = 30 * 60 * 1000; // 30-minute inactivity renewal
 const ENGAGED_CHECKPOINT_MS = 15_000; // 15-second visible active-time checkpoints
